@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>第 0 堂 安裝門診｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="course" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<p class="small"><a href="course.html">課程</a> / 第 0 堂</p>
+<h1>第 0 堂　安裝門診</h1>
+<p class="lead">12 月 18 日前完成。照著做約 20 到 30 分鐘，裝不起來就帶到安裝門診，[門診時間待公布]。</p>
+
+<section>
+<h2>先準備好</h2>
+<div class="card">
+<dl>
+<dt>帳號</dt><dd>Claude 的 Pro 以上方案。免費方案不含 Claude Code，點進 Code 分頁會看到升級提示。</dd>
+<dt>筆電</dt><dd>自己的 Windows 10 或 11 筆電，記憶體 4 GB 以上，可以安裝軟體。</dd>
+<dt>網路</dt><dd>能連到外部網路。公司網路若擋住 AI 服務，改用家裡網路或手機熱點。</dd>
+</dl>
+</div>
+</section>
+
+<section>
+<h2>路線 A：Claude Code（課程主線）</h2>
+<ol class="steps card">
+<li><strong>安裝 Claude 桌面版。</strong>到 <a href="https://claude.com/download">Claude 下載頁</a>下載 Windows 版安裝檔，執行後從開始功能表開啟 Claude，用你的帳號登入。</li>
+<li><strong>安裝 Git for Windows。</strong>到 <a href="https://git-scm.com/downloads/win">Git 下載頁</a>下載安裝檔，安裝過程全部用預設值，一路按 Next。Windows 第一次開啟 Code 分頁需要它。</li>
+<li><strong>重新啟動 Claude。</strong>完全關閉後再開啟，點側邊欄上方的 <code>Code</code> 分頁。</li>
+<li><strong>建立練習資料夾。</strong>打開檔案總管，在 C 槽新增資料夾 <code>C:\FINNEXT</code>，裡面再新增 <code>L0</code>。資料夾名稱請用英文與數字。</li>
+<li><strong>開啟資料夾。</strong>在 Code 分頁輸入框下方，環境選 <code>Local</code>，資料夾選 <code>Open folder</code> 後指到 <code>C:\FINNEXT\L0</code>。</li>
+<li><strong>權限模式選 Manual。</strong>這個模式下，AI 改檔案或執行指令前都會先問你。前四堂課都用這個模式。</li>
+</ol>
+</section>
+
+<section>
+<h2>健檢任務</h2>
+<p>在 Code 分頁貼上下面這段話送出。看到 AI 詢問權限時，先讀它要做什麼，再按允許。</p>
+<div class="prompt">
+<div class="hd"><span>健檢指令</span><button class="btn gold" type="button" data-copy="p0">複製指令</button></div>
+<p id="p0">請列出這個資料夾裡的檔案，然後新增一個叫 hello.txt 的文字檔，內容寫上今天的日期和「安裝成功」。動手前先告訴我你要做什麼。</p>
+</div>
+<div class="note" style="margin-top:16px">
+<p><strong>完成標準：</strong>檔案總管的 <code>C:\FINNEXT\L0</code> 裡出現 <code>hello.txt</code>，打開看得到日期與「安裝成功」。</p>
+<p>把 Claude 視窗與資料夾一起截圖，第 1 堂上課時給助教看。</p>
+</div>
+</section>
+
+<section>
+<h2>路線 B：Codex（選用）</h2>
+<div class="card">
+<p>已經訂閱 ChatGPT Plus 以上、想兩種工具都試的同仁再做這一段。課堂示範以 Claude Code 為主，Codex 有對照卡可以跟做。</p>
+<ol class="plain" style="padding-left:22px">
+<li>從 <a href="https://apps.microsoft.com/detail/9plm9xgg6vks">Microsoft Store</a> 安裝 ChatGPT 桌面版並登入，Codex 內建在裡面。</li>
+<li>同樣需要 Git for Windows，路線 A 已經裝過就不用再裝。</li>
+<li>開啟 <code>C:\FINNEXT\L0</code>，輸入框下方選 <code>Ask for approval</code>，再貼上同一段健檢指令。</li>
+</ol>
+<p class="small muted">Windows 使用者名稱是中文的電腦，Codex 上市初期曾有無法啟動的回報。遇到請找助教。</p>
+</div>
+</section>
+
+<section>
+<h2>裝不起來的時候</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>狀況</th><th>處理方式</th></tr></thead>
+<tbody>
+<tr><th>點 Code 分頁出現升級提示</th><td>帳號還是免費方案，訂閱 Pro 以上後重新登入。</td></tr>
+<tr><th>Code 分頁要求安裝 Git</th><td>完成路線 A 的第 2 步，然後完全關閉 Claude 再開啟。</td></tr>
+<tr><th>安裝檔被擋下來</th><td>公司電腦常有安裝限制，請改用個人筆電。</td></tr>
+<tr><th>登入後一直轉圈或連不上</th><td>換一個網路試試，例如手機熱點。</td></tr>
+<tr><th>AI 說找不到資料夾</th><td>確認資料夾在 <code>C:\FINNEXT\L0</code>，不要放在桌面或 OneDrive 同步的位置。</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small muted" style="margin-top:12px">更多狀況在<a href="resources.html#rescue">卡關急救</a>。</p>
+</section>
+
+<nav class="pager" aria-label="上下堂">
+<a href="course.html"><small>回到</small>課程總覽</a>
+<a class="next" href="lesson-1.html"><small>下一堂</small>第 1 堂　完成第一個任務</a>
+</nav>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

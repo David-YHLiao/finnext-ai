@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>第 5 堂｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="course" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<p class="small"><a href="course.html">課程</a> / 第 5 堂</p>
+<h1>第 5 堂　串接 API 與數據包</h1>
+<p class="lead">[上課日期待公布] · 120 分鐘</p>
+<div class="stamps"><span>能力印章</span><span class="stamp">用金鑰串接 API 並妥善保管</span><span class="stamp">使用數據包並驗算一個指標</span></div>
+
+<section class="grid g2">
+<div class="card">
+<h3>這堂課結束時你會</h3>
+<ul class="plain">
+<li>看懂 API 說明文件的三個重點：網址、參數、回傳欄位。</li>
+<li>把金鑰存在本機設定檔，讓 AI 只從設定檔讀取。</li>
+<li>用數據包一次處理大量歷史資料。</li>
+<li>交出作品：自選股籌碼看板。</li>
+</ul>
+</div>
+<div class="card">
+<h3>上課前</h3>
+<ul class="plain">
+<li>領取課程指定的金鑰與數據包，[領取方式待公布]。</li>
+<li>帶著第 4 堂的晨報專案。</li>
+<li>在 <code>C:\FINNEXT</code> 底下新增 <code>L5</code> 資料夾，數據包解壓縮後放進去。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>課堂流程</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td>00–10</td><th>作品回顧</th><td>分享連續三天出晨報的心得，統計全班成功率。</td></tr>
+<tr><td>10–30</td><th>金鑰、文件與數據包</th><td>金鑰像門禁卡，只給本人用。API 文件看三件事：網址、參數、回傳欄位。認識 API 與數據包各自適合的用途。</td></tr>
+<tr><td>30–60</td><th>串接 API（跟做）</th><td>把金鑰存進本機設定檔。請 AI 讀文件、說明需要的參數，再取一筆資料。與官方數字對照一筆。</td></tr>
+<tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
+<tr><td>70–100</td><th>數據包與看板（自己做）</th><td>請 AI 讀取數據包，把股價、成交量與三大法人買賣超畫在同一條時間軸。驗算一個指標：五日投信淨買超 20 萬股、同期成交 1,000 萬股，比率應為 2%。</td></tr>
+<tr><td>100–115</td><th>互驗</th><td>同伴換一檔股票重畫看板。互相檢查專案裡的程式與說明文件都沒有寫入金鑰。</td></tr>
+<tr><td>115–120</td><th>作業說明</th><td>預告第 6 堂。</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>金鑰保管三件事</h2>
+<ol class="steps card">
+<li><strong>只存在本機設定檔。</strong>金鑰由你自己放進設定檔，AI 需要時從設定檔讀取。</li>
+<li><strong>不貼進任何地方。</strong>對話、程式、說明文件、作品與截圖裡都不出現金鑰。</li>
+<li><strong>不上傳，外流就換。</strong>金鑰設定檔不上傳 GitHub。懷疑外流時立刻告訴講師，換一把新的。</li>
+</ol>
+</section>
+
+<section>
+<h2>API 與數據包怎麼選</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>比較</th><th>API</th><th>數據包</th></tr></thead>
+<tbody>
+<tr><th>適合</th><td>取最新的少量資料</td><td>一次處理大量歷史資料</td></tr>
+<tr><th>需要</th><td>連線與金鑰，通常有使用額度</td><td>先下載並解壓縮，之後離線也能用</td></tr>
+<tr><th>這堂課用在</th><td>取一筆最新的個股日成交資料</td><td>畫出三年的股價與籌碼時間軸</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>可以直接試的指令</h2>
+<div class="prompt">
+<div class="hd"><span>讀文件並取一筆資料</span><button class="btn gold" type="button" data-copy="p5">複製指令</button></div>
+<p id="p5">這是資料服務的說明文件。請先告訴我取得個股日成交資料需要哪些參數，再用設定檔裡的金鑰取一筆資料給我看。金鑰只從設定檔讀取，不要寫進程式或任何說明文件。</p>
+</div>
+<div class="note" style="margin-top:16px"><p><strong>範圍：</strong>這堂課只使用行情與資料類的服務，下單類的 API 不在本班範圍。使用的資料服務名稱與申請方式，[課前公布]。</p></div>
+</section>
+
+<section>
+<h2>三層任務卡</h2>
+<div class="grid g3">
+<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">自選股籌碼看板</h3><p>用數據包畫出股價、成交量與三大法人買賣超的時間軸。</p><p class="small muted">驗收：換股票可以重畫，手算比率與看板一致，專案內找不到明碼金鑰。</p></div>
+<div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">兩個來源對一對</h3><p>比較 API 與數據包同一天的數字是否一致，寫下差異的原因。</p><p class="small muted">驗收：說得出差異來自哪裡，例如資料截止時間不同。</p></div>
+<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">斷線也不慌</h3><p>請 AI 處理額度用完與連線失敗時的重試。</p><p class="small muted">驗收：關掉網路測試，看板會顯示清楚的提示。</p></div>
+</div>
+</section>
+
+<section class="grid g2">
+<div class="card">
+<h3>交付與驗收</h3>
+<ul class="plain">
+<li>看板換股票可以重畫。</li>
+<li>手算比率與程式一致。</li>
+<li>專案內找不到明碼金鑰。</li>
+</ul>
+</div>
+<div class="card">
+<h3>課後任務</h3>
+<p>用數據包回答一個自己好奇的問題，例如某檔股票在投信連續買超後五個交易日的表現。</p>
+<p>結果只作內部學習，不對外使用。</p>
+</div>
+</section>
+
+<nav class="pager" aria-label="上下堂">
+<a href="lesson-4.html"><small>上一堂</small>第 4 堂　做出自己的晨報</a>
+<a class="next" href="lesson-6.html"><small>下一堂</small>第 6 堂　Skill 與 MCP</a>
+</nav>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

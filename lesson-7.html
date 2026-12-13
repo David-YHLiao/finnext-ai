@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>第 7 堂｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="course" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<p class="small"><a href="course.html">課程</a> / 第 7 堂</p>
+<h1>第 7 堂　GitHub，存檔、回到上一版、和同事交換</h1>
+<p class="lead">[上課日期待公布] · 120 分鐘</p>
+<div class="stamps"><span>能力印章</span><span class="stamp">把專案存到 GitHub 私有庫</span><span class="stamp">回到上一版並重跑同事的專案</span></div>
+
+<section class="grid g2">
+<div class="card">
+<h3>這堂課結束時你會</h3>
+<ul class="plain">
+<li>讓 AI 幫專案做版本存檔，改壞了能回到上一版。</li>
+<li>把專案放到 GitHub 的私有儲存庫。</li>
+<li>取得同事的專案，在自己的電腦重跑。</li>
+<li>交出作品：GitHub 私有作品庫與一個試算小工具。</li>
+</ul>
+</div>
+<div class="card">
+<h3>上課前</h3>
+<ul class="plain">
+<li>註冊 GitHub 個人帳號，並開啟兩步驟驗證。</li>
+<li>帶著前幾堂的專案與 Skill 草稿。</li>
+<li>在 <code>C:\FINNEXT</code> 底下新增 <code>L7</code> 資料夾。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>課堂流程</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td>00–10</td><th>作品回顧</th><td>看第 6 堂的 Skill。</td></tr>
+<tr><td>10–30</td><th>時光機與保險箱</th><td>Git 是時光機，GitHub 是雲端的保險箱與交換站。認識四個詞。講師示範把檔案改壞，再回到上一版。</td></tr>
+<tr><td>30–60</td><th>第一次上傳（跟做）</th><td>在 GitHub 網頁建立一個私有儲存庫。請 AI 開始版本管理、建立不上傳清單、做第一次存檔並上傳。第一次上傳時依視窗完成登入。在內建終端機看 AI 下了哪些指令，看得懂就好。</td></tr>
+<tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
+<tr><td>70–100</td><th>小工具與存檔習慣（自己做）</th><td>做一個單頁小工具：定期定額試算或股利試算。每完成一步請 AI 存檔一次，存檔說明用中文寫清楚。故意改壞一處，再回到上一版。完成後上傳。</td></tr>
+<tr><td>100–115</td><th>互驗</th><td>把同伴加為協作者，對方取得專案並重跑。互相檢查儲存庫裡沒有金鑰、數據包與客戶資料。</td></tr>
+<tr><td>115–120</td><th>作業說明</th><td>說明第 8 堂的發表規則。</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="grid g2">
+<div>
+<h2>先認識四個詞</h2>
+<div class="card">
+<dl>
+<dt>儲存庫</dt><dd>放專案的地方，裡面保存每一個版本的紀錄。</dd>
+<dt>存檔（commit）</dt><dd>留下一個可以回去的版本，附一句說明改了什麼。</dd>
+<dt>上傳（push）</dt><dd>把電腦裡的存檔送到 GitHub。</dd>
+<dt>取得（clone）</dt><dd>把 GitHub 上的專案整份抓到自己的電腦。</dd>
+</dl>
+</div>
+</div>
+<div>
+<h2>不上傳清單</h2>
+<div class="note">
+<p>這三樣東西排除在版本管理之外，永遠不上傳：</p>
+<ul class="plain">
+<li>金鑰設定檔。</li>
+<li>數據包。</li>
+<li>任何含客戶資料的檔案。練習資料夾裡本來就不應該有。</li>
+</ul>
+<p style="margin-top:10px">儲存庫一律設為私有。上傳前請 AI 再檢查一次。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>可以直接試的指令</h2>
+<div class="prompt">
+<div class="hd"><span>開始版本管理並上傳</span><button class="btn gold" type="button" data-copy="p7">複製指令</button></div>
+<p id="p7">請幫這個專案開始版本管理。先建立不上傳清單，把金鑰設定檔和數據包排除在外，再做第一次存檔，存檔說明用中文寫清楚改了什麼。接著上傳到我提供的私有儲存庫網址。每一步動手前先告訴我會做什麼。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>回到上一版</span><button class="btn line" type="button" data-copy="p7b">複製指令</button></div>
+<p id="p7b">我剛才的修改做壞了。請先列出最近幾次存檔的時間與說明，告訴我回到上一版會影響哪些檔案，等我確認再動手。</p>
+</div>
+</section>
+
+<section>
+<h2>三層任務卡</h2>
+<div class="grid g3">
+<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">私有作品庫與試算小工具</h3><p>把專案上傳到私有儲存庫，再做一個試算小工具，每一步都存檔。</p><p class="small muted">驗收：GitHub 上看得到專案與說明文件，能回到上一版，儲存庫裡沒有金鑰。</p></div>
+<div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">用分支試做新功能</h3><p>請 AI 開一條分支試做一個新功能，滿意後再合併回來。</p><p class="small muted">驗收：說得出分支的用途，合併後功能正常。</p></div>
+<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">給同伴一個修改建議</h3><p>到同伴的儲存庫提出一個修改建議，由對方決定要不要採用。</p><p class="small muted">驗收：對方看得懂建議改了什麼。</p></div>
+</div>
+</section>
+
+<section class="grid g2">
+<div class="card">
+<h3>交付與驗收</h3>
+<ul class="plain">
+<li>GitHub 私有庫看得到專案與說明文件。</li>
+<li>能回到上一個版本。</li>
+<li>同伴取得後重跑成功。</li>
+<li>儲存庫裡沒有金鑰、數據包與客戶資料。</li>
+</ul>
+</div>
+<div class="card">
+<h3>課後任務</h3>
+<p>準備第 8 堂的三分鐘示範，先寫好一段作品說明：這個作品解決什麼問題、怎麼用、怎麼核對。</p>
+</div>
+</section>
+
+<nav class="pager" aria-label="上下堂">
+<a href="lesson-6.html"><small>上一堂</small>第 6 堂　Skill 與 MCP</a>
+<a class="next" href="lesson-8.html"><small>下一堂</small>第 8 堂　結業發表</a>
+</nav>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>

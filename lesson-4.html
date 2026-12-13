@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>第 4 堂｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="course" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<p class="small"><a href="course.html">課程</a> / 第 4 堂</p>
+<h1>第 4 堂　連上公開資料，做出自己的晨報</h1>
+<p class="lead">[上課日期待公布] · 120 分鐘</p>
+<div class="stamps"><span>能力印章</span><span class="stamp">取得公開資料並標示日期與來源</span><span class="stamp">寫專案說明書並重跑</span></div>
+
+<section class="grid g2">
+<div class="card">
+<h3>這堂課結束時你會</h3>
+<ul class="plain">
+<li>讓 AI 自己去取得證交所的公開資料並存檔。</li>
+<li>寫下第一份專案說明書，關掉重開也能用一句話重跑。</li>
+<li>交出作品：每天可以重跑的個人晨報產生器。</li>
+</ul>
+</div>
+<div class="card">
+<h3>上課前</h3>
+<ul class="plain">
+<li>選好三檔自選股。</li>
+<li>在 <code>C:\FINNEXT</code> 底下新增 <code>L4</code> 資料夾。</li>
+<li>看一期<a href="daily/index.html">《台美股晨報》</a>，那就是這堂課的成品參考。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>課堂流程</h2>
+<div class="card tw">
+<table>
+<thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td>00–10</td><th>作品回顧</th><td>看第 3 堂的週報，分享一個回查原文抓到錯誤的例子。</td></tr>
+<tr><td>10–25</td><th>白話認識 API</th><td>用餐廳比喻認識 API。說明資料日期與截稿時間，以及公開資料與需授權資料的差別。</td></tr>
+<tr><td>25–60</td><th>取得資料（跟做）</th><td>請 AI 從證交所公開資料取得三檔個股的盤後行情與三大法人買賣超，存成檔案。先看一筆原始資料認欄位，再到官網對照一筆。</td></tr>
+<tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
+<tr><td>70–100</td><th>做晨報（自己做）</th><td>用存好的檔案產生晨報頁，內容含大盤概況、自選股、法人動向與今日留意。寫專案說明書。關閉後重開，用一句「出今天的晨報」重跑。</td></tr>
+<tr><td>100–115</td><th>互驗</th><td>與同伴交換自選股重跑一次。用休市日測試，畫面應顯示最近一個有效交易日。</td></tr>
+<tr><td>115–120</td><th>作業說明</th><td>連續三個交易日出晨報，記錄每次是否成功。</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="grid g2">
+<div>
+<h2>白話認識 API</h2>
+<div class="card">
+<dl>
+<dt>菜單</dt><dd>說明文件。寫著有哪些資料可以點、要怎麼點。</dd>
+<dt>點餐窗口</dt><dd>API。程式照菜單把需求送進去的地方。</dd>
+<dt>餐點</dt><dd>資料。窗口照你點的內容送出來。</dd>
+</dl>
+</div>
+</div>
+<div>
+<h2>專案說明書寫什麼</h2>
+<div class="card">
+<ul class="plain">
+<li>自選股清單。</li>
+<li>晨報的版型與語氣。</li>
+<li>資料來源與存檔位置。</li>
+<li>合規提醒：每個數字註明日期與來源。</li>
+</ul>
+<p class="small muted" style="margin-top:10px">Claude Code 用 <code>CLAUDE.md</code>，Codex 用 <code>AGENTS.md</code>。AI 每次開工都會先讀它。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>可以直接試的指令</h2>
+<div class="prompt">
+<div class="hd"><span>取得資料並出晨報</span><button class="btn gold" type="button" data-copy="p4">複製指令</button></div>
+<p id="p4">請從臺灣證券交易所的公開資料取得我三檔自選股上一個交易日的收盤行情和三大法人買賣超，存成檔案並註明資料日期與來源。再用這些檔案做一頁晨報。抓不到的資料標示「待更新」，並告訴我原因。</p>
+</div>
+<div class="note" style="margin-top:16px"><p><strong>提醒：</strong>自己做的晨報是內部學習用。對外使用前，自己核對來源並依公司規定送審，內容不作為個股推介。</p></div>
+</section>
+
+<section>
+<h2>三層任務卡</h2>
+<div class="grid g3">
+<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">個人晨報產生器</h3><p>取得資料、存檔、出晨報，並寫好專案說明書。</p><p class="small muted">驗收：一句話可以重跑，換股票可用，每個數字有日期與來源。</p></div>
+<div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">重跑不出錯</h3><p>處理資料晚到的情況，並讓同一天重跑時不重複存檔。</p><p class="small muted">驗收：同一天跑兩次，存下來的檔案只有一份。</p></div>
+<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">投信連續買超天數</h3><p>在晨報加入投信連續買超天數，用零買超與轉賣的日子測試判定。</p><p class="small muted">驗收：三種情況的天數都算對。</p></div>
+</div>
+</section>
+
+<section class="grid g2">
+<div class="card">
+<h3>交付與驗收</h3>
+<ul class="plain">
+<li>一句話可以重跑。</li>
+<li>換股票可用。</li>
+<li>每個數字有日期與來源。</li>
+<li>抽查一筆，與官方資料一致。</li>
+</ul>
+</div>
+<div class="card">
+<h3>課後任務</h3>
+<p>連續三個交易日出晨報，記錄每次是否成功。</p>
+<p>想好一件最想交給 AI 固定處理的例行工作，第 6 堂會用到。</p>
+</div>
+</section>
+
+<nav class="pager" aria-label="上下堂">
+<a href="lesson-3.html"><small>上一堂</small>第 3 堂　Excel、PDF 與簡報</a>
+<a class="next" href="lesson-5.html"><small>下一堂</small>第 5 堂　串接 API 與數據包</a>
+</nav>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>
