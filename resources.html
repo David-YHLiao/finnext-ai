@@ -15,7 +15,7 @@
 <p class="lead">卡關急救、常用指令、範本、名詞小辭典、兩種工具的對照，以及上課守則。</p>
 <nav class="btns" aria-label="本頁內容">
 <a class="btn line sm" href="#rescue">卡關急救</a>
-<a class="btn line sm" href="#prompts">常用的六句話</a>
+<a class="btn line sm" href="#prompts">常用的七句話</a>
 <a class="btn line sm" href="#templates">範本</a>
 <a class="btn line sm" href="#glossary">名詞小辭典</a>
 <a class="btn line sm" href="#compare">工具對照</a>
@@ -42,14 +42,17 @@
 <details><summary>檔名出現亂碼，或路徑錯誤</summary><p>把資料夾放在 <code>C:\FINNEXT</code> 底下，資料夾名稱用英文與數字。</p></details>
 <details><summary>連不上或一直轉圈</summary><p>換一個網路，例如手機熱點。公司網路可能擋住 AI 服務。</p></details>
 <details><summary>顯示用量已達上限</summary><p>等額度重置後再繼續。課堂中先和同桌共用一台電腦。</p></details>
+<details><summary>AI 改壞了，想回到之前的版本</summary><p>請 AI 列出最近幾次存檔，再回到你要的那一版。每堂課下課前都有存檔上傳，最多只損失當堂的修改。</p></details>
+<details><summary>上傳 GitHub 時沒有跳出登入視窗</summary><p>視窗可能被擋在後面，看一下工作列。還是沒有，就把 AI 顯示的訊息貼回給它，請它說明怎麼處理。</p></details>
+<details><summary>上傳被拒絕，或說找不到儲存庫</summary><p>檢查貼給 AI 的網址是否完整，登入的 GitHub 帳號是否就是建立儲存庫的那一個。</p></details>
 <details><summary>看不到副檔名</summary><p>Windows 11 在檔案總管點「檢視」、「顯示」、勾選「副檔名」。Windows 10 在「檢視」分頁勾選「副檔名」。</p></details>
 <details><summary>Codex 無法啟動</summary><p>Windows 使用者名稱是中文時可能發生，請找助教處理。</p></details>
 </div>
 </section>
 
 <section id="prompts">
-<h2>常用的六句話</h2>
-<p>不管交辦什麼工作，這六句話都用得上。按複製，貼到輸入框，把括號裡的字換成你的內容。</p>
+<h2>常用的七句話</h2>
+<p>不管交辦什麼工作，這七句話都用得上。按複製，貼到輸入框，把括號裡的字換成你的內容。</p>
 <div class="grid g2">
 <div class="prompt"><div class="hd"><span>1　先看不動</span><button class="btn line sm" type="button" data-copy="q1">複製</button></div><p id="q1">請先看這個資料夾裡有哪些檔案，列成表格給我，先不要更動任何檔案。</p></div>
 <div class="prompt"><div class="hd"><span>2　先提方案</span><button class="btn line sm" type="button" data-copy="q2">複製</button></div><p id="q2">先告訴我你打算怎麼做，等我確認再動手。</p></div>
@@ -57,6 +60,7 @@
 <div class="prompt"><div class="hd"><span>4　三句話回報問題</span><button class="btn line sm" type="button" data-copy="q4">複製</button></div><p id="q4">我看到（現象）。應該是（預期）。請檢查並修正，再告訴我原本錯在哪裡。</p></div>
 <div class="prompt"><div class="hd"><span>5　請它教我核對</span><button class="btn line sm" type="button" data-copy="q5">複製</button></div><p id="q5">完成後告訴我可以怎麼核對，並列出每個數字的資料日期與來源。</p></div>
 <div class="prompt"><div class="hd"><span>6　復原上一步</span><button class="btn line sm" type="button" data-copy="q6">複製</button></div><p id="q6">剛才的修改請復原，回到修改前的狀態，並告訴我復原了哪些檔案。</p></div>
+<div class="prompt"><div class="hd"><span>7　下課前存檔並上傳</span><button class="btn line sm" type="button" data-copy="q7">複製</button></div><p id="q7">請幫我把今天的成果存檔並上傳到 GitHub。存檔說明用中文寫清楚今天做了什麼。上傳前先列出這次會上傳哪些檔案，並檢查裡面有沒有金鑰或不該上傳的資料。</p></div>
 </div>
 </section>
 
@@ -90,7 +94,10 @@
 <dt>數據包</dt><dd>整包下載好的資料，適合一次查大量歷史資料。</dd>
 <dt>MCP</dt><dd>統一規格的插座。資料與工具接上後，AI 可以直接使用。</dd>
 <dt>Skill</dt><dd>寫給 AI 的標準作業流程。存好之後用一個斜線指令就能重跑。</dd>
-<dt>Git 與 GitHub</dt><dd>Git 是時光機，每次存檔留下一個可以回去的版本。GitHub 是放在雲端的保險箱與交換站。</dd>
+<dt>Git 與 GitHub</dt><dd>Git 是時光機，每次存檔留下一個可以回去的版本。GitHub 是放在雲端的保險箱與交換站。從第 0 堂就開始用。</dd>
+<dt>儲存庫</dt><dd>GitHub 上放專案的地方。整門課的作品都放在自己的私有儲存庫 <code>finnext-lab</code>。</dd>
+<dt>存檔與上傳</dt><dd>存檔是留下一個可以回去的版本，上傳是把存檔送到 GitHub。兩件事都請 AI 代做。</dd>
+<dt>不上傳清單</dt><dd>列出哪些檔案永遠不上傳，例如金鑰設定檔與數據包。第 0 堂就請 AI 建好。</dd>
 </dl>
 </div>
 </section>
@@ -108,6 +115,7 @@
 <tr><th>先規劃再動手</th><td>Plan 模式</td><td>請它先提計畫，同意後再執行</td></tr>
 <tr><th>重複使用的做法</th><td>Skill（斜線指令）</td><td>Skill</td></tr>
 <tr><th>外接工具與資料</th><td>連接器（MCP）</td><td>MCP 伺服器</td></tr>
+<tr><th>存檔與上傳 GitHub</th><td>請 AI 代做</td><td>做法相同</td></tr>
 </tbody>
 </table>
 </div>

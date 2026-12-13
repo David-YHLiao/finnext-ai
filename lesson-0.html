@@ -5,32 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<title>第 0 堂 安裝門診｜FINNEXT AI 學院</title>
+<title>第 0 堂 安裝與 GitHub 起步｜FINNEXT AI 學院</title>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="course" data-base="">
 <header class="nav" id="nav"></header>
 <main class="wrap">
 <p class="small"><a href="course.html">課程</a> / 第 0 堂</p>
-<h1>第 0 堂　安裝門診</h1>
-<p class="lead">12 月 18 日前完成。照著做約 20 到 30 分鐘，裝不起來就帶到安裝門診，[門診時間待公布]。</p>
+<h1>第 0 堂　安裝與 GitHub 起步</h1>
+<p class="lead">12 月 18 日前完成。照著做約 40 到 50 分鐘。卡住就帶到安裝門診，[門診時間待公布]。</p>
+
+<section>
+<h2>這一堂要完成三件事</h2>
+<div class="grid g3">
+<div class="card"><div class="num">01</div><h3>安裝</h3><p class="muted">裝好 Claude 桌面版與 Git for Windows，開得了 Code 分頁。</p><p class="small"><a href="#install">看步驟</a></p></div>
+<div class="card"><div class="num">02</div><h3>健檢任務</h3><p class="muted">讓 AI 在練習資料夾裡新增一個檔案，確認一切正常。</p><p class="small"><a href="#check">看步驟</a></p></div>
+<div class="card"><div class="num">03</div><h3>GitHub 起步</h3><p class="muted">註冊帳號、建立私有儲存庫，把第一個檔案存上去。</p><p class="small"><a href="#github">看步驟</a></p></div>
+</div>
+</section>
 
 <section>
 <h2>先準備好</h2>
 <div class="card">
 <dl>
-<dt>帳號</dt><dd>Claude 的 Pro 以上方案。免費方案不含 Claude Code，點進 Code 分頁會看到升級提示。</dd>
+<dt>Claude 帳號</dt><dd>Claude 的 Pro 以上方案。免費方案不含 Claude Code，點進 Code 分頁會看到升級提示。</dd>
+<dt>GitHub 帳號</dt><dd>個人帳號，免費方案就可以建立私有儲存庫。還沒有帳號沒關係，下面的步驟會帶你註冊。</dd>
 <dt>筆電</dt><dd>自己的 Windows 10 或 11 筆電，記憶體 4 GB 以上，可以安裝軟體。</dd>
 <dt>網路</dt><dd>能連到外部網路。公司網路若擋住 AI 服務，改用家裡網路或手機熱點。</dd>
 </dl>
 </div>
 </section>
 
-<section>
-<h2>路線 A：Claude Code（課程主線）</h2>
+<section id="install">
+<h2>一、安裝 Claude Code（課程主線）</h2>
 <ol class="steps card">
 <li><strong>安裝 Claude 桌面版。</strong>到 <a href="https://claude.com/download">Claude 下載頁</a>下載 Windows 版安裝檔，執行後從開始功能表開啟 Claude，用你的帳號登入。</li>
-<li><strong>安裝 Git for Windows。</strong>到 <a href="https://git-scm.com/downloads/win">Git 下載頁</a>下載安裝檔，安裝過程全部用預設值，一路按 Next。Windows 第一次開啟 Code 分頁需要它。</li>
+<li><strong>安裝 Git for Windows。</strong>到 <a href="https://git-scm.com/downloads/win">Git 下載頁</a>下載安裝檔，安裝過程全部用預設值，一路按 Next。AI 幫你存檔、上傳 GitHub 都靠它。</li>
 <li><strong>重新啟動 Claude。</strong>完全關閉後再開啟，點側邊欄上方的 <code>Code</code> 分頁。</li>
 <li><strong>建立練習資料夾。</strong>打開檔案總管，在 C 槽新增資料夾 <code>C:\FINNEXT</code>，裡面再新增 <code>L0</code>。資料夾名稱請用英文與數字。</li>
 <li><strong>開啟資料夾。</strong>在 Code 分頁輸入框下方，環境選 <code>Local</code>，資料夾選 <code>Open folder</code> 後指到 <code>C:\FINNEXT\L0</code>。</li>
@@ -38,8 +48,8 @@
 </ol>
 </section>
 
-<section>
-<h2>健檢任務</h2>
+<section id="check">
+<h2>二、健檢任務</h2>
 <p>在 Code 分頁貼上下面這段話送出。看到 AI 詢問權限時，先讀它要做什麼，再按允許。</p>
 <div class="prompt">
 <div class="hd"><span>健檢指令</span><button class="btn gold" type="button" data-copy="p0">複製指令</button></div>
@@ -47,8 +57,54 @@
 </div>
 <div class="note" style="margin-top:16px">
 <p><strong>完成標準：</strong>檔案總管的 <code>C:\FINNEXT\L0</code> 裡出現 <code>hello.txt</code>，打開看得到日期與「安裝成功」。</p>
-<p>把 Claude 視窗與資料夾一起截圖，第 1 堂上課時給助教看。</p>
 </div>
+</section>
+
+<section id="github">
+<h2>三、GitHub 起步</h2>
+<p>GitHub 是放在雲端的保險箱。從這一堂開始，每堂課的作品都存一份上去：電腦壞了找得回來，AI 改壞了能回到上一版，交作業也用它。指令由 AI 代下，你只要看懂它要做什麼。</p>
+<ol class="steps card">
+<li><strong>註冊 GitHub 帳號。</strong>到 <a href="https://github.com/signup">GitHub 註冊頁</a>，用個人電子郵件註冊，照畫面完成信箱驗證。帳號名稱用英文與數字。</li>
+<li><strong>建立私有儲存庫。</strong>登入後點右上角的 <code>+</code>，選 <code>New repository</code>。名稱填 <code>finnext-lab</code>，可見度選 <code>Private</code>。README、.gitignore 與 license 都不要加，直接按 <code>Create repository</code>。</li>
+<li><strong>複製儲存庫網址。</strong>建立後的頁面最上方有一段網址，按旁邊的複製圖示。</li>
+<li><strong>請 AI 做第一次存檔與上傳。</strong>回到 Claude 的 Code 分頁，貼上下方的指令，把括號那一段換成剛複製的網址。</li>
+<li><strong>登入 GitHub。</strong>第一次上傳時會跳出瀏覽器視窗，照畫面登入並同意。完成後 AI 會繼續上傳。</li>
+<li><strong>到 GitHub 確認。</strong>回到儲存庫頁面重新整理，看得到 <code>L0</code> 資料夾與 <code>hello.txt</code> 就完成了。</li>
+</ol>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>第一次存檔與上傳</span><button class="btn gold" type="button" data-copy="p0g">複製指令</button></div>
+<p id="p0g">請把 C:\FINNEXT 這個資料夾交給 Git 做版本管理，並上傳到我的 GitHub 私有儲存庫，網址是（貼上你的儲存庫網址）。請依序做四件事：一、建立不上傳清單，先排除 .env 這類金鑰設定檔與系統暫存檔。二、存檔的署名用我的 GitHub 帳號名稱，信箱用 GitHub 的 noreply 信箱。三、做第一次存檔，說明寫「第 0 堂：健檢完成」。四、上傳。每一步動手前先告訴我你要做什麼。</p>
+</div>
+<div class="note" style="margin-top:16px">
+<p><strong>完成標準：</strong>GitHub 的 <code>finnext-lab</code> 頁面看得到 <code>L0</code> 資料夾與 <code>hello.txt</code>，名稱旁邊標示 Private。</p>
+<p>把這個畫面截圖，第 1 堂上課時給助教看。</p>
+</div>
+<div class="grid g2" style="margin-top:20px">
+<div class="card">
+<h3>加一道鎖：兩步驟驗證</h3>
+<p>帳號裡放的是你的作品，請開啟兩步驟驗證。點右上角的頭像，選 <code>Settings</code>，左側選 <code>Password and authentication</code>，按 <code>Enable two-factor authentication</code>。</p>
+<p>GitHub 建議用手機的驗證器 App 掃描畫面上的條碼，也可以選簡訊。最後按 <code>Download</code> 把復原碼存在安全的地方。</p>
+<p class="small muted">不確定怎麼設定，帶到安裝門診一起做。</p>
+</div>
+<div class="card">
+<h3>三個名詞先認識</h3>
+<dl>
+<dt>儲存庫</dt><dd>GitHub 上放專案的地方。整門課的作品都放在 <code>finnext-lab</code>。</dd>
+<dt>存檔</dt><dd>留下一個可以回去的版本，附一句說明。</dd>
+<dt>上傳</dt><dd>把電腦裡的存檔送到 GitHub。</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="save">
+<h2>之後每堂課下課前，說這一句</h2>
+<p>從第 1 堂開始，每堂課結束前都請 AI 存檔並上傳一次。作品就這樣一堂一堂累積在你的儲存庫裡。</p>
+<div class="prompt">
+<div class="hd"><span>存檔並上傳</span><button class="btn line" type="button" data-copy="p0s">複製指令</button></div>
+<p id="p0s">請幫我把今天的成果存檔並上傳到 GitHub。存檔說明用中文寫清楚今天做了什麼。上傳前先列出這次會上傳哪些檔案，並檢查裡面有沒有金鑰或不該上傳的資料。</p>
+</div>
+<p class="small muted" style="margin-top:12px">儲存庫一律設為私有。練習資料夾只放課程的假資料與公開資料，客戶資料不放進來，也就不會被上傳。</p>
 </section>
 
 <section>
@@ -57,24 +113,29 @@
 <p>已經訂閱 ChatGPT Plus 以上、想兩種工具都試的同仁再做這一段。課堂示範以 Claude Code 為主，Codex 有對照卡可以跟做。</p>
 <ol class="plain" style="padding-left:22px">
 <li>從 <a href="https://apps.microsoft.com/detail/9plm9xgg6vks">Microsoft Store</a> 安裝 ChatGPT 桌面版並登入，Codex 內建在裡面。</li>
-<li>同樣需要 Git for Windows，路線 A 已經裝過就不用再裝。</li>
+<li>同樣需要 Git for Windows，前面已經裝過就不用再裝。</li>
 <li>開啟 <code>C:\FINNEXT\L0</code>，輸入框下方選 <code>Ask for approval</code>，再貼上同一段健檢指令。</li>
+<li>GitHub 的步驟兩種工具都一樣，指令可以直接沿用。</li>
 </ol>
 <p class="small muted">Windows 使用者名稱是中文的電腦，Codex 上市初期曾有無法啟動的回報。遇到請找助教。</p>
 </div>
 </section>
 
 <section>
-<h2>裝不起來的時候</h2>
+<h2>卡住的時候</h2>
 <div class="card tw">
 <table>
 <thead><tr><th>狀況</th><th>處理方式</th></tr></thead>
 <tbody>
 <tr><th>點 Code 分頁出現升級提示</th><td>帳號還是免費方案，訂閱 Pro 以上後重新登入。</td></tr>
-<tr><th>Code 分頁要求安裝 Git</th><td>完成路線 A 的第 2 步，然後完全關閉 Claude 再開啟。</td></tr>
+<tr><th>Code 分頁要求安裝 Git</th><td>完成第一部分的第 2 步，然後完全關閉 Claude 再開啟。</td></tr>
 <tr><th>安裝檔被擋下來</th><td>公司電腦常有安裝限制，請改用個人筆電。</td></tr>
 <tr><th>登入後一直轉圈或連不上</th><td>換一個網路試試，例如手機熱點。</td></tr>
 <tr><th>AI 說找不到資料夾</th><td>確認資料夾在 <code>C:\FINNEXT\L0</code>，不要放在桌面或 OneDrive 同步的位置。</td></tr>
+<tr><th>上傳時沒有跳出登入視窗</th><td>視窗可能被擋在後面，看一下工作列。還是沒有，就把 AI 顯示的訊息貼回給它，請它說明怎麼處理。</td></tr>
+<tr><th>上傳被拒絕，或說找不到儲存庫</th><td>檢查貼給 AI 的網址是否完整，登入的 GitHub 帳號是否就是建立儲存庫的那一個。</td></tr>
+<tr><th>建立儲存庫時加了 README，上傳失敗</th><td>把錯誤訊息貼回給 AI，請它先把 GitHub 上的內容合併下來，再上傳一次。</td></tr>
+<tr><th>儲存庫不小心建成公開</th><td>到儲存庫的 <code>Settings</code>，拉到最下方的 <code>Danger Zone</code>，按 <code>Change visibility</code> 改成私有。</td></tr>
 </tbody>
 </table>
 </div>

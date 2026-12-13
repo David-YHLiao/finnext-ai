@@ -12,25 +12,25 @@
 <header class="nav" id="nav"></header>
 <main class="wrap">
 <p class="small"><a href="course.html">課程</a> / 第 7 堂</p>
-<h1>第 7 堂　GitHub，存檔、回到上一版、和同事交換</h1>
+<h1>第 7 堂　GitHub 進階，回到上一版、和同事交換</h1>
 <p class="lead">[上課日期待公布] · 120 分鐘</p>
-<div class="stamps"><span>能力印章</span><span class="stamp">把專案存到 GitHub 私有庫</span><span class="stamp">回到上一版並重跑同事的專案</span></div>
+<div class="stamps"><span>能力印章</span><span class="stamp">看懂版本紀錄並回到上一版</span><span class="stamp">取得同事的專案並重跑</span></div>
 
 <section class="grid g2">
 <div class="card">
 <h3>這堂課結束時你會</h3>
 <ul class="plain">
-<li>讓 AI 幫專案做版本存檔，改壞了能回到上一版。</li>
-<li>把專案放到 GitHub 的私有儲存庫。</li>
-<li>取得同事的專案，在自己的電腦重跑。</li>
-<li>交出作品：GitHub 私有作品庫與一個試算小工具。</li>
+<li>看懂自己前六堂存下來的版本紀錄。</li>
+<li>AI 改壞了，能請它回到上一版。</li>
+<li>把同事加進儲存庫，取得對方的專案在自己的電腦重跑。</li>
+<li>交出作品：一個試算小工具，與一次專案交換的紀錄。</li>
 </ul>
 </div>
 <div class="card">
 <h3>上課前</h3>
 <ul class="plain">
-<li>註冊 GitHub 個人帳號，並開啟兩步驟驗證。</li>
-<li>帶著前幾堂的專案與 Skill 草稿。</li>
+<li>前六堂的作品都已經存檔並上傳到 <code>finnext-lab</code>。</li>
+<li>帶著第 6 堂課後寫的 Skill 草稿。</li>
 <li>在 <code>C:\FINNEXT</code> 底下新增 <code>L7</code> 資料夾。</li>
 </ul>
 </div>
@@ -43,11 +43,11 @@
 <thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
 <tbody>
 <tr><td>00–10</td><th>作品回顧</th><td>看第 6 堂的 Skill。</td></tr>
-<tr><td>10–30</td><th>時光機與保險箱</th><td>Git 是時光機，GitHub 是雲端的保險箱與交換站。認識四個詞。講師示範把檔案改壞，再回到上一版。</td></tr>
-<tr><td>30–60</td><th>第一次上傳（跟做）</th><td>在 GitHub 網頁建立一個私有儲存庫。請 AI 開始版本管理、建立不上傳清單、做第一次存檔並上傳。第一次上傳時依視窗完成登入。在內建終端機看 AI 下了哪些指令，看得懂就好。</td></tr>
+<tr><td>10–30</td><th>時光機怎麼用</th><td>從第 0 堂到現在，每堂課都存了檔。回顧四個詞，看一次自己的版本紀錄。講師示範把檔案改壞，再回到上一版。</td></tr>
+<tr><td>30–60</td><th>回到上一版（跟做）</th><td>請 AI 列出最近的存檔，用白話說明每次改了什麼。故意改壞一處，請 AI 回到上一版。在內建終端機看 AI 下了哪些指令，看得懂就好。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
-<tr><td>70–100</td><th>小工具與存檔習慣（自己做）</th><td>做一個單頁小工具：定期定額試算或股利試算。每完成一步請 AI 存檔一次，存檔說明用中文寫清楚。故意改壞一處，再回到上一版。完成後上傳。</td></tr>
-<tr><td>100–115</td><th>互驗</th><td>把同伴加為協作者，對方取得專案並重跑。互相檢查儲存庫裡沒有金鑰、數據包與客戶資料。</td></tr>
+<tr><td>70–100</td><th>小工具與存檔習慣（自己做）</th><td>做一個單頁小工具：定期定額試算或股利試算。每完成一步請 AI 存檔一次，存檔說明用中文寫清楚。完成後上傳。</td></tr>
+<tr><td>100–115</td><th>交換與互驗</th><td>把同伴加為協作者，對方取得專案並重跑。互相檢查儲存庫裡沒有金鑰、數據包與客戶資料。</td></tr>
 <tr><td>115–120</td><th>作業說明</th><td>說明第 8 堂的發表規則。</td></tr>
 </tbody>
 </table>
@@ -56,7 +56,7 @@
 
 <section class="grid g2">
 <div>
-<h2>先認識四個詞</h2>
+<h2>四個詞再看一次</h2>
 <div class="card">
 <dl>
 <dt>儲存庫</dt><dd>放專案的地方，裡面保存每一個版本的紀錄。</dd>
@@ -67,15 +67,11 @@
 </div>
 </div>
 <div>
-<h2>不上傳清單</h2>
+<h2>把同事加進來</h2>
 <div class="note">
-<p>這三樣東西排除在版本管理之外，永遠不上傳：</p>
-<ul class="plain">
-<li>金鑰設定檔。</li>
-<li>數據包。</li>
-<li>任何含客戶資料的檔案。練習資料夾裡本來就不應該有。</li>
-</ul>
-<p style="margin-top:10px">儲存庫一律設為私有。上傳前請 AI 再檢查一次。</p>
+<p>到自己的儲存庫，點 <code>Settings</code>，左側選 <code>Collaborators</code>，按 <code>Add people</code>，輸入同伴的 GitHub 帳號。</p>
+<p>對方會收到邀請信，接受後才看得到你的儲存庫。</p>
+<p>加進來的人看得到整個儲存庫，所以加之前先請 AI 檢查一次：裡面沒有金鑰、數據包與客戶資料。</p>
 </div>
 </div>
 </section>
@@ -83,19 +79,23 @@
 <section>
 <h2>可以直接試的指令</h2>
 <div class="prompt">
-<div class="hd"><span>開始版本管理並上傳</span><button class="btn gold" type="button" data-copy="p7">複製指令</button></div>
-<p id="p7">請幫這個專案開始版本管理。先建立不上傳清單，把金鑰設定檔和數據包排除在外，再做第一次存檔，存檔說明用中文寫清楚改了什麼。接著上傳到我提供的私有儲存庫網址。每一步動手前先告訴我會做什麼。</p>
+<div class="hd"><span>看版本紀錄</span><button class="btn gold" type="button" data-copy="p7">複製指令</button></div>
+<p id="p7">請列出這個專案最近十次存檔的時間與說明，用白話告訴我每一次改了什麼。先不要更動任何檔案。</p>
 </div>
 <div class="prompt" style="margin-top:16px">
 <div class="hd"><span>回到上一版</span><button class="btn line" type="button" data-copy="p7b">複製指令</button></div>
-<p id="p7b">我剛才的修改做壞了。請先列出最近幾次存檔的時間與說明，告訴我回到上一版會影響哪些檔案，等我確認再動手。</p>
+<p id="p7b">我剛才的修改做壞了。請告訴我回到上一次存檔會影響哪些檔案，等我確認再動手。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>取得同伴的專案</span><button class="btn line" type="button" data-copy="p7c">複製指令</button></div>
+<p id="p7c">請把同伴的儲存庫取得到 L7 裡一個叫「同伴專案」的新資料夾，網址是（貼上同伴給你的網址）。把這個資料夾加進我的不上傳清單。取得後先讀說明文件，告訴我這個專案怎麼執行，先不要動手。</p>
 </div>
 </section>
 
 <section>
 <h2>三層任務卡</h2>
 <div class="grid g3">
-<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">私有作品庫與試算小工具</h3><p>把專案上傳到私有儲存庫，再做一個試算小工具，每一步都存檔。</p><p class="small muted">驗收：GitHub 上看得到專案與說明文件，能回到上一版，儲存庫裡沒有金鑰。</p></div>
+<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">回到上一版與試算小工具</h3><p>看懂版本紀錄、回到上一版一次，再做一個試算小工具，每一步都存檔。</p><p class="small muted">驗收：說得出最近三次存檔各改了什麼，小工具已上傳。</p></div>
 <div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">用分支試做新功能</h3><p>請 AI 開一條分支試做一個新功能，滿意後再合併回來。</p><p class="small muted">驗收：說得出分支的用途，合併後功能正常。</p></div>
 <div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">給同伴一個修改建議</h3><p>到同伴的儲存庫提出一個修改建議，由對方決定要不要採用。</p><p class="small muted">驗收：對方看得懂建議改了什麼。</p></div>
 </div>
@@ -105,9 +105,9 @@
 <div class="card">
 <h3>交付與驗收</h3>
 <ul class="plain">
-<li>GitHub 私有庫看得到專案與說明文件。</li>
 <li>能回到上一個版本。</li>
-<li>同伴取得後重跑成功。</li>
+<li>試算小工具已存檔並上傳。</li>
+<li>同伴取得你的專案後重跑成功。</li>
 <li>儲存庫裡沒有金鑰、數據包與客戶資料。</li>
 </ul>
 </div>

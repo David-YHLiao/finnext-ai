@@ -14,7 +14,7 @@
     NAV.forEach(function (n) {
       h += '<a href="' + base + n[2] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
     });
-    h += '</nav><a class="btn gold sm" href="' + base + 'lesson-0.html">課前安裝</a><button id="menu" type="button" aria-expanded="false" aria-controls="links">選單</button></div>';
+    h += '</nav><a class="btn gold sm" href="' + base + 'lesson-0.html">課前準備</a><button id="menu" type="button" aria-expanded="false" aria-controls="links">選單</button></div>';
     nav.innerHTML = h;
     var menu = document.getElementById('menu');
     var links = document.getElementById('links');
