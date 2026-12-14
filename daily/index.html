@@ -6,21 +6,28 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <title>AI 日報與週報｜FINNEXT AI 學院</title>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=3e90500c86">
 </head>
 <body data-page="daily" data-base="../">
 <header class="nav" id="nav"></header>
 <main class="wrap">
+<div id="gate-off" hidden>
+<h1>AI 日報與週報</h1>
+<div class="note" style="margin-top:20px"><p><strong>登入功能準備中。</strong>開放後登入就能看到每天的晨報。</p></div>
+</div>
+<p class="warn-msg" id="gate-err" role="alert" hidden></p>
+<div id="gate-on" hidden>
 <div class="sec-head">
 <div><h1>AI 日報與週報</h1><p class="lead">《台美股晨報》最新一期，每個交易日早上更新。</p></div>
 <div class="btns" style="margin-top:0"><a class="btn line" href="https://david-yhliao.github.io/daily-news/latest/" target="_blank" rel="noopener">開新分頁看</a><a class="btn line" href="https://david-yhliao.github.io/daily-news/" target="_blank" rel="noopener">過去的晨報</a></div>
 </div>
-<div class="embed"><iframe src="https://david-yhliao.github.io/daily-news/latest/" title="台美股晨報最新一期"></iframe></div>
+<div class="embed"><iframe id="daily-frame" data-src="https://david-yhliao.github.io/daily-news/latest/" title="台美股晨報最新一期"></iframe></div>
 <p class="small muted" style="margin-top:12px">晨報是市場資訊整理，不構成投資建議。對外引用前，請自己核對來源並依公司規定送審。內容沒有出現時，請按「開新分頁看」。</p>
+</div>
 <footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
 </main>
-<script src="../assets/site.js"></script>
-<script src="../assets/config.js"></script>
-<script src="../assets/app.js"></script>
+<script src="../assets/site.js?v=3e90500c86"></script>
+<script src="../assets/config.js?v=3e90500c86"></script>
+<script src="../assets/app.js?v=3e90500c86"></script>
 </body>
 </html>

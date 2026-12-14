@@ -7,7 +7,8 @@
   var page = body.getAttribute('data-page') || '';
   var configured = !!(cfg.url && cfg.key) || !!window.__finnextApi;
   // 需要登入才能看的頁面。公開首頁 index.html 的代號是 home，登入後首頁 home.html 的代號是 me，兩個不能混用
-  var MEMBER_PAGE = { me: 1, works: 1, notices: 1 };
+  var MEMBER_PAGE = { me: 1, works: 1, notices: 1, daily: 1 };
+  var PATHS = { me: 'home.html', works: 'works.html', notices: 'notices.html', daily: 'daily/' };
   var KIND = { system: ['公', '系統公告'], course: ['課', '課程提醒'], work: ['作', '作品互動'], community: ['社', '社群'], badge: ['成', '成就'], message: ['信', '站內信'], daily: ['報', '晨報'] };
   var LESSONS = [
     { n: 1, title: '從聊天到交辦，完成第一個任務', date: '2026-12-18', when: '12 月 18 日（五）15:00 到 17:00' },
@@ -40,6 +41,21 @@
     if (!e) return;
     e.textContent = (err && err.message) ? err.message : '操作沒有成功，請再試一次。';
     e.hidden = false;
+  }
+  // 登入後要回到哪一頁：只接受站內的相對路徑
+  function safeNext(n) {
+    n = n || '';
+    return /^[a-z0-9._\/-]*(#[\w-]*)?$/i.test(n) && n.charAt(0) !== '/' && n.indexOf('//') < 0 && n.indexOf('..') < 0 ? n : '';
+  }
+  function herePath() { return (base ? 'daily/' : (location.pathname.split('/').pop() || '')) + location.hash; }
+  function toLogin(next) {
+    try { sessionStorage.setItem('finnext.next', safeNext(next)); } catch (e) {}
+    location.replace(base + 'login.html');
+  }
+  function takeNext() {
+    var n = '';
+    try { n = sessionStorage.getItem('finnext.next') || ''; sessionStorage.removeItem('finnext.next'); } catch (e) {}
+    return safeNext(n);
   }
   function safeLink(link) { return /^[a-z0-9._-]+\.html(#[\w-]*)?$/i.test(link || '') ? base + link : ''; }
 
@@ -76,7 +92,8 @@
         });
       },
       signIn: function (redirect) { return sb.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: redirect } }).then(must); },
-      signOut: function () { return sb.auth.signOut(); },
+      // 只登出這一台裝置。預設會把同一個帳號在其他裝置的登入也一起登出
+      signOut: function () { return sb.auth.signOut({ scope: 'local' }); },
       profile: function () { return sb.from('profiles').select('*').eq('id', uid).maybeSingle().then(must); },
       register: function (nickname, branch, invite) {
         return sb.rpc('register_profile', { p_nickname: nickname, p_branch: branch, p_invite: invite }).then(must);
@@ -129,6 +146,13 @@
       imageUrl: function (path) {
         return sb.storage.from('works').createSignedUrl(path, 3600).then(must).then(function (d) { return d.signedUrl; });
       },
+      packUrl: function (name) {
+        return sb.storage.from('packs').createSignedUrl(name, 120, { download: name }).then(must).then(function (d) { return d.signedUrl; });
+      },
+      packs: function () { return sb.storage.from('packs').list('', { sortBy: { column: 'name', order: 'asc' } }).then(must); },
+      uploadPack: function (file) {
+        return sb.storage.from('packs').upload(file.name, file, { upsert: true, contentType: file.type || 'application/zip' }).then(must);
+      },
       setFeatured: function (id, on) { return sb.rpc('set_featured', { p_work: id, p_on: on }).then(must); },
       setHidden: function (id, on) { return sb.rpc('set_hidden', { p_work: id, p_on: on }).then(must); },
       announcements: function (n) { return sb.from('announcements').select('*').order('created_at', { ascending: false }).limit(n).then(must); },
@@ -168,7 +192,7 @@
     if (before) links.insertBefore(a, before); else links.appendChild(a);
     return a;
   }
-  function decorateNav(profile, unread) {
+  function decorateNav(profile, unread, api) {
     var links = $('links'), cta = document.querySelector('.nav .btn.sm');
     if (!links || !cta || document.querySelector('.nav-tools')) return;
     var tools = el('div', 'nav-tools');
@@ -182,10 +206,28 @@
       bell.setAttribute('aria-label', '通知' + (unread ? '，' + unread + ' 則未讀' : ''));
       bell.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
       if (unread) bell.appendChild(el('i', null, unread > 9 ? '9+' : String(unread)));
-      var me = el('a', 'me'); me.href = base + 'home.html';
+      var signOut = function (ev) {
+        if (ev) ev.preventDefault();
+        api.signOut().then(function () { location.replace(base || './'); });
+      };
+      var outM = addLink(links, '登出', 'login.html', 'only-m');
+      outM.addEventListener('click', signOut);
+      var wrap = el('div', 'me-wrap');
+      var me = el('button', 'me'); me.type = 'button';
+      me.setAttribute('aria-haspopup', 'true'); me.setAttribute('aria-expanded', 'false'); me.setAttribute('aria-controls', 'me-menu');
       me.appendChild(el('span', 'ava', (profile.nickname || '我').slice(0, 1)));
       me.appendChild(el('span', null, profile.nickname));
-      tools.appendChild(bell); tools.appendChild(me);
+      var menu = el('div', 'me-menu'); menu.id = 'me-menu'; menu.hidden = true;
+      var m1 = el('a', null, '我的首頁'); m1.href = base + 'home.html';
+      var m2 = el('a', null, '通知中心'); m2.href = base + 'notices.html';
+      var m3 = el('button', null, '登出'); m3.type = 'button'; m3.addEventListener('click', signOut);
+      menu.appendChild(m1); menu.appendChild(m2); menu.appendChild(m3);
+      var setOpen = function (on) { menu.hidden = !on; me.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+      me.addEventListener('click', function (ev) { ev.stopPropagation(); setOpen(menu.hidden); });
+      document.addEventListener('click', function (ev) { if (!wrap.contains(ev.target)) setOpen(false); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !menu.hidden) { setOpen(false); me.focus(); } });
+      wrap.appendChild(me); wrap.appendChild(menu);
+      tools.appendChild(bell); tools.appendChild(wrap);
     } else {
       var login = el('a', 'btn gold sm', '登入'); login.href = base + 'login.html';
       tools.appendChild(login);
@@ -214,7 +256,7 @@
         return api.profile().then(function (p) {
           if (!p) { to('st-reg'); $('reg-nick').focus(); return; }
           if (p.disabled) { to('st-disabled'); return; }
-          location.replace(base + 'home.html');
+          location.replace(base + (takeNext() || 'home.html'));
         });
       });
     }
@@ -229,7 +271,7 @@
       if (!nick || !branch || !invite) return fail('reg-err', new Error('三個欄位都要填。'));
       if (!$('reg-agree').checked) return fail('reg-err', new Error('請先勾選同意，才能完成註冊。'));
       $('reg-btn').disabled = true;
-      api.register(nick, branch, invite).then(function () { location.replace(base + 'home.html'); })
+      api.register(nick, branch, invite).then(function () { location.replace(base + (takeNext() || 'home.html')); })
         .catch(function (e) { $('reg-btn').disabled = false; fail('reg-err', e); });
     });
     var out = function () { api.signOut().then(function () { location.replace(base + 'login.html'); }); };
@@ -274,6 +316,27 @@
         api.addAnnouncement(t, b).then(function () { $('ann-title').value = ''; $('ann-body').value = ''; return loadAnn(); })
           .catch(function (e) { fail('ann-err', e); });
       });
+    }
+    if (me.role === 'admin') {
+      show('pack-admin', true);
+      var loadPacks = function () {
+        return api.packs().then(function (rows) {
+          var ul = $('pack-list'); ul.textContent = '';
+          rows = rows.filter(function (r) { return r.name && r.id; });
+          if (!rows.length) ul.appendChild(el('li', null, '還沒有上傳任何資料包。'));
+          rows.forEach(function (r) { ul.appendChild(el('li', null, r.name + '　' + when(r.updated_at || r.created_at) + '更新')); });
+        });
+      };
+      $('pack-form').addEventListener('submit', function (ev) {
+        ev.preventDefault(); show('pack-err', false); show('pack-ok', false);
+        var f = $('pack-file').files[0];
+        if (!f) return fail('pack-err', new Error('請先選一個壓縮檔。'));
+        if (!/^[a-z0-9._-]+\.zip$/i.test(f.name)) return fail('pack-err', new Error('檔名只能用英文、數字、點與連字號，並以 .zip 結尾，例如 finnext-l3-pack.zip。'));
+        $('pack-btn').disabled = true;
+        api.uploadPack(f).then(function () { $('pack-btn').disabled = false; $('pack-form').reset(); show('pack-ok', true); return loadPacks(); })
+          .catch(function (e) { $('pack-btn').disabled = false; fail('pack-err', e); });
+      });
+      loadPacks().catch(function (e) { fail('pack-err', e); });
     }
     $('out').addEventListener('click', function () { api.signOut().then(function () { location.replace(base || './'); }); });
 
@@ -472,6 +535,27 @@
     return load();
   }
 
+  /* ---------- 資料包下載與日報頁 ---------- */
+
+  // 課程頁上的下載按鈕：沒登入先帶去登入，登入後向後端要一個短時間有效的下載連結
+  function bindPacks(api, me) {
+    document.querySelectorAll('[data-pack]').forEach(function (b) {
+      var hint = b.parentNode.querySelector('[data-pack-hint]');
+      if (!me && hint) hint.textContent = '登入後才能下載。' + hint.textContent;
+      b.addEventListener('click', function () {
+        if (!me) return toLogin(herePath());
+        b.disabled = true;
+        api.packUrl(b.getAttribute('data-pack')).then(function (u) { b.disabled = false; location.href = u; })
+          .catch(function () { b.disabled = false; if (hint) hint.textContent = '下載沒有成功。請再試一次，還是不行就告訴講師。'; });
+      });
+    });
+  }
+
+  function pageDaily() {
+    var f = $('daily-frame');
+    if (f && !f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src'));
+  }
+
   /* ---------- 啟動 ---------- */
 
   function start() {
@@ -483,20 +567,22 @@
       return;
     }
     var needsApi = page === 'login' || MEMBER_PAGE[page] || hasStoredSession();
-    if (!needsApi) { decorateNav(null, 0); return; }
+    if (!needsApi) { decorateNav(null, 0); bindPacks(null, null); return; }
     getApi().then(function (api) {
       if (page === 'login') { show('gate-on', true); return pageLogin(api); }
       return api.session().then(function (s) {
-        if (!s) { if (MEMBER_PAGE[page]) location.replace(base + 'login.html'); else decorateNav(null, 0); return; }
+        if (!s) { if (MEMBER_PAGE[page]) toLogin(PATHS[page] + location.hash); else { decorateNav(null, 0); bindPacks(null, null); } return; }
         return api.profile().then(function (me) {
-          if (!me || me.disabled) { if (MEMBER_PAGE[page]) location.replace(base + 'login.html'); else decorateNav(null, 0); return; }
+          if (!me || me.disabled) { if (MEMBER_PAGE[page]) toLogin(PATHS[page] + location.hash); else { decorateNav(null, 0); bindPacks(null, null); } return; }
           return api.unread().catch(function () { return 0; }).then(function (n) {
-            decorateNav(me, n);
+            decorateNav(me, n, api);
+            bindPacks(api, me);
             if (!MEMBER_PAGE[page]) return;
             show('gate-on', true);
             if (page === 'me') return pageHome(api, me);
             if (page === 'works') return pageWorks(api, me);
             if (page === 'notices') return pageNotices(api);
+            if (page === 'daily') return pageDaily();
           });
         });
       });
