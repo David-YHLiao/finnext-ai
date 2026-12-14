@@ -109,7 +109,12 @@
           return sb.from('works').insert({ lesson: f.lesson, title: f.title, description: f.description, prompt: f.prompt, repo: f.repo, image_path: path }).then(must);
         });
       },
-      deleteWork: function (id) { return sb.from('works').delete().eq('id', id).then(must); },
+      deleteWork: function (id, imagePath) {
+        return sb.from('works').delete().eq('id', id).then(must).then(function () {
+          // 截圖一併刪掉；刪不掉不影響作品已經刪除的結果
+          if (imagePath) return sb.storage.from('works').remove([imagePath]).then(function () {}, function () {});
+        });
+      },
       like: function (work, on) {
         return on ? sb.from('likes').insert({ work: work }).then(must)
                   : sb.from('likes').delete().eq('work', work).eq('user_id', uid).then(must);
@@ -195,9 +200,16 @@
     function to(id) { states.forEach(function (s) { show(s, s === id); }); }
     var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ''));
     var oauthErr = q.get('error_description') || h.get('error_description');
+    var oauthCode = q.get('error_code') || h.get('error_code');
+    if (oauthErr || oauthCode) history.replaceState(null, '', location.pathname);
     function route() {
       return api.session().then(function (s) {
-        if (!s) { to('st-in'); if (oauthErr) fail('in-err', new Error('GitHub 登入沒有完成：' + oauthErr)); return; }
+        if (!s) {
+          to('st-in');
+          if (oauthCode === 'bad_oauth_state') fail('in-err', new Error('登入的時效過了。請再按一次「用 GitHub 登入」，跳到 GitHub 後盡快按同意。'));
+          else if (oauthErr) fail('in-err', new Error('GitHub 登入沒有完成：' + oauthErr));
+          return;
+        }
         return api.profile().then(function (p) {
           if (!p) { to('st-reg'); $('reg-nick').focus(); return; }
           if (p.disabled) { to('st-disabled'); return; }
@@ -370,7 +382,7 @@
       var del = $('d-del'); del.hidden = !(w.mine || me.role === 'admin');
       del.onclick = function () {
         if (!window.confirm('確定要刪除「' + w.title + '」嗎？刪除後無法復原。')) return;
-        api.deleteWork(w.id).then(function () { open = null; show('detail', false); return reload(); }).catch(function (e) { fail('d-err', e); });
+        api.deleteWork(w.id, w.image_path).then(function () { open = null; show('detail', false); return reload(); }).catch(function (e) { fail('d-err', e); });
       };
       var feat = $('d-feat'); feat.hidden = !staff;
       feat.textContent = w.featured ? '取消精選' : '設為講師精選';
@@ -464,6 +476,11 @@
   function start() {
     show('gate-off', !configured);
     if (!configured) return;
+    // GitHub 登入失敗或時效過期時，後端會把人送回網站首頁並在網址帶上錯誤，這裡轉到登入頁顯示說明
+    if (page !== 'login' && /[?#&]error(_code|_description)?=/.test(location.search + location.hash)) {
+      location.replace(base + 'login.html' + (location.search || '?' + location.hash.replace(/^#/, '')));
+      return;
+    }
     var needsApi = page === 'login' || MEMBER_PAGE[page] || hasStoredSession();
     if (!needsApi) { decorateNav(null, 0); return; }
     getApi().then(function (api) {
