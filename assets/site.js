@@ -7,6 +7,7 @@
     ['course', '課程', 'course.html'],
     ['daily', 'AI 日報與週報', 'daily/'],
     ['resources', '資源庫', 'resources.html'],
+    ['handbook', '實務手冊', 'handbook.html'],
     ['challenge', '挑戰', 'challenge.html']
   ];
   var nav = document.getElementById('nav');
@@ -29,6 +30,27 @@
         links.classList.remove('open');
         menu.setAttribute('aria-expanded', 'false');
       }
+    });
+  }
+  // 實務手冊的關鍵字搜尋：只顯示內容含關鍵字的項目，整章都沒有符合時把那一章收起來
+  var q = document.getElementById('hb-q');
+  if (q) {
+    var items = [].slice.call(document.querySelectorAll('[data-item]'));
+    var chapters = [].slice.call(document.querySelectorAll('[data-chapter]'));
+    var count = document.getElementById('hb-count');
+    var empty = document.getElementById('hb-empty');
+    var terms = document.getElementById('terms');
+    q.addEventListener('input', function () {
+      var k = q.value.trim().toLowerCase(), n = 0;
+      items.forEach(function (it) {
+        var hit = !k || it.textContent.toLowerCase().indexOf(k) >= 0;
+        it.hidden = !hit;
+        if (hit) n++;
+      });
+      chapters.forEach(function (c) { c.hidden = !c.querySelector('[data-item]:not([hidden])'); });
+      if (terms) terms.hidden = !!k;
+      if (count) count.textContent = k ? '符合「' + q.value.trim() + '」的有 ' + n + ' 則。' : '共 ' + items.length + ' 則。';
+      if (empty) empty.hidden = n > 0;
     });
   }
   function fallbackCopy(text) {

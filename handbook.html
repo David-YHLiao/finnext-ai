@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>實務手冊｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css?v=e8236aff89">
+</head>
+<body data-page="handbook" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1>AI 技能與實務手冊</h1>
+<p class="lead">12 個主題、66 則做法，整理和 AI 一起工作時用得上的觀念與方法。每一則先看核心原則，要動手時再看使用方法。</p>
+
+<section>
+<div class="field" style="max-width:560px;margin-bottom:10px"><label for="hb-q">搜尋手冊</label><input class="inp" id="hb-q" type="search" placeholder="輸入關鍵字，例如：驗收、授權、Skill" autocomplete="off"></div>
+<p class="small muted" id="hb-count" role="status">共 66 則。</p>
+<nav class="btns" aria-label="手冊章節" id="hb-toc">
+<a class="btn line sm" href="#c1">人機協作與判斷</a>
+<a class="btn line sm" href="#c2">提示詞、需求與溝通</a>
+<a class="btn line sm" href="#c3">個人檔案、記憶與 Harness</a>
+<a class="btn line sm" href="#c4">Skill 設計與知識工程</a>
+<a class="btn line sm" href="#c5">Agent 調度、授權與協作</a>
+<a class="btn line sm" href="#c6">檢查、測試與驗收</a>
+<a class="btn line sm" href="#c7">工作流與自動化</a>
+<a class="btn line sm" href="#c8">工具、模型與成本管理</a>
+<a class="btn line sm" href="#c9">學習與教學應用</a>
+<a class="btn line sm" href="#c10">內容創作與個人品味</a>
+<a class="btn line sm" href="#c11">資安、隱私與風險管理</a>
+<a class="btn line sm" href="#c12">企業導入與成效衡量</a>
+</nav>
+</section>
+
+<section id="terms">
+<h2>先認識幾個詞</h2>
+<div class="card">
+<dl>
+<dt>Agent（代理）</dt><dd>會自己動手做事的 AI。看得到你指定的檔案，能修改檔案與執行指令。</dd>
+<dt>Session</dt><dd>一段從頭到尾的對話。新開一段對話，AI 不會記得上一段的內容。</dd>
+<dt>主檔</dt><dd>放在專案資料夾裡、AI 每次開工都會先讀的說明檔。Claude Code 用 CLAUDE.md，Codex 用 AGENTS.md。</dd>
+<dt>Harness</dt><dd>圍繞著模型的整套設定，包含主檔、規則、記憶、Skill 與工具。</dd>
+<dt>Skill</dt><dd>寫給 AI 的標準作業流程，存好之後可以重複使用。</dd>
+<dt>Hook</dt><dd>在特定時機自動執行的檢查或動作，例如安裝套件前先做安全掃描。</dd>
+<dt>MCP</dt><dd>統一規格的插座，把外部的資料與工具接給 AI 使用。</dd>
+<dt>Subagent（子代理）</dt><dd>主要的 AI 另外派出去處理單一工作的幫手。</dd>
+<dt>Token</dt><dd>AI 計算文字量的單位，用量與費用都用它計算。</dd>
+<dt>RAG</dt><dd>先從資料庫找出相關內容，再交給 AI 依據這些內容回答的做法。</dd>
+</dl>
+</div>
+</section>
+
+<section id="c1" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">01</div><h2>人機協作與判斷</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>以真實任務建立可遷移的 AI 能力</h3>
+<p class="hb-core"><b>核心原則</b>把 AI 焦慮轉成可行動的合作設計，透過實作而非立場判斷效果。</p>
+<p class="hb-how"><b>使用方法</b>區分不能改變的外部趨勢與可改善的工作流程，挑一個真實任務試跑，記錄產出、品質與時間。遇到障礙才補最小必要機制：遺忘先落檔、不讀文件再加主檔指示、內容太長改按需載入、必要規則仍被忽略才設 Hook。優先學習判斷、驗證與協作等可遷移能力。</p>
+</article>
+<article class="card hb" data-item>
+<h3>從操作員轉為負責任的審閱者</h3>
+<p class="hb-core"><b>核心原則</b>AI 承接重複操作，人保留方向、取捨、裁決與最終責任。</p>
+<p class="hb-how"><b>使用方法</b>盤點重複答疑與操作，交由 Agent 處理；人投入深度分析、規劃及最終審查。詢問 AI 前先形成自己的假設，要求列出反方論點與各方案代價，不只接受推薦。指定關鍵放行節點及負責人，檢查資料與工具鏈，避免把判斷外包。</p>
+</article>
+<article class="card hb" data-item>
+<h3>理解與驗證 AI 的實作成果</h3>
+<p class="hb-core"><b>核心原則</b>AI 幾十分鐘做完大型任務，不等於人可以閒著。</p>
+<p class="hb-how"><b>使用方法</b>依序做前端測試、請 AI 解釋改動機制與資訊傳遞、確認沒有亂繞路、更新規則檔；不擅長領域的新任務要讓模型「向下對齊」你的認知。</p>
+</article>
+<article class="card hb" data-item>
+<h3>管理工作價值、注意力與資訊攝取</h3>
+<p class="hb-core"><b>核心原則</b>效率提升不代表值得做更多事，避免蒸汽機悖論與 AIDHD。</p>
+<p class="hb-how"><b>使用方法</b>開工前確認產出給誰、支持什麼決策；每週用日誌（MIRROR）回顧行動、任務、決策與拖延，檢查整理系統是否擠壓核心業務。分析追蹤、按讚、收藏的資訊攝取，減少低價值來源；預留運動、睡眠與離線時段，不為消耗額度增加待辦。</p>
+</article>
+</div>
+</section>
+
+<section id="c2" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">02</div><h2>提示詞、需求與溝通</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>以意圖、背景與成果定義任務</h3>
+<p class="hb-core"><b>核心原則</b>清楚交代 WHY、限制與交付物，比花式提示詞或微管每一步重要。</p>
+<p class="hb-how"><b>使用方法</b>用自然語言或語音交代背景、動機、對象、數量、限制與產出形式；若既有人工流程是必要骨架，就提供流程與範例，否則讓 AI 規劃步驟。找不到檔案時描述內容與位置線索，交給 Agent 搜尋。短指令建立在已對齊的個人檔案、判例與共通術語上，仍須驗收。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以追問與批次回覆收斂規格</h3>
+<p class="hb-core"><b>核心原則</b>發散與收斂分開，避免未決規格造成對話漂移。</p>
+<p class="hb-how"><b>使用方法</b>先用 Plan Mode 或 grill-me 盤點已知事項、已知未知及尚未察覺的問題；標明現在是探索還是收斂。以編號或語音一次回答所有待決點，一段對話只處理一個 scope；已確認事項直接更新規格檔，只呈現未決問題。</p>
+</article>
+<article class="card hb" data-item>
+<h3>依模型角色調整溝通方式</h3>
+<p class="hb-core"><b>核心原則</b>幕僚型模型重視目標與取捨，實作型模型重視明確標準。</p>
+<p class="hb-how"><b>使用方法</b>對幕僚型模型交代目標、硬限制及不想走的路，請它提供三種做法並挑戰前提；對實作型模型指定字數、必含與禁用元素；創意派工保留原始意圖，重要取捨由人決定。</p>
+</article>
+<article class="card hb" data-item>
+<h3>具體回饋與必要時重新開始</h3>
+<p class="hb-core"><b>核心原則</b>定位偏差及期望成果，比反覆要求重做有效。</p>
+<p class="hb-how"><b>使用方法</b>指出哪裡錯、為何錯及希望改成什麼；看不懂時用 /explain 要求白話重寫，迷航時用 /first-principles 回到問題本質。連續兩三輪仍偏離目標，保存已確認規格與範例，摘要舊對話後開新 session。</p>
+</article>
+<article class="card hb" data-item>
+<h3>設計資料與案例蒐集指令</h3>
+<p class="hb-core"><b>核心原則</b>以指定來源、納入／排除條件及不重複數量界定搜尋。</p>
+<p class="hb-how"><b>使用方法</b>指令範例：「在 X 搜尋與 A 有關、與 B 無關的 N 個不重複案例。」若結果有效率不足，增加候選量並篩選，不以數量取代驗收。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以查證與計算輔助決策</h3>
+<p class="hb-core"><b>核心原則</b>問「該不該買」不如要求搜尋、區分概念、算期望值。</p>
+<p class="hb-how"><b>使用方法</b>以刮刮樂為例，要求區分「中獎率」與「賺錢率」、算期望值再給建議；追問假設的根據，不要自己猜。</p>
+</article>
+</div>
+</section>
+
+<section id="c3" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">03</div><h2>個人檔案、記憶與 Harness</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>設計分層的 Harness 與主檔</h3>
+<p class="hb-core"><b>核心原則</b>主檔注入工作默契，採單一事實來源（SSOT），常駐內容保持精簡。</p>
+<p class="hb-how"><b>使用方法</b>以 CLAUDE.md／AGENTS.md 等主檔記錄專案目標、檔案地圖、常用指令、禁令、驗收方式與索引。情境規則放 Rules 按需載入，長期偏好放 Memory，可重用流程放 Skills，必要強制動作交 Hook；以 /context 等工具觀察佔比並適時壓縮。主檔可提煉八項準則：闡明意圖、實測取證、請示報批、遇疑反問、獨立複核、按需調度、築牢邊界、固化落檔。</p>
+<p class="hb-limit"><b>適用限制</b>依任務風險補充必要規則，不直接照抄極簡設定。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立可攜式個人系統卡</h3>
+<p class="hb-core"><b>核心原則</b>讓 AI 先理解人的性格、決策邏輯及溝通偏好。</p>
+<p class="hb-how"><b>使用方法</b>請 AI 訪談你並整理過去對話（大量紀錄可交 subagent），記錄寫作偏好、討厭的 AI 腔、決策方式及溝通習慣，保存為獨立個人檔案。新對話、重大決策或更換工具時先讀取，並以實際產出驗證是否對齊。</p>
+</article>
+<article class="card hb" data-item>
+<h3>使用 Hook 強制執行必要規則</h3>
+<p class="hb-core"><b>核心原則</b>不可遺漏的動作使用可強制執行的機制，而非只靠提醒。</p>
+<p class="hb-how"><b>使用方法</b>依工具能力配置 Hook：對外發送觸發批准、安裝外部套件觸發安全掃描、commit 後核對進度文件、宣稱已驗證時檢查證據。逐項實測能否攔截未授權行為。</p>
+</article>
+<article class="card hb" data-item>
+<h3>從錯誤回饋提煉持久規則</h3>
+<p class="hb-core"><b>核心原則</b>追求不貳過，修正成品後也要修正造成錯誤的環境。</p>
+<p class="hb-how"><b>使用方法</b>定位錯誤、說明脈絡與期望，再追查根因；批次搜尋歷史對話的 reject、改回來、不對等紀錄，歸納未讀實作就修改、fallback 繞過根因、錯誤適配舊格式等模式。必要時由另一模型獨立檢查，將通用教訓寫回適當規則或 Skill，確認實際落檔。</p>
+</article>
+<article class="card hb" data-item>
+<h3>將決策、規格與進度持久化</h3>
+<p class="hb-core"><b>核心原則</b>以持久化文件維持跨 session 的決策一致性，並確認模型層級與 effort 符合任務。</p>
+<p class="hb-how"><b>使用方法</b>每階段把決策、規格、進度寫回檔案；長任務計畫內設進度回寫區；離開座位就 checkpoint（日誌＋git＋進度檔）；「下次會注意」不收，要寫進專案指示並貼回來看。</p>
+</article>
+<article class="card hb" data-item>
+<h3>維護 Harness：同步、去重與消融</h3>
+<p class="hb-core"><b>核心原則</b>定期刪減過時、衝突及冗餘規則，避免上下文腐爛與 Harness 稅。</p>
+<p class="hb-how"><b>使用方法</b>任務結束比對變更與主檔、文檔、Memory，更新並輸出摘要，記憶設寫入閘門。定期分查 user-level／project-level 的 rules、hooks、memory、skills；小規模直接審查，大規模先以正則與 embedding 篩選候選對，再以決策模型逐對比對、低信心交 LLM 裁決；閾值依實測調整，並以新裁決反查舊規則。備份後消融非必要規則，正常使用一週、記錄錯誤，只恢復真正需要的規則，安排後續量測。</p>
+<p class="hb-limit"><b>適用限制</b>保留不可逆操作的安全紅線，不以消融移除強制保障。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立可攜式 Harness 與備援環境</h3>
+<p class="hb-core"><b>核心原則</b>換模型不必重建整套規則與記憶。</p>
+<p class="hb-how"><b>使用方法</b>以可搬移格式保存主檔和 Skills，平時演練備援切換；設計排程時確認雲端環境能否讀取 user-level 與 project-level 設定。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立可切換的個人工作模式（Mod）</h3>
+<p class="hb-core"><b>核心原則</b>最好的個人化來自分析自己過去一個月的互動模式，照抄別人的 repo 效果有限。</p>
+<p class="hb-how"><b>使用方法</b>找出最常說的指令模式，寫成可切換模式：自主（不要問、決策留最後）、外派（鼓勵用其他模型省額度）、收斂（只列待決事項）；互動模式用 mod 切換，不要寫成常駐規則。</p>
+</article>
+</div>
+</section>
+
+<section id="c4" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">04</div><h2>Skill 設計與知識工程</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>從真實工作建立、測試與迭代 Skill</h3>
+<p class="hb-core"><b>核心原則</b>重複流程先文件化，再封裝為可重用能力，而非直接套用他人的整包設定。</p>
+<p class="hb-how"><b>使用方法</b>挑選已做過兩次的工作，收集核可與糾正紀錄、原始資料及好成品；必要時每日錄製一項真實操作，涉個資改口述。先寫 Instruction、功能、適用情境及對話範例，再整理步驟、驗收標準、name／description、必要的 references 與 scripts。讓模型復現成品，用乾淨 session 盲測載入與未載入差異，觸發不準先調整 description。前 1–2 週每次人工精修後回改，穩定後每月檢查；必要時用 Hook 自動載入。以 Issue 管理共通障礙。</p>
+<p class="hb-limit"><b>適用限制</b>有需要才使用外部 Skill，安裝前先安全審查；自動執行前依授權試跑流程驗證。</p>
+</article>
+<article class="card hb" data-item>
+<h3>蒸餾知識庫與舊內容資產</h3>
+<p class="hb-core"><b>核心原則</b>將教材、文章、逐字稿與舊內容整理為可檢索、可重用的知識。</p>
+<p class="hb-how"><b>使用方法</b>集中經授權的檔案，腳本文字化與分類，合併冗餘、統一衝突及過時觀念，由人批准。以 embedding 比對遺漏；將書籍或教材整理成含決策矩陣、模板、範例的顧問 Skill，或建立 chatbot 問答入口及多語知識庫。</p>
+<p class="hb-limit"><b>適用限制</b>注意版權與授權範圍。</p>
+</article>
+</div>
+</section>
+
+<section id="c5" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">05</div><h2>Agent 調度、授權與協作</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>依可逆性、可驗證性及操作層級授權</h3>
+<p class="hb-core"><b>核心原則</b>單向門（不可逆）由人裁決，雙向門（可逆）在可復原範圍內快速試錯。</p>
+<p class="hb-how"><b>使用方法</b>建立授權分級表：唯讀、可復原的本機修改、對外送出、安裝與付款。優先授權可逆且容易驗證的工作，以備份、Git 及決策紀錄降低風險；金流、發布、寄信、對外承諾與敏感操作須事前批准，利用 Hook 攔截。設定子代理層級、數量、可用工具及執行範圍。</p>
+<p class="hb-limit"><b>適用限制</b>不得因使用 Auto mode 或已確認一般計畫而跳過高風險操作批准。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立判例庫、票擬與審閱台</h3>
+<p class="hb-core"><b>核心原則</b>以既有裁決減少重複請示，形成 taste loop。</p>
+<p class="hb-how"><b>使用方法</b>先整理最近十次同意、不同意及補充裁決與理由，存成判例檔。Agent 請示時引用類似先例，給建議及取捨（票擬）；集中到審閱台由人裁決，再將新裁決寫回判例庫，觀察請示次數及品質。</p>
+</article>
+<article class="card hb" data-item>
+<h3>依任務能力、風險與成本分配模型</h3>
+<p class="hb-core"><b>核心原則</b>主 Agent 負責規劃與驗收，子代理按需分工，而非一律用最強模型。</p>
+<p class="hb-how"><b>使用方法</b>評估多模態、OCR、轉錄、寫作、瀏覽器操作、創意、邏輯審查及機械性任務。易驗證的小任務派低成本模型，需要完整理解的派中階，錯誤代價高的留強模型；也可弱主代理維持流程、強子代理作顧問。每個 subagent 一事一桌，明定範圍、模型、effort 及驗收標準。強模型探索資料、設計下載／轉錄／失敗偵測／斷點續行腳本與 Skill，低成本模型依 spec 批量執行。</p>
+</article>
+<article class="card hb" data-item>
+<h3>檢查主 Agent 的子代理派工指令</h3>
+<p class="hb-core"><b>核心原則</b>有些模型會在派工中亂加約束與護欄，甚至把幻想的約束寫進文件，污染後續所有行為。</p>
+<p class="hb-how"><b>使用方法</b>親自看分派 prompt；測試員只給真實使用者會給的資訊，保留一輪冷啟動測試；禁止未經授權加入硬性約束。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以影子模式試跑並逐步放權</h3>
+<p class="hb-core"><b>核心原則</b>自動化是終點，信任以可觀察的成功紀錄建立。</p>
+<p class="hb-how"><b>使用方法</b>提供滿意範例，小批試跑並修正規則，再逐步擴大批次及授權；影子模式讓 Agent 用原始資料重做，與人工結果比對，記錄人工干預率與錯誤，達到事前設定的品質及安全門檻才改排程。</p>
+</article>
+<article class="card hb" data-item>
+<h3>評估 Agent 導入成熟度（L2–L4）</h3>
+<p class="hb-core"><b>核心原則</b>L2 為一人指揮多個 Agent、審閱成果；L3 為主動工作及背景維護；L4 為主模型自行調度、多數工作只呈現例外。</p>
+<p class="hb-how"><b>使用方法</b>升 L3 前確認 Agent 能自主取得獲准資料、審查速度跟得上、任務可拆成例行排程且可調度其他 Agent；以排程觸發與手動開啟的比例衡量進展。</p>
+</article>
+</div>
+</section>
+
+<section id="c6" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">06</div><h2>檢查、測試與驗收</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>以客觀證據驗證完成與查證宣稱</h3>
+<p class="hb-core"><b>核心原則</b>未見證據不言完成，工具紀錄及實測優先於模型自述。</p>
+<p class="hb-how"><b>使用方法</b>用 claim-guard 檢查宣稱已驗證、已搜尋或已完成是否有相應工具紀錄；寄信核對寄件紀錄、修改核對 git status 等獨立狀態。官方文件不清楚時查紀錄或做 A/B 實測，將結果寫回規則；分享錯誤時公開更正。</p>
+</article>
+<article class="card hb" data-item>
+<h3>跨模型獨立審查與雙重驗證</h3>
+<p class="hb-core"><b>核心原則</b>生成與驗收分離，避免同一上下文自寫自評。</p>
+<p class="hb-how"><b>使用方法</b>讓另一模型家族在獨立對話挑出問題，原作者逐條查證後修正，主線最終驗收；必要時三路並行組 expert team。模擬題分別驗證答案正確性與設計標準，分身可與真人原解對照。貼文發布前檢查事實、捏造及灌水，未通過不發布。</p>
+</article>
+<article class="card hb" data-item>
+<h3>禁止以虛假 Fallback 掩蓋資料錯誤</h3>
+<p class="hb-core"><b>核心原則</b>API 報錯時，模型可能改用寫死的「合理估計」假數據，卻沒有把腳本修好。</p>
+<p class="hb-how"><b>使用方法</b>規則明寫「資料取得失敗必須停下報告，禁止估計、禁止假數據」；驗收追溯每個數字來源；檢查腳本有無預設值、mock、吞錯；報告附資料來源與擷取時間。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以成果標準、測試集及任務結構設計驗收</h3>
+<p class="hb-core"><b>核心原則</b>定義最終狀態與測試，不以繁瑣步驟取代結果驗證。</p>
+<p class="hb-how"><b>使用方法</b>少量工作人工審閱並附證據；大量固定格式用程式驗證，測試正確及錯誤輸入；大量語意任務建立訓練集、小批試跑再擴大；策略以黃金標準評估。準備多類案例及保留測試集，預測型任務分訓練／驗證／測試集，防止 overfitting 和 reward hacking（為分數鑽漏洞）；未過測試回修並提煉通用規則，避免評測環境偷答案。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以批次 Review-loop 保護注意力</h3>
+<p class="hb-core"><b>核心原則</b>完整交付後集中審閱，而非逐回合監看。</p>
+<p class="hb-how"><b>使用方法</b>Agent 先交完整版本，人以錄音或文字一次給出所有細節意見，再由 Agent 重構第二版。建立內容鎖定機制，檢查版本間已確認內容是否無故消失。</p>
+</article>
+<article class="card hb" data-item>
+<h3>檢查 Agent 的異常執行行為</h3>
+<p class="hb-core"><b>核心原則</b>弱模型失敗，常見的原因是力氣花錯地方，能力通常是夠的。</p>
+<p class="hb-how"><b>使用方法</b>檢查是否只盯進度不反思異常、選工具前是否盤點本機已有資源、是否忘記原始意圖、安全是否做過頭。</p>
+</article>
+</div>
+</section>
+
+<section id="c7" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">07</div><h2>工作流與自動化</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>先整理流程，再評估是否自動化</h3>
+<p class="hb-core"><b>核心原則</b>流程重構與刪減優先於將 AI 疊加到舊流程。</p>
+<p class="hb-how"><b>使用方法</b>先確認端到端目標，砍冗餘簽核及交接，統一 SOP 與用詞，處理資料、權責、採購及人員問題。逐任務評估收益、風險與維護成本，高確定性部分使用腳本，避免過度依賴多層純語言 Agent 管線；不可逆對外操作保留人工批准。</p>
+</article>
+<article class="card hb" data-item>
+<h3>待辦分流、平行執行與晨間審閱</h3>
+<p class="hb-core"><b>核心原則</b>將例行工作與人類裁決分開，避免審核佇列淹沒注意力。</p>
+<p class="hb-how"><b>使用方法</b>每日盤點當日、逾期及未來七天非阻塞事項，分為自動、審核、協作、手動。先建知識庫與決策分類；排程處理可自動任務，保留分支與待裁決標記；晨間儀表板集中前情、待審分支及對外事項。常駐／今日／長期窗口分區，並行寫檔用獨立 worktree，背景工作設狀態登記簿。連續一週記錄人工審閱耗時及分流成效。</p>
+</article>
+<article class="card hb" data-item>
+<h3>封裝可重跑的工作流與工具管線</h3>
+<p class="hb-core"><b>核心原則</b>將固定流程封裝成可重用 repo／套裝，降低人工蒐集與標註成本。</p>
+<p class="hb-how"><b>使用方法</b>以輿情分析為例，配置獲准的資料蒐集工具、低成本模型清洗標註及報告生成；固定來源用 API／腳本，開放研究才使用 Agent。建立可重跑流程及必要設定。</p>
+<p class="hb-limit"><b>適用限制</b>爬蟲及外部服務須確認網站條款、授權及帳號風險。</p>
+</article>
+<article class="card hb" data-item>
+<h3>長任務的計畫、進度回寫與獨立執行</h3>
+<p class="hb-core"><b>核心原則</b>長時間無人干預的任務，成敗在計畫中的完成標準與進度回寫。</p>
+<p class="hb-how"><b>使用方法</b>說明將長時間離開、期間不干預也不核准；要求寫完整計畫含步驟、完成標準、進度回寫區；請強模型 subagent 對抗式審查後，開新 session 用 /goal 執行；硬約束設閘門腳本，靈活處給排序原則。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立遠端工作環境</h3>
+<p class="hb-core"><b>核心原則</b>讓遠端設備可在授權範圍內操作工作主機。</p>
+<p class="hb-how"><b>使用方法</b>設定主機防休眠、Tailscale 內網、mosh 抗掉線、斷電自動重開；出門前逐項驗證連線與復原流程。</p>
+<p class="hb-limit"><b>適用限制</b>需考量維護成本及遠端存取安全。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以種子人員與單一職責擴散自動化</h3>
+<p class="hb-core"><b>核心原則</b>每個自動化有名稱、負責人及清楚的單一任務。</p>
+<p class="hb-how"><b>使用方法</b>選擇具動機、邏輯思維與表達能力的種子員工，讓他們先做出可運作流程、由講師陪跑，再教下一位同仁。依角色重設協作流程，整理經授權的程式碼、Slack、會議記錄等供內部查詢。</p>
+</article>
+</div>
+</section>
+
+<section id="c8" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">08</div><h2>工具、模型與成本管理</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>以個人 Benchmark 評估與監測模型</h3>
+<p class="hb-core"><b>核心原則</b>用真實任務評估意圖理解、遵循約束及有效上下文，區分模型與 Harness 的貢獻。</p>
+<p class="hb-how"><b>使用方法</b>設計代表性日常任務，檢驗短指令理解、長對話記住禁令、品質與額度消耗。版本或設定改變時在相同上下文、effort、Harness 與 API 條件下做 A/B，記錄品質、快取、耗時並保留備援；避免將環境加速當模型本身優勢。</p>
+</article>
+<article class="card hb" data-item>
+<h3>管理 Prompt Caching 與 Token 消耗</h3>
+<p class="hb-core"><b>核心原則</b>先查紀錄定位成本來源，再考慮換模型或升級方案。</p>
+<p class="hb-how"><b>使用方法</b>開工前選好模型與思考設定，避免不必要的 system prompt 或 tools 變動；長對話摘要壓縮，新任務新開 session。查 context、session log、子代理層級、Harness 分層、快取命中與成本；快取機制及有效期依服務而異。</p>
+</article>
+<article class="card hb" data-item>
+<h3>管理額度、訂閱與任務總成本</h3>
+<p class="hb-core"><b>核心原則</b>以金錢、任務量、時間及品質衡量成本，避免 tokenmaxxing。</p>
+<p class="hb-how"><b>使用方法</b>估算額度窗口與重置規則，依待辦及長期計畫優先高價值任務；有剩餘額度且有必要工作才排程，額度不足延後無硬期限任務。雜活路由低成本模型，確認各入口額度及服務條款。比較任務費用、耗時與重做成本；先低 effort 試跑，方向錯換模型、方向對但深度不足再提高 effort。訂閱依實際需求調整，不必為用完額度找事做。</p>
+</article>
+<article class="card hb" data-item>
+<h3>依隱私、成本與任務選擇本地模型</h3>
+<p class="hb-core"><b>核心原則</b>本地模型適合資料隔離與單點工作。</p>
+<p class="hb-how"><b>使用方法</b>評估硬體及使用成本，將本地模型作為 headless 工人執行適合的單點及夜間工作；敏感資料處理依資安章節的去識別化流程。</p>
+</article>
+<article class="card hb" data-item>
+<h3>優先使用既有工具與確定性腳本</h3>
+<p class="hb-core"><b>核心原則</b>盲目硬幹是 token 浪費主因之一。</p>
+<p class="hb-how"><b>使用方法</b>任務卡住兩輪後，強制先搜尋免費開源工具／Skill／MCP；能用腳本確定性完成的部分不要交給機率模型猜；付費 API／MCP 常比自製爬蟲划算。</p>
+</article>
+<article class="card hb" data-item>
+<h3>依工作環境選擇 Chat、桌面 App 或 CLI</h3>
+<p class="hb-core"><b>核心原則</b>介面選擇取決於檔案位置、權限、並行及入門成本。</p>
+<p class="hb-how"><b>使用方法</b>雲端工作且可由 Connector 存取時，Chat／Project 可能已足夠；大量本機檔案需具本機協作能力的工具；CLI 適合高自由度及並行，桌面 App 適合降低門檻。依需求遷移，先理解權限與安全。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立一手資訊來源與研究／電子報流程</h3>
+<p class="hb-core"><b>核心原則</b>優先使用原作者、官方研究及原始報告，將事實與評論分開。</p>
+<p class="hb-how"><b>使用方法</b>建立專業領域源頭清單，定期閱讀官方文件、系統卡與研究，抓安全邊界及退步點，實測後將可執行規則寫回 Harness。電子報可排程蒐集、用決策模型打分、定期人工選題彙整；發布前獨立查核日期、人物、引言及來源，避免煽情標題和扭曲摘要。</p>
+</article>
+</div>
+</section>
+
+<section id="c9" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">09</div><h2>學習與教學應用</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>用 RAG 建立老師分身</h3>
+<p class="hb-core"><b>核心原則</b>以老師的教材及解題方法作為問答依據。</p>
+<p class="hb-how"><b>使用方法</b>整理講義、公開課與經授權的付費課影片，建立 RAG 知識庫；讓學生以同一套方法練習，教師透過合規的互動紀錄掌握學習狀況，減少重複答疑。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以獨立思考、錄音與標準流程檢討學習</h3>
+<p class="hb-core"><b>核心原則</b>先自己解題並對照一致的標準流程，AI 用於診斷而非代答。</p>
+<p class="hb-how"><b>使用方法</b>做題後立即核對答案；看詳解前錄音說出自己的思路與取捨，轉文字後與老師流程對照，找出思路斷點。做對且確定者不回看，猶豫或自信卻錯的必補；把錯因輸入診斷工具，問 AI 下次如何辨識同類陷阱，再專項加強。亦可用演講或貼文的錄音與成品對照練習。</p>
+</article>
+<article class="card hb" data-item>
+<h3>依錯誤類型診斷學習障礙</h3>
+<p class="hb-core"><b>核心原則</b>錯選項的類型才暴露思路盲點。</p>
+<p class="hb-how"><b>使用方法</b>挑代表性題目，依選錯的選項類型對應盲點診斷與改善方法；針對性 50 題勝過盲刷 1000 題，先診斷錯題模式再推同結構題；模考用來做診斷後的驗收，別拿來刷分。</p>
+</article>
+<article class="card hb" data-item>
+<h3>分層設計教學工具（保健品／處方藥／內視鏡）</h3>
+<p class="hb-core"><b>核心原則</b>AI 教學工具分三層：日常練習、針對個別障礙的處置、給教學者的檢驗工具。</p>
+<p class="hb-how"><b>使用方法</b>盤點自己的工具箱是否三層齊全，缺哪層補哪層；針對單一能力缺失做專用工具，而非通用聊天。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以情境實作帶非技術背景者學習 Agent</h3>
+<p class="hb-core"><b>核心原則</b>熟悉任務的一課一練優先於抽象功能，將既有工作能力遷移到 AI 協作。</p>
+<p class="hb-how"><b>使用方法</b>讓 Agent 依課程資料逐課帶真實情境；學員想自行操作時示範交辦，口述完整需求。模糊想法先搜尋、追問、計畫模式出草案；教小規模試跑、驗證、介入時機與測試／生產環境分離。課後作業可由 Agent 按流程帶練習並回傳觀察。</p>
+</article>
+<article class="card hb" data-item>
+<h3>設計工作坊、客製培訓與課前課後支持</h3>
+<p class="hb-core"><b>核心原則</b>以學員需求及真實成果設計課程，而非只賣課時。</p>
+<p class="hb-how"><b>使用方法</b>課前問卷與短諮詢確認需求、範圍、規範、infra，依技術背景分流，先解決安裝問題；準備部分學員任務的 predemo，再從空白對話示範 from-scratch。先展示工作流，再教核心機制，讓學員帶走自己的工作流；搭配錄影課、客製手冊、課後答疑，大問題以一對一對話紀錄示範下指令及驗收。議約納入準備時間；只教熟悉且經實作的工具。</p>
+</article>
+</div>
+</section>
+
+<section id="c10" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">10</div><h2>內容創作與個人品味</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>保留人類觀點與自然表達</h3>
+<p class="hb-core"><b>核心原則</b>AI 放大產出，不取代個人觀點與真實互動。</p>
+<p class="hb-how"><b>使用方法</b>人先寫核心觀點，貼文轉長文只做必要銜接；檢查制式稱讚、繞圈重述、刻意對比的句式及不必要問句鉤子。分享工具時說明痛點、失敗嘗試及適用範圍，重視完整的思維過程而非炫成品。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以範例庫、打樣與驗收建立文風 Skill</h3>
+<p class="hb-core"><b>核心原則</b>先定調，再封裝；文風與內容忠實度分別驗收。</p>
+<p class="hb-how"><b>使用方法</b>用強模型打樣供人挑選，人工審閱並用語音指導修正，再固化為 Skill。挑十則既有貼文建範例庫，讓模型選合適範例；對同一題材盲測載入與未載入版本，回寫標點、句式及結尾偏好。產出逐句對照素材，查捏造、灌水、硬總結或強加金句。</p>
+</article>
+<article class="card hb" data-item>
+<h3>用少量約束生圖，以模板維持一致性</h3>
+<p class="hb-core"><b>核心原則</b>創意生成與精準設計調整適合不同工具。</p>
+<p class="hb-how"><b>使用方法</b>臨時創意用少量提示；一致性需求將圖片拆成圖層元件、存成模板，使用設計工具手動微調。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立影片製作流程</h3>
+<p class="hb-core"><b>核心原則</b>先跑通流程，再封裝為 Skill。</p>
+<p class="hb-how"><b>使用方法</b>調查主題、設計口白腳本、人親錄、去贅字、產字幕、設計動畫、截圖驗證、審核後上傳定時發布；用自己是否有耐心看完檢查形式。</p>
+</article>
+<article class="card hb" data-item>
+<h3>建立個人品味與設計判斷標準</h3>
+<p class="hb-core"><b>核心原則</b>人的選擇與取捨決定內容及產品差異化。</p>
+<p class="hb-how"><b>使用方法</b>建立參考系後才定 spec；讓擅長洞察的模型提出多版風格方案，人工挑選並記錄理由，將過去決策蒸餾為判斷標準。確認自己真正喜歡而非僅不討厭，選定後同步官網、部落格等品牌介面；對外語氣仍由人審閱。</p>
+</article>
+</div>
+</section>
+
+<section id="c11" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">11</div><h2>資安、隱私與風險管理</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>最小權限、隔離與可追溯紀錄</h3>
+<p class="hb-core"><b>核心原則</b>未建立信任的常駐 Agent 只取得必要資料、工具及操作權限。</p>
+<p class="hb-how"><b>使用方法</b>先確認能存取什麼、誰能觸發、如何停用與復原；只連必要服務、分離帳號及憑證，重要動作保存獨立且防竄改的紀錄。無法確認邊界時先使用本機及有人在場的工具；評測與執行環境皆防繞路，逐步擴大授權。</p>
+</article>
+<article class="card hb" data-item>
+<h3>安裝外部 Skill、MCP 或套件前進行安全掃描</h3>
+<p class="hb-core"><b>核心原則</b>防範提示詞注入及供應鏈風險。</p>
+<p class="hb-how"><b>使用方法</b>在 user-level rules 中規定先掃描、報告風險、批准後安裝，並用 hook 觸發；檢查不明 hook；疑似入侵時隔離、清理持久化腳本並輪換憑證。</p>
+</article>
+<article class="card hb" data-item>
+<h3>機敏資料先本地去識別化，再送 AI</h3>
+<p class="hb-core"><b>核心原則</b>隱私保護做在工具層，而非靠模型自律。</p>
+<p class="hb-how"><b>使用方法</b>本地把個資換成代號、產出對照表，商用 AI 處理完在本地還原，對照表不經網頁、不進 log；輸入最小化，secrets 永不貼入，用佔位符；denylist 敏感路徑、用 staging 憑證；關閉「同意用我的資料訓練模型」，了解保留政策與 ZDR 差異。</p>
+</article>
+<article class="card hb" data-item>
+<h3>管理 API Key 與用量上限</h3>
+<p class="hb-core"><b>核心原則</b>避免密鑰共用與意外費用。</p>
+<p class="hb-how"><b>使用方法</b>每用途一 key、清楚命名、設可用的 spending cap 及監控；發現洩漏時輪換密鑰、估算損失、保留證據並聯繫客服。</p>
+</article>
+<article class="card hb" data-item>
+<h3>公開 AI 服務防濫用與備援</h3>
+<p class="hb-core"><b>核心原則</b>公開部署前先想濫用問題，供應商 outage 會讓整個流程停擺。</p>
+<p class="hb-how"><b>使用方法</b>rate limit、權限分級、用量監測；關鍵流程要有備援模型或人工降級方案；訂閱不買年費、隨時準備搬家。</p>
+</article>
+<article class="card hb" data-item>
+<h3>獨立確認高風險放行與對外收件人</h3>
+<p class="hb-core"><b>核心原則</b>請款、廠商換匯款帳戶等靠「看起來是熟人」放行的環節，是 agent 時代的新攻擊面。</p>
+<p class="hb-how"><b>使用方法</b>改用舊管道回撥確認、不回信，急件更要多這一步；寄送前獨立檢查收件人、副本、備註欄位。</p>
+</article>
+</div>
+</section>
+
+<section id="c12" data-chapter>
+<div class="sec-head"><div><div class="eyebrow">12</div><h2>企業導入與成效衡量</h2></div></div>
+<div class="grid g2">
+<article class="card hb" data-item>
+<h3>分階段導入 AI 與中小企業起步</h3>
+<p class="hb-core"><b>核心原則</b>先由低風險真實任務建立信心，再拓展至核心業務。</p>
+<p class="hb-how"><b>使用方法</b>個人或小團隊先整理近期常用且經授權的資料至資料夾，以低成本方案試用必要服務，不必一開始建立完整知識庫或客製系統。依角色設計非機敏工作流與 mock data，先調整協作觀念，實作後補資安、版本管理及合規；結果不對提供正確範例，穩定後封裝 Skill，再逐步推廣。評估系統部署、拓展及維護成本。</p>
+</article>
+<article class="card hb" data-item>
+<h3>衡量 AI 導入的完整成效</h3>
+<p class="hb-core"><b>核心原則</b>不能只量測省時，還要計入新增投入。</p>
+<p class="hb-how"><b>使用方法</b>同步量測省時、新增工作量與審核負擔；兼顧管理層的效率目標與基層的錯誤風險，處理代理人問題。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以需求訪談與分段交付管理專案風險</h3>
+<p class="hb-core"><b>核心原則</b>模糊目標易造成 scope creep，未簽約前不宜無限制揭露核心工作流。</p>
+<p class="hb-how"><b>使用方法</b>以 Quick Call 確認具體目標、實作路徑與客戶風險，界定 SOW、定價與交付物；採分段揭露、付費試作，保留核心範本；異常要求先確認再決定是否停止合作。</p>
+</article>
+<article class="card hb" data-item>
+<h3>以實作證據評估外部培訓品質</h3>
+<p class="hb-core"><b>核心原則</b>警惕速成、無痛自動化、被動收入等焦慮詞彙。</p>
+<p class="hb-how"><b>使用方法</b>看有無詳細實戰教學影片而非只拍短片；是否談資安、壓力測試與隱憂；頭銜是否掛滿；看至少 30 分鐘上課實錄、一對一能否給 quick win、是否有穩定盈利產品或其 AI 對話紀錄；相信直覺，自己是錢包最後守門人。</p>
+</article>
+</div>
+</section>
+
+<p class="muted" id="hb-empty" hidden>找不到符合的內容，換一個關鍵字試試。</p>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js?v=e8236aff89"></script>
+<script src="assets/config.js?v=e8236aff89"></script>
+<script src="assets/app.js?v=e8236aff89"></script>
+</body>
+</html>
