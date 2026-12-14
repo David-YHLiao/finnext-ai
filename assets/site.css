@@ -169,6 +169,8 @@ a.lesson:hover{text-decoration:none;border-color:rgba(90,169,255,.55)}
 .fb.good{border-color:rgba(61,220,151,.5)}
 .fb strong{color:#fff}
 .score{margin:8px 0 6px;font-family:var(--mono);font-size:44px;font-weight:500;line-height:1.2;color:#fff}
+.hb-block{margin-top:28px}
+.hb-block>h3{margin-bottom:12px;font-size:19px}
 .hb h3{margin-bottom:12px}
 .hb p{margin:0}
 .hb b{display:block;margin-bottom:3px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:1px;color:var(--muted)}

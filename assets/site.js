@@ -39,7 +39,6 @@
     var chapters = [].slice.call(document.querySelectorAll('[data-chapter]'));
     var count = document.getElementById('hb-count');
     var empty = document.getElementById('hb-empty');
-    var terms = document.getElementById('terms');
     q.addEventListener('input', function () {
       var k = q.value.trim().toLowerCase(), n = 0;
       items.forEach(function (it) {
@@ -48,8 +47,7 @@
         if (hit) n++;
       });
       chapters.forEach(function (c) { c.hidden = !c.querySelector('[data-item]:not([hidden])'); });
-      if (terms) terms.hidden = !!k;
-      if (count) count.textContent = k ? '符合「' + q.value.trim() + '」的有 ' + n + ' 則。' : '共 ' + items.length + ' 則。';
+      if (count) count.textContent = k ? '符合「' + q.value.trim() + '」的有 ' + n + ' 處。' : count.getAttribute('data-all');
       if (empty) empty.hidden = n > 0;
     });
   }
