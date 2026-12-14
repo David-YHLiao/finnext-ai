@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>作品牆｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="works" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<div id="gate-off" hidden>
+<h1>作品牆</h1>
+<div class="note" style="margin-top:20px"><p><strong>登入功能準備中。</strong>開放的時間會在課堂上公布。這段期間可以先用<a href="challenge.html">挑戰頁</a>練習，作品照第 0 堂的做法存到自己的 GitHub。</p></div>
+</div>
+<p class="warn-msg" id="gate-err" role="alert" hidden></p>
+<div id="gate-on" hidden>
+<div class="sec-head">
+<div><h1>作品牆</h1><p class="lead">看同學的作品，留言交流。<span id="count"></span></p></div>
+<button class="btn gold" type="button" id="to-upload">上傳作品</button>
+</div>
+<div class="frow" id="f-lesson"></div>
+<div class="frow" id="f-tag"></div>
+
+<section>
+<div class="grid g3" id="grid"></div>
+<p class="muted" id="empty" hidden>這個條件下還沒有作品。</p>
+</section>
+
+<section id="detail" hidden>
+<div class="card detail">
+<div class="between"><span class="step-tag" id="d-tags"></span><button class="btn line sm" type="button" id="d-close">關閉</button></div>
+<h2 id="d-title" tabindex="-1" style="margin-top:10px"></h2>
+<p class="small muted" id="d-by"></p>
+<img class="shot" id="d-shot" alt="" hidden>
+<p id="d-desc"></p>
+<div class="prompt" id="d-prompt-box" hidden style="margin:16px 0">
+<div class="hd"><span>使用的指令</span><button class="btn line sm" type="button" data-copy-text="d-prompt">複製</button></div>
+<p id="d-prompt"></p>
+</div>
+<p class="small" id="d-repo"></p>
+<p class="warn-msg" id="d-err" role="alert" hidden></p>
+<div class="btns"><button class="btn navy" type="button" id="d-like">按讚</button><button class="btn line" type="button" id="d-feat" hidden>設為講師精選</button><button class="btn line" type="button" id="d-hide" hidden>下架</button><button class="btn line" type="button" id="d-del" hidden>刪除作品</button></div>
+<h3 style="margin-top:24px">留言</h3>
+<ul class="cmts" id="d-cmts"></ul>
+<form id="c-form" novalidate>
+<div class="field"><label for="c-body">寫一則留言</label><textarea class="inp" id="c-body" maxlength="1000" placeholder="哪裡做得好、哪裡可以更好，或是你想問的事。"></textarea></div>
+<button class="btn line" type="submit">送出留言</button>
+</form>
+</div>
+</section>
+
+<section id="upload">
+<div class="sec-head"><div><div class="eyebrow">UPLOAD</div><h2>上傳作品</h2></div></div>
+<div class="two">
+<div class="card">
+<form id="u-form" novalidate>
+<div class="field"><label for="u-lesson">堂次</label><select class="inp" id="u-lesson"><option value="1">第 1 堂</option><option value="2">第 2 堂</option><option value="3">第 3 堂</option><option value="4">第 4 堂</option><option value="5">第 5 堂</option><option value="6">第 6 堂</option><option value="7">第 7 堂</option><option value="8">第 8 堂</option><option value="0">第 0 堂</option></select></div>
+<div class="field"><label for="u-title">作品標題</label><input class="inp" id="u-title" maxlength="60"></div>
+<div class="field"><label for="u-repo">GitHub 儲存庫</label><input class="inp mono" id="u-repo" maxlength="200" placeholder="你的帳號/finnext-lab" autocomplete="off"><small>每堂課下課前存檔上傳的那個私有儲存庫。同學點了看不到內容；要給講師看，把講師加為協作者。</small></div>
+<div class="field"><label for="u-file">截圖（可以不放）</label><input class="inp" id="u-file" type="file" accept="image/png,image/jpeg"><small>PNG 或 JPG，3 MB 以內。截圖裡不要出現客戶姓名、帳號與金鑰。</small></div>
+<div class="field"><label for="u-desc">說明</label><textarea class="inp" id="u-desc" maxlength="2000" placeholder="這個作品解決什麼問題、怎麼用、怎麼核對結果。"></textarea></div>
+<div class="field"><label for="u-prompt">使用的指令</label><textarea class="inp" id="u-prompt" maxlength="4000" placeholder="貼上你交辦給 AI 的那段話。金鑰與帳號不要貼進來。"></textarea><small>同學可以複製你的指令回去試。</small></div>
+<label class="ck"><input type="checkbox" id="u-agree"><span>我確認作品不含客戶資料與內部機密，也沒有金鑰。</span></label>
+<p class="warn-msg" id="u-err" role="alert" hidden></p>
+<p class="small" id="u-ok" role="status" hidden>上傳完成，已經出現在作品牆。</p>
+<button class="btn gold" type="submit" id="u-btn">上傳作品</button>
+</form>
+</div>
+<div class="card">
+<h3>上傳守則</h3>
+<ul class="plain">
+<li>截圖與說明裡不出現客戶姓名、帳號與未公開資訊。</li>
+<li>附上說明與使用的指令，別人才學得到做法。</li>
+<li>有疑慮的內容，管理員會先下架再確認。</li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

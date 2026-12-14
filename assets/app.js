@@ -1,0 +1,492 @@
+/* 登入後的功能：登入與首次註冊、登入後首頁、作品牆、通知中心。
+   資料都經過 api 這一層讀寫，後端是 Supabase。assets/config.js 沒有填連線設定時，這個檔案什麼都不做。 */
+(function () {
+  var cfg = window.FINNEXT_CONFIG || {};
+  var body = document.body;
+  var base = body.getAttribute('data-base') || '';
+  var page = body.getAttribute('data-page') || '';
+  var configured = !!(cfg.url && cfg.key) || !!window.__finnextApi;
+  var MEMBER_PAGE = { home: 1, works: 1, notices: 1 };
+  var KIND = { system: ['公', '系統公告'], course: ['課', '課程提醒'], work: ['作', '作品互動'], community: ['社', '社群'], badge: ['成', '成就'], message: ['信', '站內信'], daily: ['報', '晨報'] };
+  var LESSONS = [
+    { n: 1, title: '從聊天到交辦，完成第一個任務', date: '2026-12-18', when: '12 月 18 日（五）15:00 到 17:00' },
+    { n: 2, title: '把話說清楚，學會驗收', date: '2026-12-29', when: '12 月 29 日（二）15:00 到 17:00' },
+    { n: 3, title: '讓 AI 處理 Excel、PDF 與簡報' }, { n: 4, title: '連上公開資料，做出自己的晨報' },
+    { n: 5, title: '串接 API 與數據包' }, { n: 6, title: 'Skill 與 MCP，把做法和工具接起來' },
+    { n: 7, title: 'GitHub 進階，回到上一版、和同事交換' }, { n: 8, title: '結業發表，我的 AI 工作台' }
+  ];
+
+  /* ---------- 小工具 ---------- */
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function when(iso) {
+    var d = new Date(iso), diff = (Date.now() - d.getTime()) / 60000;
+    if (diff < 1) return '剛剛';
+    if (diff < 60) return Math.floor(diff) + ' 分鐘前';
+    if (diff < 1440) return Math.floor(diff / 60) + ' 小時前';
+    return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+  }
+  function fail(box, err) {
+    var e = typeof box === 'string' ? $(box) : box;
+    if (!e) return;
+    e.textContent = (err && err.message) ? err.message : '操作沒有成功，請再試一次。';
+    e.hidden = false;
+  }
+  function safeLink(link) { return /^[a-z0-9._-]+\.html(#[\w-]*)?$/i.test(link || '') ? base + link : ''; }
+
+  /* ---------- 資料存取 ---------- */
+
+  function loadLib() {
+    return new Promise(function (resolve, reject) {
+      if (window.supabase && window.supabase.createClient) return resolve();
+      var s = document.createElement('script');
+      s.src = cfg.lib.src;
+      s.integrity = cfg.lib.integrity;
+      s.crossOrigin = 'anonymous';
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('登入功能載入失敗，請重新整理頁面，或換一個網路再試。')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function makeApi(sb) {
+    var uid = null, names = null;
+    function must(r) { if (r.error) throw new Error(r.error.message || '操作沒有成功'); return r.data; }
+    function people() {
+      if (names) return Promise.resolve(names);
+      return sb.from('profiles').select('id,nickname,branch').then(must).then(function (rows) {
+        names = {}; rows.forEach(function (p) { names[p.id] = p; }); return names;
+      });
+    }
+    return {
+      session: function () {
+        return sb.auth.getSession().then(function (r) {
+          var s = r.data && r.data.session;
+          uid = s ? s.user.id : null;
+          return s ? { id: uid } : null;
+        });
+      },
+      signIn: function (redirect) { return sb.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: redirect } }).then(must); },
+      signOut: function () { return sb.auth.signOut(); },
+      profile: function () { return sb.from('profiles').select('*').eq('id', uid).maybeSingle().then(must); },
+      register: function (nickname, branch, invite) {
+        return sb.rpc('register_profile', { p_nickname: nickname, p_branch: branch, p_invite: invite }).then(must);
+      },
+      works: function () {
+        return Promise.all([
+          sb.from('works').select('*').order('created_at', { ascending: false }).then(must),
+          people(),
+          sb.from('likes').select('work,user_id').then(must),
+          sb.from('comments').select('work').then(must)
+        ]).then(function (r) {
+          var likes = {}, mine = {}, cmts = {};
+          r[2].forEach(function (l) { likes[l.work] = (likes[l.work] || 0) + 1; if (l.user_id === uid) mine[l.work] = true; });
+          r[3].forEach(function (c) { cmts[c.work] = (cmts[c.work] || 0) + 1; });
+          return r[0].map(function (w) {
+            var p = r[1][w.author] || {};
+            w.author_name = p.nickname || '同學'; w.author_branch = p.branch || '';
+            w.likes = likes[w.id] || 0; w.liked = !!mine[w.id]; w.comments = cmts[w.id] || 0; w.mine = w.author === uid;
+            return w;
+          });
+        });
+      },
+      addWork: function (f, file) {
+        var up = Promise.resolve(null);
+        if (file) {
+          var ext = file.type === 'image/png' ? '.png' : '.jpg';
+          var path = uid + '/' + Date.now() + ext;
+          up = sb.storage.from('works').upload(path, file, { contentType: file.type }).then(must).then(function () { return path; });
+        }
+        return up.then(function (path) {
+          return sb.from('works').insert({ lesson: f.lesson, title: f.title, description: f.description, prompt: f.prompt, repo: f.repo, image_path: path }).then(must);
+        });
+      },
+      deleteWork: function (id) { return sb.from('works').delete().eq('id', id).then(must); },
+      like: function (work, on) {
+        return on ? sb.from('likes').insert({ work: work }).then(must)
+                  : sb.from('likes').delete().eq('work', work).eq('user_id', uid).then(must);
+      },
+      comments: function (work) {
+        return Promise.all([sb.from('comments').select('*').eq('work', work).order('created_at').then(must), people()]).then(function (r) {
+          return r[0].map(function (c) { c.author_name = (r[1][c.author] || {}).nickname || '同學'; return c; });
+        });
+      },
+      addComment: function (work, text) { return sb.from('comments').insert({ work: work, body: text }).then(must); },
+      imageUrl: function (path) {
+        return sb.storage.from('works').createSignedUrl(path, 3600).then(must).then(function (d) { return d.signedUrl; });
+      },
+      setFeatured: function (id, on) { return sb.rpc('set_featured', { p_work: id, p_on: on }).then(must); },
+      setHidden: function (id, on) { return sb.rpc('set_hidden', { p_work: id, p_on: on }).then(must); },
+      announcements: function (n) { return sb.from('announcements').select('*').order('created_at', { ascending: false }).limit(n).then(must); },
+      addAnnouncement: function (title, text) { return sb.from('announcements').insert({ title: title, body: text }).then(must); },
+      notifications: function () { return sb.from('notifications').select('*').order('created_at', { ascending: false }).limit(50).then(must); },
+      unread: function () {
+        return sb.from('notifications').select('id', { count: 'exact', head: true }).eq('read', false).then(function (r) {
+          if (r.error) throw new Error(r.error.message); return r.count || 0;
+        });
+      },
+      markRead: function (id) {
+        var q = sb.from('notifications').update({ read: true }).eq('read', false);
+        if (id) q = q.eq('id', id);
+        return q.then(must);
+      }
+    };
+  }
+
+  function getApi() {
+    if (window.__finnextApi) return Promise.resolve(window.__finnextApi);
+    return loadLib().then(function () { return makeApi(window.supabase.createClient(cfg.url, cfg.key)); });
+  }
+  function hasStoredSession() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (/^sb-.*-auth-token$/.test(k)) return true;
+      }
+    } catch (e) {}
+    return !!window.__finnextApi;
+  }
+
+  /* ---------- 導覽列 ---------- */
+
+  function addLink(links, text, href, cls, before) {
+    var a = el('a', cls, text); a.href = base + href;
+    if (before) links.insertBefore(a, before); else links.appendChild(a);
+    return a;
+  }
+  function decorateNav(profile, unread) {
+    var links = $('links'), cta = document.querySelector('.nav .btn.sm');
+    if (!links || !cta || document.querySelector('.nav-tools')) return;
+    var tools = el('div', 'nav-tools');
+    if (profile) {
+      var challenge = links.querySelector('a[href$="challenge.html"]');
+      var w = addLink(links, '作品牆', 'works.html', '', challenge);
+      if (page === 'works') w.setAttribute('aria-current', 'page');
+      addLink(links, '通知' + (unread ? '（' + unread + ' 則未讀）' : ''), 'notices.html', 'only-m');
+      addLink(links, '我的首頁', 'home.html', 'only-m');
+      var bell = el('a', 'bell' + (page === 'notices' ? ' on' : '')); bell.href = base + 'notices.html';
+      bell.setAttribute('aria-label', '通知' + (unread ? '，' + unread + ' 則未讀' : ''));
+      bell.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+      if (unread) bell.appendChild(el('i', null, unread > 9 ? '9+' : String(unread)));
+      var me = el('a', 'me'); me.href = base + 'home.html';
+      me.appendChild(el('span', 'ava', (profile.nickname || '我').slice(0, 1)));
+      me.appendChild(el('span', null, profile.nickname));
+      tools.appendChild(bell); tools.appendChild(me);
+    } else {
+      var login = el('a', 'btn gold sm', '登入'); login.href = base + 'login.html';
+      tools.appendChild(login);
+      addLink(links, '登入', 'login.html', 'only-m');
+    }
+    cta.parentNode.replaceChild(tools, cta);
+  }
+
+  /* ---------- 登入與首次註冊 ---------- */
+
+  function pageLogin(api) {
+    var states = ['st-busy', 'st-in', 'st-reg', 'st-disabled'];
+    function to(id) { states.forEach(function (s) { show(s, s === id); }); }
+    var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var oauthErr = q.get('error_description') || h.get('error_description');
+    function route() {
+      return api.session().then(function (s) {
+        if (!s) { to('st-in'); if (oauthErr) fail('in-err', new Error('GitHub 登入沒有完成：' + oauthErr)); return; }
+        return api.profile().then(function (p) {
+          if (!p) { to('st-reg'); $('reg-nick').focus(); return; }
+          if (p.disabled) { to('st-disabled'); return; }
+          location.replace(base + 'home.html');
+        });
+      });
+    }
+    $('in-btn').addEventListener('click', function () {
+      show('in-err', false);
+      api.signIn(location.origin + location.pathname).catch(function (e) { fail('in-err', e); });
+    });
+    $('reg-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      show('reg-err', false);
+      var nick = $('reg-nick').value.trim(), branch = $('reg-branch').value.trim(), invite = $('reg-invite').value.trim();
+      if (!nick || !branch || !invite) return fail('reg-err', new Error('三個欄位都要填。'));
+      if (!$('reg-agree').checked) return fail('reg-err', new Error('請先勾選同意，才能完成註冊。'));
+      $('reg-btn').disabled = true;
+      api.register(nick, branch, invite).then(function () { location.replace(base + 'home.html'); })
+        .catch(function (e) { $('reg-btn').disabled = false; fail('reg-err', e); });
+    });
+    var out = function () { api.signOut().then(function () { location.replace(base + 'login.html'); }); };
+    $('reg-out').addEventListener('click', out);
+    $('dis-out').addEventListener('click', out);
+    return route();
+  }
+
+  /* ---------- 登入後首頁 ---------- */
+
+  function pageHome(api, me) {
+    $('hi').textContent = me.nickname + '，歡迎回來';
+    var today = ymd(new Date());
+    var next = LESSONS.filter(function (l) { return l.date && l.date >= today; })[0];
+    var cur = next || LESSONS.filter(function (l) { return l.date; }).pop();
+    $('now-tag').textContent = (next ? '下一堂課' : '最近一堂課') + '　·　第 ' + cur.n + ' 堂';
+    $('now-title').textContent = cur.title;
+    $('now-when').textContent = cur.when;
+    $('now-link').href = base + 'lesson-' + cur.n + '.html';
+    var streak = 0;
+    try { var st = JSON.parse(localStorage.getItem('finnext.challenge.v1')); streak = (st && st.daily && st.daily.last === today) ? st.daily.streak : 0; } catch (e) {}
+    $('daily-state').textContent = streak ? '今天已完成，連續 ' + streak + ' 天。' : '今天還沒練。五題，約兩分鐘。';
+
+    function loadAnn() {
+      return api.announcements(5).then(function (rows) {
+        var ul = $('ann'); ul.textContent = '';
+        if (!rows.length) { ul.appendChild(el('li', null, '目前沒有公告。')); return; }
+        rows.forEach(function (a) {
+          var li = el('li'), d = new Date(a.created_at), t = el('time', null, (d.getMonth() + 1) + '/' + d.getDate());
+          var box = el('div'); box.appendChild(el('strong', null, a.title));
+          if (a.body) box.appendChild(el('p', 'small muted', a.body));
+          li.appendChild(t); li.appendChild(box); ul.appendChild(li);
+        });
+      });
+    }
+    if (me.role === 'admin') {
+      show('ann-form', true);
+      $('ann-form').addEventListener('submit', function (ev) {
+        ev.preventDefault(); show('ann-err', false);
+        var t = $('ann-title').value.trim(), b = $('ann-body').value.trim();
+        if (!t) return fail('ann-err', new Error('公告要有標題。'));
+        api.addAnnouncement(t, b).then(function () { $('ann-title').value = ''; $('ann-body').value = ''; return loadAnn(); })
+          .catch(function (e) { fail('ann-err', e); });
+      });
+    }
+    $('out').addEventListener('click', function () { api.signOut().then(function () { location.replace(base + 'index.html'); }); });
+
+    return Promise.all([loadAnn(), api.works().then(function (ws) {
+      $('my-count').textContent = ws.filter(function (w) { return w.mine; }).length;
+      var box = $('featured'); box.textContent = '';
+      var picks = ws.filter(function (w) { return w.featured; }).slice(0, 3);
+      if (!picks.length) { box.appendChild(el('p', 'muted', '還沒有精選作品。上傳作品後，講師會從裡面挑選。')); return; }
+      picks.forEach(function (w) {
+        var a = el('a', 'card lesson'); a.href = base + 'works.html#' + w.id;
+        a.appendChild(el('span', 'tag gold', '講師精選'));
+        a.appendChild(el('h3', null, w.title));
+        a.appendChild(el('p', null, w.author_name + ' · 第 ' + w.lesson + ' 堂'));
+        box.appendChild(a);
+      });
+    })]);
+  }
+
+  /* ---------- 作品牆 ---------- */
+
+  function pageWorks(api, me) {
+    var all = [], filter = { lesson: 0, tag: '' }, open = null;
+    var staff = me.role === 'admin' || me.role === 'navigator';
+
+    function chips() {
+      var row = $('f-lesson'); row.textContent = ''; row.appendChild(el('span', null, '堂次'));
+      [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(function (n) {
+        var b = el('button', 'chipb' + (filter.lesson === n ? ' on' : ''), n ? '第 ' + n + ' 堂' : '全部'); b.type = 'button';
+        b.setAttribute('aria-pressed', filter.lesson === n ? 'true' : 'false');
+        b.addEventListener('click', function () { filter.lesson = n; draw(); });
+        row.appendChild(b);
+      });
+      var row2 = $('f-tag'); row2.textContent = ''; row2.appendChild(el('span', null, '標籤'));
+      [['featured', '講師精選'], ['mine', '我的作品']].forEach(function (t) {
+        var b = el('button', 'chipb' + (filter.tag === t[0] ? ' on' : ''), t[1]); b.type = 'button';
+        b.setAttribute('aria-pressed', filter.tag === t[0] ? 'true' : 'false');
+        b.addEventListener('click', function () { filter.tag = filter.tag === t[0] ? '' : t[0]; draw(); });
+        row2.appendChild(b);
+      });
+    }
+
+    function draw() {
+      chips();
+      var list = all.filter(function (w) {
+        if (filter.lesson && w.lesson !== filter.lesson) return false;
+        if (filter.tag === 'featured' && !w.featured) return false;
+        if (filter.tag === 'mine' && !w.mine) return false;
+        return true;
+      });
+      $('count').textContent = '目前有 ' + all.length + ' 件作品。';
+      var grid = $('grid'); grid.textContent = '';
+      show('empty', !list.length);
+      list.forEach(function (w) {
+        var card = el('button', 'card work'); card.type = 'button';
+        var th = null;
+        if (w.image_path) {
+          th = el('div', 'th');
+          (function (box) {
+            api.imageUrl(w.image_path).then(function (u) { var im = el('img'); im.alt = w.title + ' 的截圖'; im.src = u; box.appendChild(im); }).catch(function () { box.textContent = '截圖載入失敗'; });
+          })(th);
+        }
+        var inn = el('div', 'in'), tags = el('div', 'tags');
+        tags.appendChild(el('span', 'tag', '第 ' + w.lesson + ' 堂'));
+        if (w.featured) tags.appendChild(el('span', 'tag gold', '講師精選'));
+        if (w.mine) tags.appendChild(el('span', 'tag navy', '我的作品'));
+        if (w.hidden) tags.appendChild(el('span', 'tag', '已下架'));
+        inn.appendChild(tags); inn.appendChild(el('h3', null, w.title));
+        inn.appendChild(el('p', 'by', w.author_name + (w.author_branch ? ' · ' + w.author_branch : '')));
+        var acts = el('div', 'acts');
+        acts.appendChild(el('span', null, w.likes + ' 個讚'));
+        acts.appendChild(el('span', null, w.comments + ' 則留言'));
+        if (w.repo) acts.appendChild(el('span', 'repo', '附儲存庫'));
+        inn.appendChild(acts); if (th) card.appendChild(th); card.appendChild(inn);
+        card.addEventListener('click', function () { detail(w.id); });
+        grid.appendChild(card);
+      });
+    }
+
+    function reload() {
+      return api.works().then(function (ws) { all = ws; draw(); if (open) detail(open, true); });
+    }
+
+    function detail(id, keep) {
+      var w = all.filter(function (x) { return x.id === id; })[0];
+      if (!w) { show('detail', false); open = null; return; }
+      open = id;
+      show('detail', true); show('d-err', false);
+      $('d-tags').textContent = '第 ' + w.lesson + ' 堂' + (w.featured ? '　·　講師精選' : '');
+      $('d-title').textContent = w.title;
+      $('d-by').textContent = w.author_name + (w.author_branch ? ' · ' + w.author_branch : '') + ' · ' + when(w.created_at);
+      $('d-desc').textContent = w.description || '作者沒有填說明。';
+      show('d-prompt-box', !!w.prompt); $('d-prompt').textContent = w.prompt || '';
+      var repo = $('d-repo'); repo.textContent = '';
+      if (w.repo) {
+        repo.appendChild(document.createTextNode('GitHub 儲存庫：'));
+        if (/^[\w.-]+\/[\w.-]+$/.test(w.repo)) {
+          var a = el('a', null, w.repo); a.href = 'https://github.com/' + w.repo; a.target = '_blank'; a.rel = 'noopener';
+          repo.appendChild(a);
+          repo.appendChild(document.createTextNode('。儲存庫是私有的，被加為協作者才打得開。'));
+        } else repo.appendChild(document.createTextNode(w.repo));
+      }
+      var shot = $('d-shot'); shot.hidden = true;
+      if (w.image_path) api.imageUrl(w.image_path).then(function (u) { shot.src = u; shot.alt = w.title + ' 的截圖'; shot.hidden = false; }).catch(function () {});
+      var like = $('d-like');
+      like.textContent = (w.liked ? '收回讚' : '按讚') + '（' + w.likes + '）';
+      like.onclick = function () { api.like(w.id, !w.liked).then(reload).catch(function (e) { fail('d-err', e); }); };
+      var del = $('d-del'); del.hidden = !(w.mine || me.role === 'admin');
+      del.onclick = function () {
+        if (!window.confirm('確定要刪除「' + w.title + '」嗎？刪除後無法復原。')) return;
+        api.deleteWork(w.id).then(function () { open = null; show('detail', false); return reload(); }).catch(function (e) { fail('d-err', e); });
+      };
+      var feat = $('d-feat'); feat.hidden = !staff;
+      feat.textContent = w.featured ? '取消精選' : '設為講師精選';
+      feat.onclick = function () { api.setFeatured(w.id, !w.featured).then(reload).catch(function (e) { fail('d-err', e); }); };
+      var hide = $('d-hide'); hide.hidden = me.role !== 'admin';
+      hide.textContent = w.hidden ? '恢復上架' : '下架';
+      hide.onclick = function () { api.setHidden(w.id, !w.hidden).then(reload).catch(function (e) { fail('d-err', e); }); };
+      api.comments(w.id).then(function (rows) {
+        var ul = $('d-cmts'); ul.textContent = '';
+        if (!rows.length) ul.appendChild(el('li', null, '還沒有留言。'));
+        rows.forEach(function (c) {
+          var li = el('li'); li.appendChild(el('small', null, c.author_name + ' · ' + when(c.created_at)));
+          li.appendChild(document.createTextNode(c.body)); ul.appendChild(li);
+        });
+      }).catch(function (e) { fail('d-err', e); });
+      $('c-form').onsubmit = function (ev) {
+        ev.preventDefault();
+        var t = $('c-body').value.trim(); if (!t) return;
+        api.addComment(w.id, t).then(function () { $('c-body').value = ''; return reload(); }).catch(function (e) { fail('d-err', e); });
+      };
+      if (!keep) { $('detail').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('d-title').focus(); }
+    }
+
+    $('d-close').addEventListener('click', function () { open = null; show('detail', false); });
+    $('to-upload').addEventListener('click', function () { $('upload').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('u-title').focus(); });
+    document.querySelectorAll('[data-copy-text]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = $(b.getAttribute('data-copy-text')).textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { var o = b.textContent; b.textContent = '已複製'; setTimeout(function () { b.textContent = o; }, 1600); });
+      });
+    });
+
+    $('u-form').addEventListener('submit', function (ev) {
+      ev.preventDefault(); show('u-err', false); show('u-ok', false);
+      var f = { lesson: +$('u-lesson').value, title: $('u-title').value.trim(), repo: $('u-repo').value.trim(), description: $('u-desc').value.trim(), prompt: $('u-prompt').value.trim() };
+      var file = $('u-file').files[0] || null;
+      if (!f.title) return fail('u-err', new Error('請填作品標題。'));
+      if (file && !/^image\/(png|jpeg)$/.test(file.type)) return fail('u-err', new Error('截圖只收 PNG 或 JPG。'));
+      if (file && file.size > 3 * 1024 * 1024) return fail('u-err', new Error('截圖請小於 3 MB。'));
+      if (!$('u-agree').checked) return fail('u-err', new Error('請先勾選確認作品不含客戶資料、內部機密與金鑰。'));
+      $('u-btn').disabled = true;
+      api.addWork(f, file).then(function () {
+        $('u-form').reset(); $('u-btn').disabled = false; show('u-ok', true);
+        filter = { lesson: 0, tag: 'mine' };
+        return reload();
+      }).then(function () { $('grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); })
+        .catch(function (e) { $('u-btn').disabled = false; fail('u-err', e); });
+    });
+
+    return reload().then(function () {
+      var id = location.hash.replace(/^#/, '');
+      if (id === 'upload') $('upload').scrollIntoView();
+      else if (id) detail(id);
+    });
+  }
+
+  /* ---------- 通知中心 ---------- */
+
+  function pageNotices(api) {
+    function load() {
+      return api.notifications().then(function (rows) {
+        var box = $('nts'); box.textContent = '';
+        var unread = rows.filter(function (n) { return !n.read; }).length;
+        $('n-count').textContent = unread ? unread + ' 則未讀' : '沒有未讀通知';
+        var badge = document.querySelector('.bell i');
+        if (badge) { if (unread) badge.textContent = unread > 9 ? '9+' : String(unread); else badge.parentNode.removeChild(badge); }
+        $('n-all').disabled = !unread;
+        show('n-empty', !rows.length); box.hidden = !rows.length;
+        rows.forEach(function (n) {
+          var k = KIND[n.kind] || ['通', '通知'];
+          var b = el('button', 'nt' + (n.read ? '' : ' new')); b.type = 'button';
+          b.appendChild(el('span', 'ic', k[0]));
+          var tx = el('span', 'tx'); tx.appendChild(el('p', null, n.body)); tx.appendChild(el('small', null, k[1] + ' · ' + when(n.created_at)));
+          b.appendChild(tx);
+          if (!n.read) { var dot = el('span', 'dot'); dot.setAttribute('aria-label', '未讀'); b.appendChild(dot); }
+          b.addEventListener('click', function () {
+            var go = safeLink(n.link);
+            (n.read ? Promise.resolve() : api.markRead(n.id)).then(function () { if (go) location.href = go; else load(); })
+              .catch(function (e) { fail('n-err', e); });
+          });
+          box.appendChild(b);
+        });
+      });
+    }
+    $('n-all').addEventListener('click', function () { api.markRead(null).then(load).catch(function (e) { fail('n-err', e); }); });
+    return load();
+  }
+
+  /* ---------- 啟動 ---------- */
+
+  function start() {
+    show('gate-off', !configured);
+    if (!configured) return;
+    var needsApi = page === 'login' || MEMBER_PAGE[page] || hasStoredSession();
+    if (!needsApi) { decorateNav(null, 0); return; }
+    getApi().then(function (api) {
+      if (page === 'login') { show('gate-on', true); return pageLogin(api); }
+      return api.session().then(function (s) {
+        if (!s) { if (MEMBER_PAGE[page]) location.replace(base + 'login.html'); else decorateNav(null, 0); return; }
+        return api.profile().then(function (me) {
+          if (!me || me.disabled) { if (MEMBER_PAGE[page]) location.replace(base + 'login.html'); else decorateNav(null, 0); return; }
+          return api.unread().catch(function () { return 0; }).then(function (n) {
+            decorateNav(me, n);
+            if (!MEMBER_PAGE[page]) return;
+            show('gate-on', true);
+            if (page === 'home') return pageHome(api, me);
+            if (page === 'works') return pageWorks(api, me);
+            if (page === 'notices') return pageNotices(api);
+          });
+        });
+      });
+    }).catch(function (e) {
+      show('gate-on', false);
+      var box = $('gate-err');
+      if (box) fail(box, e);
+    });
+  }
+  start();
+})();

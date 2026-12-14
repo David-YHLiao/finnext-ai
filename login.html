@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>登入｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="login" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<div id="gate-off" hidden>
+<h1>登入</h1>
+<div class="note" style="margin-top:20px"><p><strong>登入功能準備中。</strong>開放的時間會在課堂上公布。這段期間可以先用<a href="challenge.html">挑戰頁</a>練習，作品照第 0 堂的做法存到自己的 GitHub。</p></div>
+</div>
+<p class="warn-msg" id="gate-err" role="alert" hidden></p>
+<div id="gate-on" hidden>
+<h1>登入</h1>
+<p class="lead">用你在第 0 堂註冊的 GitHub 帳號登入，不用另外設密碼。第一次登入要多填三個欄位。</p>
+
+<section id="st-busy"><p class="muted">正在確認登入狀態。</p></section>
+
+<section id="st-in" hidden>
+<div class="card auth">
+<span class="step-tag">步驟 1 / 2</span>
+<h2>用 GitHub 登入</h2>
+<p class="muted">按下按鈕後會跳到 GitHub，按同意就會回到這裡。</p>
+<p class="warn-msg" id="in-err" role="alert" hidden></p>
+<button class="btn gold" type="button" id="in-btn">用 GitHub 登入</button>
+<p class="small muted" style="margin-top:14px">還沒有 GitHub 帳號，先照<a href="lesson-0.html#github">第 0 堂</a>的步驟註冊。網站只會取得你的帳號名稱與信箱，看不到你的儲存庫。</p>
+</div>
+</section>
+
+<section id="st-reg" hidden>
+<div class="card auth">
+<span class="step-tag">步驟 2 / 2　·　只有第一次</span>
+<h2>補上三個欄位</h2>
+<p class="muted">填完就能開始使用，之後登入不會再問。</p>
+<form id="reg-form" novalidate>
+<div class="field"><label for="reg-nick">暱稱</label><input class="inp" id="reg-nick" maxlength="20" autocomplete="nickname"><small>作品牆會顯示這個名字，不用填本名。</small></div>
+<div class="field"><label for="reg-branch">分公司或單位</label><input class="inp" id="reg-branch" maxlength="30"></div>
+<div class="field"><label for="reg-invite">班級邀請碼</label><input class="inp mono" id="reg-invite" maxlength="40" autocomplete="off"><small>講師在課堂上公布，全班共用一組。</small></div>
+<label class="ck"><input type="checkbox" id="reg-agree"><span>我同意使用規範：不上傳客戶資料、內部機密與金鑰；站內的內容會保留供管理員稽核。</span></label>
+<p class="warn-msg" id="reg-err" role="alert" hidden></p>
+<button class="btn gold" type="submit" id="reg-btn">完成註冊</button>
+</form>
+<p class="small" style="margin-top:14px"><button class="btn line sm" type="button" id="reg-out">改用別的帳號</button></p>
+</div>
+</section>
+
+<section id="st-disabled" hidden>
+<div class="note"><p><strong>這個帳號目前停用。</strong>有疑問請找講師。</p></div>
+<p style="margin-top:16px"><button class="btn line" type="button" id="dis-out">登出</button></p>
+</section>
+</div>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>通知中心｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="notices" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<div id="gate-off" hidden>
+<h1>通知中心</h1>
+<div class="note" style="margin-top:20px"><p><strong>登入功能準備中。</strong>開放的時間會在課堂上公布。這段期間可以先用<a href="challenge.html">挑戰頁</a>練習，作品照第 0 堂的做法存到自己的 GitHub。</p></div>
+</div>
+<p class="warn-msg" id="gate-err" role="alert" hidden></p>
+<div id="gate-on" hidden>
+<div class="sec-head">
+<div><h1>通知中心</h1><p class="lead" id="n-count"></p></div>
+<button class="btn line" type="button" id="n-all">全部標為已讀</button>
+</div>
+<p class="warn-msg" id="n-err" role="alert" hidden></p>
+<div class="card nts" id="nts"></div>
+<p class="muted" id="n-empty" hidden>目前沒有通知。有人在你的作品留言、講師發布公告時，會出現在這裡。</p>
+</div>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
