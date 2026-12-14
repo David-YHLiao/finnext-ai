@@ -6,7 +6,8 @@
     ['home', '首頁', 'index.html'],
     ['course', '課程', 'course.html'],
     ['daily', 'AI 日報與週報', 'daily/index.html'],
-    ['resources', '資源庫', 'resources.html']
+    ['resources', '資源庫', 'resources.html'],
+    ['challenge', '挑戰', 'challenge.html']
   ];
   var nav = document.getElementById('nav');
   if (nav) {

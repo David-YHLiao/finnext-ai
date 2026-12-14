@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<title>挑戰｜FINNEXT AI 學院</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="challenge" data-base="">
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1>挑戰</h1>
+<p class="lead">每日一練與五款小遊戲。練的都是課堂上的能力：核對、交辦、權限判斷、合規與基本概念。</p>
+
+<section class="band daily" id="daily">
+<div><span class="tag gold" id="daily-tag">今天還沒做</span><h2 style="margin-top:10px">每日一練</h2><p>五題，約兩分鐘。五款小遊戲各抽一題。</p></div>
+<div class="streak"><b id="streak">0</b><span>連續天數</span></div>
+<button class="btn gold" type="button" id="daily-btn" data-game="daily">開始今天的練習</button>
+</section>
+
+<section id="play" hidden>
+<div class="card play">
+<div id="play-main">
+<div class="between"><span class="tag navy" id="play-tag"></span><span class="pts" id="play-prog" aria-live="polite"></span></div>
+<h2 id="play-title" tabindex="-1"></h2>
+<div id="play-q"></div>
+<div class="opts" id="play-opts"></div>
+<div class="fb" id="play-fb" role="status" hidden></div>
+<div class="btns"><button class="btn gold" type="button" id="play-next" hidden>下一題</button><button class="btn line" type="button" id="play-quit">結束</button></div>
+</div>
+<div id="play-result" hidden>
+<div class="eyebrow">RESULT</div>
+<p class="score" id="play-score"></p>
+<p id="play-msg" role="status"></p>
+<div class="btns"><button class="btn gold" type="button" id="play-again">再玩一次</button><button class="btn line" type="button" id="play-close">回到遊戲列表</button></div>
+</div>
+</div>
+</section>
+
+<section id="games">
+<div class="sec-head"><div><div class="eyebrow">GAMES</div><h2>五款小遊戲</h2></div></div>
+<div class="grid gamegrid">
+<div class="card game"><span class="tag">核對</span><h3>抓錯王</h3><p class="muted">AI 寫的四句摘要裡，有一句和原始資料對不上，把它找出來。</p><p class="rec" data-rec="spot">還沒玩過</p><button class="btn line" type="button" data-game="spot">開始</button></div>
+<div class="card game"><span class="tag">交辦</span><h3>任務單修理廠</h3><p class="muted">一段交辦少了五欄任務單的其中一欄，看出少了哪一欄。</p><p class="rec" data-rec="task">還沒玩過</p><button class="btn line" type="button" data-game="task">開始</button></div>
+<div class="card game"><span class="tag">權限判斷</span><h3>允許或拒絕</h3><p class="muted">看一張權限詢問，決定按允許還是拒絕。</p><p class="rec" data-rec="perm">還沒玩過</p><button class="btn line" type="button" data-game="perm">開始</button></div>
+<div class="card game"><span class="tag">合規</span><h3>合規紅綠燈</h3><p class="muted">判斷一份資料能不能交給 AI。</p><p class="rec" data-rec="comp">還沒玩過</p><button class="btn line" type="button" data-game="comp">開始</button></div>
+<div class="card game"><span class="tag">基本概念</span><h3>名詞翻翻牌</h3><p class="muted">看一句白話解釋，選出它說的是哪個名詞。</p><p class="rec" data-rec="term">還沒玩過</p><button class="btn line" type="button" data-game="term">開始</button></div>
+</div>
+</section>
+
+<section class="grid g2">
+<div class="card">
+<h3>我的紀錄</h3>
+<dl>
+<dt>完成每日一練</dt><dd id="rec-days">0 天</dd>
+<dt>答過的題目</dt><dd id="rec-total">0 題</dd>
+<dt>整體答對率</dt><dd id="rec-rate">尚無紀錄</dd>
+</dl>
+<p class="small muted" style="margin-top:12px">紀錄只存在這台裝置的瀏覽器裡。換一台裝置或清除瀏覽資料，紀錄會重新開始。登入功能上線後，紀錄會跟著帳號走。</p>
+</div>
+<div class="card">
+<h3>登入功能上線後開放</h3>
+<ul class="plain">
+<li>徽章：安裝成功、第一個任務、零誤差、救火隊等八枚。</li>
+<li>積分與等級：出席、交作品、互評與每日一練都會累積。</li>
+<li>排行榜：個人榜只顯示前十名與自己，分公司榜用人均積分。</li>
+</ul>
+<p class="small muted" style="margin-top:12px">連續天數的算法：每個上班日完成一次每日一練，中間只隔著週末不算中斷。</p>
+</div>
+</section>
+<footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
+</main>
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>
