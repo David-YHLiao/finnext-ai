@@ -3,17 +3,17 @@
   var base = body.getAttribute('data-base') || '';
   var page = body.getAttribute('data-page') || '';
   var NAV = [
-    ['home', '首頁', 'index.html'],
+    ['home', '首頁', ''],
     ['course', '課程', 'course.html'],
-    ['daily', 'AI 日報與週報', 'daily/index.html'],
+    ['daily', 'AI 日報與週報', 'daily/'],
     ['resources', '資源庫', 'resources.html'],
     ['challenge', '挑戰', 'challenge.html']
   ];
   var nav = document.getElementById('nav');
   if (nav) {
-    var h = '<div class="nav-in"><a class="brand" href="' + base + 'index.html">FINNE<b>X</b>T<small>AI 學院</small></a><nav class="links" id="links" aria-label="主選單">';
+    var h = '<div class="nav-in"><a class="brand" href="' + (base || './') + '">FINNE<b>X</b>T<small>AI 學院</small></a><nav class="links" id="links" aria-label="主選單">';
     NAV.forEach(function (n) {
-      h += '<a href="' + base + n[2] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
+      h += '<a href="' + ((base + n[2]) || './') + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a>';
     });
     h += '</nav><a class="btn gold sm" href="' + base + 'lesson-0.html">課前準備</a><button id="menu" type="button" aria-expanded="false" aria-controls="links">選單</button></div>';
     nav.innerHTML = h;

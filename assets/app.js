@@ -6,7 +6,8 @@
   var base = body.getAttribute('data-base') || '';
   var page = body.getAttribute('data-page') || '';
   var configured = !!(cfg.url && cfg.key) || !!window.__finnextApi;
-  var MEMBER_PAGE = { home: 1, works: 1, notices: 1 };
+  // 需要登入才能看的頁面。公開首頁 index.html 的代號是 home，登入後首頁 home.html 的代號是 me，兩個不能混用
+  var MEMBER_PAGE = { me: 1, works: 1, notices: 1 };
   var KIND = { system: ['公', '系統公告'], course: ['課', '課程提醒'], work: ['作', '作品互動'], community: ['社', '社群'], badge: ['成', '成就'], message: ['信', '站內信'], daily: ['報', '晨報'] };
   var LESSONS = [
     { n: 1, title: '從聊天到交辦，完成第一個任務', date: '2026-12-18', when: '12 月 18 日（五）15:00 到 17:00' },
@@ -274,7 +275,7 @@
           .catch(function (e) { fail('ann-err', e); });
       });
     }
-    $('out').addEventListener('click', function () { api.signOut().then(function () { location.replace(base + 'index.html'); }); });
+    $('out').addEventListener('click', function () { api.signOut().then(function () { location.replace(base || './'); }); });
 
     return Promise.all([loadAnn(), api.works().then(function (ws) {
       $('my-count').textContent = ws.filter(function (w) { return w.mine; }).length;
@@ -493,7 +494,7 @@
             decorateNav(me, n);
             if (!MEMBER_PAGE[page]) return;
             show('gate-on', true);
-            if (page === 'home') return pageHome(api, me);
+            if (page === 'me') return pageHome(api, me);
             if (page === 'works') return pageWorks(api, me);
             if (page === 'notices') return pageNotices(api);
           });
