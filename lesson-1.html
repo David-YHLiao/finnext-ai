@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <title>第 1 堂｜FINNEXT AI 學院</title>
-<link rel="stylesheet" href="assets/site.css?v=f25294ebe2">
+<link rel="stylesheet" href="assets/site.css?v=5637d79447">
 </head>
 <body data-page="course" data-base="">
 <header class="nav" id="nav"></header>
@@ -22,6 +22,7 @@
 <ul class="plain">
 <li>讓 AI 直接處理自己電腦裡的檔案。</li>
 <li>看懂 AI 動手前的每一次詢問，並決定允許或拒絕。</li>
+<li>看懂 GitHub 上的基本用語，知道每次存檔上傳做了什麼。</li>
 <li>交出第一件作品：整理好的資料夾與說明文件。</li>
 </ul>
 </div>
@@ -44,11 +45,11 @@
 <thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
 <tbody>
 <tr><td>00–15</td><th>聊天與交辦的差別</th><td>同一個需求示範兩次：聊天視窗只給建議，Code 分頁直接把資料夾整理好。</td></tr>
-<tr><td>15–35</td><th>認識自己的電腦</th><td>開啟副檔名顯示，認識資料夾、路徑與常見副檔名，建立 <code>C:\FINNEXT\L1</code> 並放入資料包。</td></tr>
+<tr><td>15–35</td><th>認識自己的電腦與 GitHub</th><td>開啟副檔名顯示，認識資料夾、路徑與常見副檔名，建立 <code>C:\FINNEXT\L1</code> 並放入資料包。再打開 GitHub 上的 <code>finnext-lab</code>，認識畫面上的英文用語。</td></tr>
 <tr><td>35–60</td><th>第一個任務（跟做）</th><td>請 AI 先只看不動，列出檔案清單，再提出整理方案。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場，處理安裝與登入問題。</td></tr>
 <tr><td>70–100</td><th>自己做</th><td>同意方案後讓 AI 執行，完成後請它寫一份資料夾說明，自己抽查三個檔案。</td></tr>
-<tr><td>100–115</td><th>互驗與存檔上傳</th><td>兩人一組互看資料夾，說出 AI 問過哪些事。下課前請 AI 把今天的成果存檔並上傳到 GitHub，再到作品牆上傳作品。</td></tr>
+<tr><td>100–115</td><th>互驗與存檔上傳</th><td>兩人一組互看資料夾，說出 AI 問過哪些事。下課前請 AI 把今天的成果存檔並上傳到 GitHub，到版本紀錄找到今天這一筆，再到作品牆上傳作品。</td></tr>
 <tr><td>115–120</td><th>作業說明</th><td>預告第 2 堂。</td></tr>
 </tbody>
 </table>
@@ -73,6 +74,10 @@
 <div class="hd"><span>下課前：存檔並上傳</span><button class="btn line" type="button" data-copy="p1d">複製指令</button></div>
 <p id="p1d">請幫我把今天的成果存檔並上傳到 GitHub。存檔說明用中文寫清楚今天做了什麼。上傳前先列出這次會上傳哪些檔案，並檢查裡面有沒有金鑰或不該上傳的資料。</p>
 </div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>看懂存檔與上傳</span><button class="btn line" type="button" data-copy="p1e">複製指令</button></div>
+<p id="p1e">請用白話告訴我，你剛才存檔與上傳做了哪幾步。每一步對應的英文用語是什麼，例如 commit、push，各是什麼意思。</p>
+</div>
 </section>
 
 <section>
@@ -82,6 +87,35 @@
 <div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">統一檔名</h3><p>請 AI 把檔名改成一致格式：日期、公司、類型。</p><p class="small muted">驗收：檔名排序後一眼看得出順序。</p></div>
 <div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">當同桌的救火隊</h3><p>協助同桌排除安裝問題，把遇到的卡點記錄下來交給講師。</p><p class="small muted">驗收：至少記錄一個卡點與解法。</p></div>
 </div>
+</section>
+
+<section id="github">
+<h2>GitHub 上常見的用語</h2>
+<p>GitHub 的畫面和 AI 的回覆常用英文。第 0 堂認識了儲存庫、存檔、上傳，這裡把你會看到的英文對起來。</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="card">
+<h3>在 GitHub 網站上看到的</h3>
+<dl>
+<dt>Repository（儲存庫）</dt><dd>放專案的地方，簡稱 repo。整門課的作品都放在你的 <code>finnext-lab</code>。</dd>
+<dt>Private（私有）</dt><dd>只有你自己看得到。本課的儲存庫一律設成私有，另一個選項 Public 是公開。</dd>
+<dt>Commits（版本紀錄）</dt><dd>一次一次存檔排成的清單，最新的在最上面。點進去看得到那次存了哪些檔案。</dd>
+<dt>main（主線）</dt><dd>儲存庫的主線，你的存檔都在這條線上。</dd>
+<dt>README（說明檔）</dt><dd>儲存庫的說明檔，有的話會直接顯示在儲存庫首頁。</dd>
+</dl>
+</div>
+<div class="card">
+<h3>AI 存檔上傳時會說的</h3>
+<dl>
+<dt>Git</dt><dd>在你電腦裡記錄檔案變動的工具。GitHub 是放這些紀錄的網站。</dd>
+<dt>Commit（存檔）</dt><dd>把目前的檔案留成一個版本。</dd>
+<dt>Commit message（存檔說明）</dt><dd>這次做了什麼的一句話，本課一律用中文寫。</dd>
+<dt>Push（上傳）</dt><dd>把電腦裡的存檔送到 GitHub。只存檔沒上傳，GitHub 上就看不到。</dd>
+<dt>.gitignore（不上傳清單）</dt><dd>列出永遠不上傳的檔案，例如金鑰設定檔。</dd>
+<dt>Local 與 Remote（本機與遠端）</dt><dd>本機是你的電腦，遠端是 GitHub 上的儲存庫。</dd>
+</dl>
+</div>
+</div>
+<p class="small muted" style="margin-top:12px">回到上一版、和同事交換專案這些進階用法，在第 8 堂加課再教。</p>
 </section>
 
 <section>
@@ -101,6 +135,7 @@
 <li>能說出 AI 問了哪些權限，以及自己同意的理由。</li>
 <li>資料夾裡有一份 AI 寫的說明文件。</li>
 <li>成果已存檔並上傳，GitHub 的 <code>finnext-lab</code> 裡看得到 <code>L1</code>。</li>
+<li>能在 GitHub 的版本紀錄找到今天的存檔，說得出存檔（commit）與上傳（push）的差別。</li>
 <li>到<a href="works.html#upload">作品牆</a>上傳這一堂的作品，附一張截圖與一句說明。</li>
 </ul>
 </div>
@@ -116,8 +151,8 @@
 </nav>
 <footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
 </main>
-<script src="assets/site.js?v=f25294ebe2"></script>
-<script src="assets/config.js?v=f25294ebe2"></script>
-<script src="assets/app.js?v=f25294ebe2"></script>
+<script src="assets/site.js?v=5637d79447"></script>
+<script src="assets/config.js?v=5637d79447"></script>
+<script src="assets/app.js?v=5637d79447"></script>
 </body>
 </html>
