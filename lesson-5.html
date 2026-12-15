@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <title>第 5 堂｜FINNEXT AI 學院</title>
-<link rel="stylesheet" href="assets/site.css?v=6cb0ee9dc2">
+<link rel="stylesheet" href="assets/site.css?v=f25294ebe2">
 </head>
 <body data-page="course" data-base="">
 <header class="nav" id="nav"></header>
@@ -21,7 +21,7 @@
 <h3>這堂課結束時你會</h3>
 <ul class="plain">
 <li>看懂 API 說明文件的三個重點：網址、參數、回傳欄位。</li>
-<li>把金鑰存在本機設定檔，讓 AI 只從設定檔讀取。</li>
+<li>把金鑰存在本機設定檔，程式執行時才讀取，AI 不打開它。</li>
 <li>用數據包一次處理大量歷史資料。</li>
 <li>交出作品：自選股籌碼看板。</li>
 </ul>
@@ -29,10 +29,13 @@
 <div class="card">
 <h3>上課前</h3>
 <ul class="plain">
-<li>領取課程指定的金鑰與數據包，[領取方式待公布]。</li>
 <li>帶著第 4 堂的晨報專案。</li>
-<li>在 <code>C:\FINNEXT</code> 底下新增 <code>L5</code> 資料夾，數據包解壓縮後放進去。</li>
+<li>在 <code>C:\FINNEXT</code> 底下新增 <code>L5</code> 資料夾。</li>
+<li>登入後下載第 5 堂資料包，解壓縮後放進 <code>L5</code>。</li>
+<li>金鑰在課堂上發，每人一把。</li>
 </ul>
+<button class="btn navy" type="button" data-pack="finnext-l5-pack.zip" style="margin-top:14px">下載第 5 堂資料包</button>
+<p class="small muted" data-pack-hint style="margin-top:10px">壓縮檔，裡面是十家虛構公司三年的日資料、一支在自己電腦上執行的練習資料服務與說明文件，以及金鑰設定檔與不上傳清單的範本，全部是練習用的假資料。</p>
 </div>
 </section>
 
@@ -47,7 +50,7 @@
 <tr><td>30–60</td><th>串接 API（跟做）</th><td>把金鑰存進本機設定檔。請 AI 讀文件、說明需要的參數，再取一筆資料。與官方數字對照一筆。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
 <tr><td>70–100</td><th>數據包與看板（自己做）</th><td>請 AI 讀取數據包，把股價、成交量與三大法人買賣超畫在同一條時間軸。驗算一個指標：五日投信淨買超 20 萬股、同期成交 1,000 萬股，比率應為 2%。</td></tr>
-<tr><td>100–115</td><th>互驗與存檔上傳</th><td>同伴換一檔股票重畫看板。互相檢查專案裡的程式與說明文件都沒有寫入金鑰。下課前請 AI 存檔並上傳到 GitHub。</td></tr>
+<tr><td>100–115</td><th>互驗與存檔上傳</th><td>同伴換一檔股票重畫看板。互相檢查專案裡的程式與說明文件都沒有寫入金鑰。下課前請 AI 存檔並上傳到 GitHub，再到作品牆上傳作品。</td></tr>
 <tr><td>115–120</td><th>作業說明</th><td>說明第 6 堂結業發表的規則。</td></tr>
 </tbody>
 </table>
@@ -57,7 +60,7 @@
 <section>
 <h2>金鑰保管三件事</h2>
 <ol class="steps card">
-<li><strong>只存在本機設定檔。</strong>金鑰由你自己放進設定檔，AI 需要時從設定檔讀取。</li>
+<li><strong>只存在本機設定檔。</strong>金鑰由你自己用記事本打進設定檔，程式執行時才讀取。AI 不打開設定檔，它一打開，金鑰就進了對話。</li>
 <li><strong>不貼進任何地方。</strong>對話、程式、說明文件、作品與截圖裡都不出現金鑰。</li>
 <li><strong>不上傳，外流就換。</strong>金鑰設定檔不上傳 GitHub。懷疑外流時立刻告訴講師，換一把新的。</li>
 </ol>
@@ -66,6 +69,11 @@
 <div class="hd"><span>放進金鑰之前先做</span><button class="btn line" type="button" data-copy="p5a">複製指令</button></div>
 <p id="p5a">請檢查這個專案的不上傳清單，確認金鑰設定檔和數據包資料夾都被排除在外，沒有的話請補上。再告訴我目前有哪些檔案會被上傳到 GitHub。</p>
 </div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>建立金鑰設定檔</span><button class="btn line" type="button" data-copy="p5f">複製指令</button></div>
+<p id="p5f">請把 L5 裡的「金鑰設定檔範本.txt」複製一份，命名為 .env。用複製檔案的方式做，不要打開或編輯 .env，金鑰我自己用記事本填。</p>
+</div>
+<p class="small muted" style="margin-top:12px">建好後到檔案總管，在 <code>.env</code> 上按右鍵，用記事本打開，把金鑰打在 <code>FINNEXT_API_KEY=</code> 後面再存檔。AI 想打開或顯示 <code>.env</code> 時，按拒絕。</p>
 </section>
 
 <section>
@@ -85,10 +93,35 @@
 <section id="prompts">
 <h2>可以直接試的指令</h2>
 <div class="prompt">
+<div class="hd"><span>啟動練習資料服務</span><button class="btn line" type="button" data-copy="p5g">複製指令</button></div>
+<p id="p5g">請在背景啟動「練習資料服務」資料夾裡的 practice_api.py，啟動後告訴我它的網址，以及怎麼停止它。</p>
+</div>
+<p class="small muted" style="margin-top:12px">用課程指定的正式資料服務時，跳過這一步。下一段指令之前，先在輸入框打 <code>@</code>，選資料服務的說明文件。</p>
+<div class="prompt" style="margin-top:16px">
 <div class="hd"><span>讀文件並取一筆資料</span><button class="btn gold" type="button" data-copy="p5">複製指令</button></div>
 <p id="p5">這是資料服務的說明文件。請先告訴我取得個股日成交資料需要哪些參數，再用設定檔裡的金鑰取一筆資料給我看。金鑰只從設定檔讀取，不要寫進程式或任何說明文件。</p>
 </div>
-<div class="note" style="margin-top:16px"><p><strong>範圍：</strong>這堂課只使用行情與資料類的服務，下單類的 API 不在本班範圍。使用的資料服務名稱與申請方式，[課前公布]。</p></div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>用數據包做籌碼看板</span><button class="btn line" type="button" data-copy="p5b">複製指令</button></div>
+<p id="p5b">請讀取資料夾裡的數據包，先告訴我裡面有哪些檔案、欄位和資料期間。再幫我做一頁自選股籌碼看板，把（股票名稱）的股價、成交量與三大法人買賣超畫在同一條時間軸上，每張圖註明資料期間與來源。先說你打算怎麼做，等我確認再動手。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>驗算一個指標</span><button class="btn line" type="button" data-copy="p5c">複製指令</button></div>
+<p id="p5c">請算出（股票名稱）最近五個交易日的投信淨買超占同期成交量的比率，列出每一天的數字和計算過程，讓我可以手算核對。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>進階題：兩個來源對一對</span><button class="btn line" type="button" data-copy="p5d">複製指令</button></div>
+<p id="p5d">請比較 API 取得的數字與數據包裡同一天、同一檔股票的數字，列成對照表。有出入的地方，請告訴我可能的原因。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>領航員加碼：斷線也不慌</span><button class="btn line" type="button" data-copy="p5e">複製指令</button></div>
+<p id="p5e">請讓取資料的程式在額度用完或連線失敗時，等一下再試，最多三次。還是失敗就顯示清楚的提示。金鑰一樣只從設定檔讀取。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>互驗：找明碼金鑰</span><button class="btn line" type="button" data-copy="p5h">複製指令</button></div>
+<p id="p5h">請幫我檢查專案裡有沒有明碼金鑰：寫一個小程式，從 .env 讀出金鑰，搜尋 C:\FINNEXT 裡 .env 以外的所有檔案和已經存檔的紀錄，只列出含有金鑰的檔名，畫面上不要顯示金鑰。再告訴我 .env 會不會被上傳。</p>
+</div>
+<div class="note" style="margin-top:16px"><p><strong>範圍：</strong>這堂課只使用行情與資料類的服務，下單類的 API 不在本班範圍。使用的資料服務名稱與申請方式，[課前公布]。正式服務確定前，用資料包裡的練習資料服務與數據包上課，股票名稱從裡面的十家練習用公司挑。</p></div>
 </section>
 
 <section>
@@ -96,7 +129,7 @@
 <div class="grid g3">
 <div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">自選股籌碼看板</h3><p>用數據包畫出股價、成交量與三大法人買賣超的時間軸。</p><p class="small muted">驗收：換股票可以重畫，手算比率與看板一致，專案內找不到明碼金鑰。</p></div>
 <div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">兩個來源對一對</h3><p>比較 API 與數據包同一天的數字是否一致，寫下差異的原因。</p><p class="small muted">驗收：說得出差異來自哪裡，例如資料截止時間不同。</p></div>
-<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">斷線也不慌</h3><p>請 AI 處理額度用完與連線失敗時的重試。</p><p class="small muted">驗收：關掉網路測試，看板會顯示清楚的提示。</p></div>
+<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">斷線也不慌</h3><p>請 AI 處理額度用完與連線失敗時的重試。</p><p class="small muted">驗收：關掉練習資料服務再測試，看板會顯示清楚的提示。</p></div>
 </div>
 </section>
 
@@ -108,6 +141,7 @@
 <li>手算比率與程式一致。</li>
 <li>專案內找不到明碼金鑰。</li>
 <li>成果已存檔並上傳到 GitHub，指令在<a href="lesson-0.html#save">第 0 堂</a>。</li>
+<li>到<a href="works.html#upload">作品牆</a>上傳這一堂的作品，附一張截圖與一句說明。截圖裡不要出現金鑰。</li>
 </ul>
 </div>
 <div class="card">
@@ -124,8 +158,8 @@
 </nav>
 <footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
 </main>
-<script src="assets/site.js?v=6cb0ee9dc2"></script>
-<script src="assets/config.js?v=6cb0ee9dc2"></script>
-<script src="assets/app.js?v=6cb0ee9dc2"></script>
+<script src="assets/site.js?v=f25294ebe2"></script>
+<script src="assets/config.js?v=f25294ebe2"></script>
+<script src="assets/app.js?v=f25294ebe2"></script>
 </body>
 </html>

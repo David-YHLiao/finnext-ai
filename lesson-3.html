@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <title>第 3 堂｜FINNEXT AI 學院</title>
-<link rel="stylesheet" href="assets/site.css?v=6cb0ee9dc2">
+<link rel="stylesheet" href="assets/site.css?v=f25294ebe2">
 </head>
 <body data-page="course" data-base="">
 <header class="nav" id="nav"></header>
@@ -29,10 +29,13 @@
 <div class="card">
 <h3>上課前</h3>
 <ul class="plain">
-<li>請 AI 幫你裝好 Python，指令在下方。</li>
+<li>請 AI 幫你裝好 Python 與要用到的套件，指令在下方。</li>
 <li>在 <code>C:\FINNEXT</code> 底下新增 <code>L3</code> 資料夾。</li>
-<li>帶個人筆電與充電器。示範檔上課時發。</li>
+<li>帶個人筆電與充電器。</li>
+<li>登入後下載第 3 堂資料包，解壓縮後放進 <code>L3</code>。</li>
 </ul>
+<button class="btn navy" type="button" data-pack="finnext-l3-pack.zip" style="margin-top:14px">下載第 3 堂資料包</button>
+<p class="small muted" data-pack-hint style="margin-top:10px">壓縮檔，裡面是十家公司的月營收 Excel、20 份重大訊息 PDF 與三頁晨會簡報範本，全部是練習用的假資料。</p>
 </div>
 </section>
 
@@ -41,9 +44,9 @@
 <p>Python 是 AI 處理 Excel 與資料時會用到的工具。你不需要學它，裝好讓 AI 使用就可以。在 Code 分頁開啟 <code>C:\FINNEXT\L3</code>，貼上下面這段話。</p>
 <div class="prompt">
 <div class="hd"><span>課前準備指令</span><button class="btn line" type="button" data-copy="p3a">複製指令</button></div>
-<p id="p3a">請幫我檢查這台電腦有沒有安裝 Python。沒有的話請幫我安裝，動手前先告訴我你要做什麼。裝好後顯示版本給我看。</p>
+<p id="p3a">請幫我檢查這台電腦有沒有安裝 Python。沒有的話請幫我安裝，動手前先告訴我你要做什麼。裝好後顯示版本給我看。接著請裝好讀寫 Excel、讀 PDF、做 PowerPoint 和畫圖會用到的 Python 套件，裝之前先列出套件名稱和用途，等我同意再裝。</p>
 </div>
-<p class="small muted" style="margin-top:12px">完成標準：AI 回報安裝成功並顯示版本。裝不起來就帶到課堂，講師有準備安裝檔。</p>
+<p class="small muted" style="margin-top:12px">完成標準：AI 回報安裝成功，顯示 Python 的版本與裝好的套件清單。裝不起來就帶到課堂，講師有準備安裝檔。</p>
 </section>
 
 <section>
@@ -56,9 +59,9 @@
 <tr><td>10–25</td><th>合規紅線</th><td>三類資料不交給 AI，三類可以用。全班玩一輪「合規紅綠燈」。</td></tr>
 <tr><td>25–60</td><th>Excel（跟做）</th><td>請 AI 讀月營收檔、計算年增率、畫圖、另存新檔，原檔不動。驗算一筆：去年 80 億、今年 100 億，年增率應為 25%。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
-<tr><td>70–100</td><th>PDF 與簡報（自己做）</th><td>把五份公告整理成摘要表，欄位含公司、日期、事由、一句話重點與原文頁碼。再做成三頁晨會簡報。</td></tr>
-<tr><td>100–115</td><th>互驗與存檔上傳</th><td>同伴從摘要表挑一則，翻回原始 PDF 核對。下課前請 AI 存檔並上傳到 GitHub。</td></tr>
-<tr><td>115–120</td><th>作業說明</th><td>預告第 4 堂，請每人先選好三檔自選股。</td></tr>
+<tr><td>70–100</td><th>PDF 與簡報（自己做）</th><td>把五份公告整理成摘要表，欄位含公司、日期、事由、一句話重點與原文頁碼。再做成三頁的晨會簡報，也就是這堂課的市場週報。</td></tr>
+<tr><td>100–115</td><th>互驗與存檔上傳</th><td>同伴從摘要表挑一則，翻回原始 PDF 核對。下課前請 AI 存檔並上傳到 GitHub，再到作品牆上傳作品。</td></tr>
+<tr><td>115–120</td><th>作業說明</th><td>預告第 4 堂，請每人先選好三檔上市公司的自選股。</td></tr>
 </tbody>
 </table>
 </div>
@@ -90,15 +93,31 @@
 <section id="prompts">
 <h2>可以直接試的指令</h2>
 <div class="prompt">
-<div class="hd"><span>公告摘要表</span><button class="btn gold" type="button" data-copy="p3">複製指令</button></div>
-<p id="p3">讀取這五份公告 PDF，做成一張摘要表，欄位是公司、公告日期、事由、一句話重點、原文頁碼。看不清楚或不確定的欄位寫「待確認」，不要猜。完成後另存成 Excel，原始 PDF 不要更動。</p>
+<div class="hd"><span>月營收年增率與圖表</span><button class="btn gold" type="button" data-copy="p3x">複製指令</button></div>
+<p id="p3x">請讀取資料夾裡的月營收檔，算出每家公司最新一個月的年增率，畫成一張長條圖，連同計算結果另存成新的 Excel 檔，原檔不要更動。先告訴我你打算怎麼算、會用到哪些欄位，等我確認再動手。完成後列出其中一家公司的計算過程，讓我可以手算核對。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>公告摘要表</span><button class="btn line" type="button" data-copy="p3">複製指令</button></div>
+<p id="p3">讀取「公告」資料夾裡這五份公告 PDF，做成一張摘要表，欄位是公司、公告日期、事由、一句話重點、原文頁碼。看不清楚或不確定的欄位寫「待確認」，不要猜。完成後另存成 Excel，原始 PDF 不要更動。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>三頁晨會簡報</span><button class="btn line" type="button" data-copy="p3b">複製指令</button></div>
+<p id="p3b">請用剛才的營收圖表和公告摘要表，做一份三頁的晨會簡報：第一頁營收重點，第二頁公告重點，第三頁今天要留意的事。每個數字註明資料日期與來源檔案。存成 PowerPoint 檔。先列出每一頁打算放什麼，等我確認再動手。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>進階題：一次處理 20 份公告</span><button class="btn line" type="button" data-copy="p3c">複製指令</button></div>
+<p id="p3c">請用同樣的欄位，把資料夾裡全部 20 份公告一次整理成摘要表。先告訴我你打算怎麼分批處理，等我確認再動手。完成後告訴我哪幾份你最沒把握，我會翻回原文核對。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>領航員加碼：需要人工確認</span><button class="btn line" type="button" data-copy="p3d">複製指令</button></div>
+<p id="p3d">請在摘要表加一欄「需要人工確認」，標出你認為需要人再看一次的公告，並用條列寫出你的判斷規則。</p>
 </div>
 </section>
 
 <section>
 <h2>三層任務卡</h2>
 <div class="grid g3">
-<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">營收圖表與公告摘要表</h3><p>完成月營收年增率圖表、五份公告的摘要表，再做成三頁晨會簡報。</p><p class="small muted">驗收：年增率手算一筆一致，摘要表每一列都能翻回原文。</p></div>
+<div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">營收圖表與公告摘要表</h3><p>完成月營收年增率圖表、五份公告的摘要表，再做成三頁的晨會簡報（市場週報）。</p><p class="small muted">驗收：年增率手算一筆一致，摘要表每一列都能翻回原文。</p></div>
 <div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">放大到 20 份公告</h3><p>用同一段指令一次處理 20 份公告，看 AI 怎麼安排批次。</p><p class="small muted">驗收：隨機抽三列回查原文都正確。</p></div>
 <div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">加一欄「需要人工確認」</h3><p>請 AI 標出需要人工再看一次的公告，並說明它的判斷規則。</p><p class="small muted">驗收：說得出 AI 判斷的依據。</p></div>
 </div>
@@ -112,12 +131,13 @@
 <li>摘要表每一列都能翻回原文。</li>
 <li>原始檔案沒有被更動。</li>
 <li>成果已存檔並上傳到 GitHub，指令在<a href="lesson-0.html#save">第 0 堂</a>。</li>
+<li>到<a href="works.html#upload">作品牆</a>上傳這一堂的作品，附一張截圖與一句說明。</li>
 </ul>
 </div>
 <div class="card">
 <h3>課後任務</h3>
 <p>把一份自己常做的 Excel 報表交給 AI 重做一次，比較花費的時間。報表不含客戶資料。</p>
-<p>先選好三檔自選股，第 4 堂要用。</p>
+<p>先選好三檔自選股，第 4 堂要用。請選上市公司的股票，上櫃股票的資料放在另一個網站，課堂上先不處理。</p>
 </div>
 </section>
 
@@ -127,8 +147,8 @@
 </nav>
 <footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
 </main>
-<script src="assets/site.js?v=6cb0ee9dc2"></script>
-<script src="assets/config.js?v=6cb0ee9dc2"></script>
-<script src="assets/app.js?v=6cb0ee9dc2"></script>
+<script src="assets/site.js?v=f25294ebe2"></script>
+<script src="assets/config.js?v=f25294ebe2"></script>
+<script src="assets/app.js?v=f25294ebe2"></script>
 </body>
 </html>

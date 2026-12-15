@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <title>第 4 堂｜FINNEXT AI 學院</title>
-<link rel="stylesheet" href="assets/site.css?v=6cb0ee9dc2">
+<link rel="stylesheet" href="assets/site.css?v=f25294ebe2">
 </head>
 <body data-page="course" data-base="">
 <header class="nav" id="nav"></header>
@@ -20,7 +20,8 @@
 <div class="card">
 <h3>這堂課結束時你會</h3>
 <ul class="plain">
-<li>讓 AI 自己去取得證交所的公開資料並存檔。</li>
+<li>讓 AI 透過證交所開放給程式使用的窗口（OpenAPI）取得公開資料並存檔。</li>
+<li>知道公開資料也有使用規矩，取用時守得住。</li>
 <li>寫下第一份專案說明書，關掉重開也能用一句話重跑。</li>
 <li>交出作品：每天可以重跑的個人晨報產生器。</li>
 </ul>
@@ -28,10 +29,13 @@
 <div class="card">
 <h3>上課前</h3>
 <ul class="plain">
-<li>選好三檔自選股。</li>
+<li>選好三檔自選股，請選上市公司的股票。</li>
 <li>在 <code>C:\FINNEXT</code> 底下新增 <code>L4</code> 資料夾。</li>
 <li>看一期<a href="daily/">《台美股晨報》</a>，那就是這堂課的成品參考。</li>
+<li>登入後下載第 4 堂資料包，解壓縮後放進 <code>L4</code>。</li>
 </ul>
+<button class="btn navy" type="button" data-pack="finnext-l4-pack.zip" style="margin-top:14px">下載第 4 堂資料包</button>
+<p class="small muted" data-pack-hint style="margin-top:10px">壓縮檔，裡面是公開資料說明卡、晨報版型範例、專案說明書範本，以及教室連不上網路時用的備用資料。</p>
 </div>
 </section>
 
@@ -42,11 +46,11 @@
 <thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
 <tbody>
 <tr><td>00–10</td><th>作品回顧</th><td>看第 3 堂的週報，分享一個回查原文抓到錯誤的例子。</td></tr>
-<tr><td>10–25</td><th>白話認識 API</th><td>用餐廳比喻認識 API。說明資料日期與截稿時間，以及公開資料與需授權資料的差別。</td></tr>
-<tr><td>25–60</td><th>取得資料（跟做）</th><td>請 AI 從證交所公開資料取得三檔個股的盤後行情與三大法人買賣超，存成檔案。先看一筆原始資料認欄位，再到官網對照一筆。</td></tr>
+<tr><td>10–25</td><th>白話認識 API</th><td>用餐廳比喻認識 API。公開資料也有規矩：證交所網站限制用程式下載，要走它開放給程式的 OpenAPI，引用時註明來源。說明資料日期，以及公開資料與需授權資料的差別。</td></tr>
+<tr><td>25–60</td><th>取得資料（跟做）</th><td>請 AI 先讀公開資料說明卡，再從證交所 OpenAPI 取得三檔自選股最近一個交易日的收盤行情與大盤概況，存成檔案。先看一筆原始資料認欄位，再到證交所網站的查詢頁面，用眼睛對照一筆。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
-<tr><td>70–100</td><th>做晨報（自己做）</th><td>用存好的檔案產生晨報頁，內容含大盤概況、自選股、法人動向與今日留意。寫專案說明書。關閉後重開，用一句「出今天的晨報」重跑。</td></tr>
-<tr><td>100–115</td><th>互驗與存檔上傳</th><td>與同伴交換自選股重跑一次。用休市日測試，畫面應顯示最近一個有效交易日。下課前請 AI 存檔並上傳到 GitHub。</td></tr>
+<tr><td>70–100</td><th>做晨報（自己做）</th><td>照晨報版型範例，用存好的檔案產生晨報頁，內容含大盤概況、自選股與今日留意。寫專案說明書。關閉後重開，用一句「出今天的晨報」重跑。</td></tr>
+<tr><td>100–115</td><th>互驗與存檔上傳</th><td>與同伴交換自選股重跑一次。檢查資料日期：晨報上寫的要是資料真正的交易日，不能直接寫成今天。下課前請 AI 存檔並上傳到 GitHub，再到作品牆上傳作品。</td></tr>
 <tr><td>115–120</td><th>作業說明</th><td>連續三個交易日出晨報，記錄每次是否成功。</td></tr>
 </tbody>
 </table>
@@ -78,12 +82,43 @@
 </div>
 </section>
 
+<section>
+<h2>公開資料也有規矩</h2>
+<div class="card">
+<ul class="plain">
+<li>證交所網站的使用條款寫明：除非用證交所同意的方式，不能用程式或爬蟲下載網站上的資料。</li>
+<li>證交所另外開了一個給程式使用的窗口，叫 OpenAPI，說明上寫著歡迎介接使用。這堂課只用它。</li>
+<li>OpenAPI 只提供最近一個交易日的資料，什麼時候更新以實際查到的為準，所以晨報一律寫出資料是哪一天的。</li>
+<li>引用時註明資料來源。</li>
+<li>個股的三大法人買賣超不在 OpenAPI 裡，第 5 堂改用課程授權的數據包。</li>
+</ul>
+<p class="small muted" style="margin-top:10px">AI 如果提議去抓證交所網站的其他網頁，請它改用 OpenAPI；OpenAPI 沒有的資料，就標示「待更新」。</p>
+</div>
+</section>
+
 <section id="prompts">
 <h2>可以直接試的指令</h2>
 <div class="prompt">
 <div class="hd"><span>取得資料並出晨報</span><button class="btn gold" type="button" data-copy="p4">複製指令</button></div>
-<p id="p4">請從臺灣證券交易所的公開資料取得我三檔自選股上一個交易日的收盤行情和三大法人買賣超，存成檔案並註明資料日期與來源。再用這些檔案做一頁晨報。抓不到的資料標示「待更新」，並告訴我原因。</p>
+<p id="p4">請先讀資料夾裡的公開資料說明卡。接著用臺灣證券交易所的 OpenAPI，取得我三檔自選股（股票名稱、股票名稱、股票名稱）最近一個交易日的收盤行情，以及大盤的收盤指數與成交金額，存成檔案並註明資料日期與來源。再照資料夾裡的晨報版型範例做一頁晨報。抓不到的資料標示「待更新」，並告訴我原因。</p>
 </div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>寫專案說明書</span><button class="btn line" type="button" data-copy="p4b">複製指令</button></div>
+<p id="p4b">請幫這個資料夾寫一份專案說明書，記下我的三檔自選股、晨報的版型與語氣、資料來源與存檔位置，以及合規提醒：資料只從證交所 OpenAPI 取得並註明來源，每個數字註明日期，內容不作個股推介。寫完先給我看，我同意再存檔。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>關掉重開後，用一句話重跑</span><button class="btn line" type="button" data-copy="p4c">複製指令</button></div>
+<p id="p4c">出今天的晨報。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>進階題：重跑不出錯</span><button class="btn line" type="button" data-copy="p4d">複製指令</button></div>
+<p id="p4d">請檢查晨報的流程：每次都要從資料裡讀出它是哪一個交易日的，寫在晨報上，不能直接寫成今天；同一天重跑時，存下來的資料檔只留一份。先告訴我你打算怎麼改，等我確認再動手。</p>
+</div>
+<div class="prompt" style="margin-top:16px">
+<div class="hd"><span>領航員加碼：加上上櫃股票</span><button class="btn line" type="button" data-copy="p4e">複製指令</button></div>
+<p id="p4e">請讓晨報也能放上櫃股票。上櫃股票的資料在證券櫃檯買賣中心的 OpenAPI，欄位名稱和證交所不同。先讀它的說明文件，告訴我要用哪一份資料、欄位怎麼對應，等我確認再動手。上市和上櫃的資料日期要分開註明。</p>
+</div>
+<div class="note" style="margin-top:16px"><p><strong>上市與上櫃：</strong>證交所的資料只涵蓋上市股票。上櫃股票的資料在櫃買中心，課堂上先用上市股票練習，領航員加碼題再接上櫃股票。</p></div>
 <div class="note" style="margin-top:16px"><p><strong>提醒：</strong>自己做的晨報是內部學習用。對外使用前，自己核對來源並依公司規定送審，內容不作為個股推介。</p></div>
 </section>
 
@@ -91,8 +126,8 @@
 <h2>三層任務卡</h2>
 <div class="grid g3">
 <div class="card"><span class="tag">基本題 · 人人完成</span><h3 style="margin-top:10px">個人晨報產生器</h3><p>取得資料、存檔、出晨報，並寫好專案說明書。</p><p class="small muted">驗收：一句話可以重跑，換股票可用，每個數字有日期與來源。</p></div>
-<div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">重跑不出錯</h3><p>處理資料晚到的情況，並讓同一天重跑時不重複存檔。</p><p class="small muted">驗收：同一天跑兩次，存下來的檔案只有一份。</p></div>
-<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">投信連續買超天數</h3><p>在晨報加入投信連續買超天數，用零買超與轉賣的日子測試判定。</p><p class="small muted">驗收：三種情況的天數都算對。</p></div>
+<div class="card"><span class="tag">進階題</span><h3 style="margin-top:10px">重跑不出錯</h3><p>晨報寫出資料真正的交易日，並讓同一天重跑時不重複存檔。</p><p class="small muted">驗收：同一天跑兩次，存下來的檔案只有一份，日期寫對。</p></div>
+<div class="card"><span class="tag navy">領航員加碼</span><h3 style="margin-top:10px">加上上櫃股票</h3><p>讀櫃買中心的 OpenAPI 說明，讓晨報也能放上櫃股票。</p><p class="small muted">驗收：上櫃股票的收盤價與櫃買中心公布的一致，上市與上櫃的資料日期分開註明。</p></div>
 </div>
 </section>
 
@@ -103,8 +138,10 @@
 <li>一句話可以重跑。</li>
 <li>換股票可用。</li>
 <li>每個數字有日期與來源。</li>
-<li>抽查一筆，與官方資料一致。</li>
+<li>抽查一筆，與證交所網站公布的一致。</li>
+<li>資料只從 OpenAPI 取得，引用時註明來源。</li>
 <li>成果已存檔並上傳到 GitHub，指令在<a href="lesson-0.html#save">第 0 堂</a>。</li>
+<li>到<a href="works.html#upload">作品牆</a>上傳這一堂的作品，附一張截圖與一句說明。</li>
 </ul>
 </div>
 <div class="card">
@@ -120,8 +157,8 @@
 </nav>
 <footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
 </main>
-<script src="assets/site.js?v=6cb0ee9dc2"></script>
-<script src="assets/config.js?v=6cb0ee9dc2"></script>
-<script src="assets/app.js?v=6cb0ee9dc2"></script>
+<script src="assets/site.js?v=f25294ebe2"></script>
+<script src="assets/config.js?v=f25294ebe2"></script>
+<script src="assets/app.js?v=f25294ebe2"></script>
 </body>
 </html>
