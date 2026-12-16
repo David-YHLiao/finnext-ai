@@ -22,7 +22,7 @@
 <ul class="plain">
 <li>讓 AI 直接處理自己電腦裡的檔案。</li>
 <li>看懂 AI 動手前的每一次詢問，並決定允許或拒絕。</li>
-<li>知道 GitHub 在做什麼，看懂畫面上的基本用語。</li>
+<li>知道 GitHub 在做什麼，聽得懂 AI 問你要不要 commit、要不要 push。</li>
 <li>交出第一件作品：整理好的資料夾與說明文件。</li>
 </ul>
 </div>
@@ -45,7 +45,7 @@
 <thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
 <tbody>
 <tr><td>00–15</td><th>聊天與交辦的差別</th><td>同一個需求示範兩次：聊天視窗只給建議，Code 分頁直接把資料夾整理好。</td></tr>
-<tr><td>15–35</td><th>認識自己的電腦與 GitHub</th><td>開啟副檔名顯示，認識資料夾、路徑與常見副檔名，建立 <code>C:\FINNEXT\L1</code> 並放入資料包。再弄懂檔案怎麼從電腦到 GitHub，打開 <code>finnext-lab</code> 認識畫面上的英文用語。</td></tr>
+<tr><td>15–35</td><th>認識自己的電腦與 GitHub</th><td>開啟副檔名顯示，認識資料夾、路徑與常見副檔名，建立 <code>C:\FINNEXT\L1</code> 並放入資料包。再弄懂檔案怎麼從電腦到 GitHub、AI 問的話是什麼意思，並打開 <code>finnext-lab</code> 看自己的版本紀錄。</td></tr>
 <tr><td>35–60</td><th>第一個任務（跟做）</th><td>請 AI 先只看不動，列出檔案清單，再提出整理方案。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場，處理安裝與登入問題。</td></tr>
 <tr><td>70–100</td><th>自己做</th><td>同意方案後讓 AI 執行，完成後請它寫一份資料夾說明，自己抽查三個檔案。</td></tr>
@@ -58,7 +58,12 @@
 
 <section id="github">
 <h2>GitHub 在做什麼</h2>
-<p>今天的資料包裡有一份檔案，檔名寫著「v2_最終版_真的最終版」。檔名加上最終版，是人在自己記版本，久了就分不清哪一份才對、差在哪裡。Git 與 GitHub 替你做這件事：檔名不用改，每存檔一次就留下一筆紀錄，寫著時間和改了什麼。</p>
+<p>今天的資料包裡有一份檔案，檔名寫著「v2_最終版_真的最終版」。檔名加上最終版，是人在自己記版本，久了就分不清哪一份才對、差在哪裡。</p>
+<p>和 AI 一起工作，更需要有人記版本。AI 一次可能改很多檔案，少了紀錄，你查不到它動過哪些，改壞了也找不回原本的樣子。</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><span class="tag">你的電腦</span><h3 style="margin-top:10px">Git 負責記版本</h3><p>裝在你電腦裡的工具。檔名不用改，每存檔一次就留下一筆紀錄，寫著時間和改了什麼。</p></div>
+<div class="card"><span class="tag gold">雲端</span><h3 style="margin-top:10px">GitHub 負責保管</h3><p>放在雲端的網站，把 Git 記好的版本存一份。換一台電腦，或想給別人看，都從這裡拿。</p></div>
+</div>
 
 <h3 style="margin-top:24px">檔案會經過三個地方</h3>
 <div class="grid g3" style="margin-top:12px">
@@ -80,12 +85,27 @@
 </table>
 </div>
 
+<h3 style="margin-top:24px">AI 這樣問你，意思是什麼</h3>
+<p>指令都由 AI 代打，你負責聽懂它在問什麼，再決定要不要。</p>
+<div class="card tw" style="margin-top:12px">
+<table>
+<thead><tr><th>AI 問你</th><th>白話的意思</th><th>這門課怎麼回</th></tr></thead>
+<tbody>
+<tr><th>要不要 commit？</th><td>現在這個狀態，要不要先存檔留底？</td><td>結果核對過了就說好，請它用中文寫說明。</td></tr>
+<tr><th>要不要 push？</th><td>要不要把存檔送上 GitHub？</td><td>先看它列的上傳清單，沒問題再說好。</td></tr>
+<tr><th>要不要加進 .gitignore？</th><td>這個檔案要不要列為永遠不上傳？</td><td>金鑰與設定檔一律說好。</td></tr>
+<tr><th>要不要開 branch 或發 PR？</th><td>要不要另開一份來試做，或請別人先看過？</td><td>先說不用，直接存在 main。第 8 堂加課再教。</td></tr>
+</tbody>
+</table>
+</div>
+
 <h3 style="margin-top:24px">和 AI 一起工作，養成三個習慣</h3>
 <ol class="steps card" style="margin-top:12px">
 <li><strong>做完一件事，就存檔一次。</strong>一筆存檔對應一件事，之後才找得到。</li>
-<li><strong>請 AI 大改之前，先存檔一次。</strong>AI 一次可能改很多檔案，先留一版，心裡比較踏實。</li>
+<li><strong>請 AI 大改之前，先存檔一次。</strong>像玩遊戲打魔王之前先存檔，後面怎麼改都有一個好的版本在。</li>
 <li><strong>說明寫清楚改了什麼。</strong>「整理 30 個研究檔案，寫好說明文件」比「更新」有用。</li>
 </ol>
+<div class="note" style="margin-top:16px"><p><strong>上傳前一定看清單：</strong>檔案改壞了還有機會救，金鑰一傳出去就收不回來，只能作廢換一把。今天的資料包沒有金鑰，先把看清單的習慣養起來。</p></div>
 
 <h3 style="margin-top:24px">把畫面上的英文對起來</h3>
 <p>GitHub 的畫面和 AI 的回覆常用英文，對照上面的三個地方，先認得就好。</p>
@@ -97,6 +117,7 @@
 <dt>Private（私有）</dt><dd>只有你自己看得到。本課的儲存庫一律設成私有，另一個選項 Public 是公開。</dd>
 <dt>Commits（版本紀錄）</dt><dd>一次一次存檔排成的清單，最新的在最上面。點進去看得到那次存了哪些檔案。</dd>
 <dt>main（主線）</dt><dd>儲存庫的主線，你的存檔都在這條線上。</dd>
+<dt>origin</dt><dd>AI 說「push 到 origin main」，意思是把存檔送到你在 GitHub 上那個儲存庫的主線。</dd>
 <dt>README（說明檔）</dt><dd>儲存庫的說明檔，有的話會直接顯示在儲存庫首頁。</dd>
 </dl>
 </div>

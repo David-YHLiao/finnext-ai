@@ -44,7 +44,7 @@
 <thead><tr><th>時間（分鐘）</th><th>段落</th><th>內容</th></tr></thead>
 <tbody>
 <tr><td>00–10</td><th>作品回顧</th><td>看第 7 堂的 Skill。</td></tr>
-<tr><td>10–30</td><th>時光機怎麼用</th><td>從第 0 堂到現在，每堂課都存了檔。回顧四個詞，看一次自己的版本紀錄。講師示範把檔案改壞，再回到上一版。</td></tr>
+<tr><td>10–30</td><th>時光機怎麼用</th><td>從第 0 堂到現在，每堂課都存了檔。回顧每個動作對應到想做的哪件事，看一次自己的版本紀錄。講師示範把檔案改壞，再回到上一版。</td></tr>
 <tr><td>30–60</td><th>回到上一版（跟做）</th><td>請 AI 列出最近的存檔，用白話說明每次改了什麼。故意改壞一處，請 AI 回到上一版。在內建終端機看 AI 下了哪些指令，看得懂就好。</td></tr>
 <tr><td>60–70</td><th>休息</th><td>助教巡場。</td></tr>
 <tr><td>70–100</td><th>小工具與存檔習慣（自己做）</th><td>做一個單頁小工具：定期定額試算或股利試算。每完成一步請 AI 存檔一次，存檔說明用中文寫清楚。完成後上傳。</td></tr>
@@ -57,13 +57,16 @@
 
 <section class="grid g2">
 <div>
-<h2>四個詞再看一次</h2>
+<h2>想做的事，對應到哪個動作</h2>
 <div class="card">
 <dl>
-<dt>儲存庫</dt><dd>放專案的地方，裡面保存每一個版本的紀錄。</dd>
-<dt>存檔（commit）</dt><dd>留下一個可以回去的版本，附一句說明改了什麼。</dd>
-<dt>上傳（push）</dt><dd>把電腦裡的存檔送到 GitHub。</dd>
-<dt>取得（clone）</dt><dd>把 GitHub 上的專案整份抓到自己的電腦。</dd>
+<dt>這一版做好了，想留底</dt><dd><strong>存檔（commit）。</strong>留下一個可以回去的版本，附一句說明改了什麼。</dd>
+<dt>想送上雲端</dt><dd><strong>上傳（push）。</strong>把電腦裡的存檔送到 GitHub。</dd>
+<dt>第一次拿同事的專案</dt><dd><strong>取得（clone）。</strong>連同版本紀錄整份抓到自己的電腦。網頁上的 Download ZIP 只有檔案，少了版本紀錄，之後很難同步。</dd>
+<dt>想拿對方最新的進度</dt><dd><strong>同步（pull）。</strong>雲端更新了，你電腦裡的檔案不會自己跟著變，要請 AI 拉一次。</dd>
+<dt>想試新功能，怕弄壞</dt><dd><strong>分支（branch）。</strong>像影印一份草稿來改，滿意了再謄回正本。</dd>
+<dt>想請人看過再收進來</dt><dd><strong>合併提案（PR）。</strong>對方同意後，把改動收進主線，叫做合併（merge）。</dd>
+<dt>兩個人改到同一處</dt><dd><strong>衝突（conflict）。</strong>AI 會幫忙合併，要留哪一邊由你決定。</dd>
 </dl>
 </div>
 </div>
@@ -77,6 +80,15 @@
 </div>
 </section>
 
+<section>
+<h2>改壞了，先問自己存檔了沒</h2>
+<p>兩種情況的救法不同。名詞不用背，告訴 AI 這次的改動不要了，請它先說明打算怎麼做。</p>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><span class="tag">還沒存檔</span><h3 style="margin-top:10px">退回上一次存檔的樣子</h3><p>AI 會說 restore。上次存檔之後改的內容會丟掉，丟了就找不回來，所以先看清楚會影響哪些檔案。</p></div>
+<div class="card"><span class="tag gold">已經存檔</span><h3 style="margin-top:10px">再存一筆，把那次改動抵銷</h3><p>AI 會說 revert。原本的紀錄都留著，和同事一起用的專案，大家看得到發生過什麼。</p></div>
+</div>
+</section>
+
 <section id="prompts">
 <h2>可以直接試的指令</h2>
 <div class="prompt">
@@ -85,7 +97,7 @@
 </div>
 <div class="prompt" style="margin-top:16px">
 <div class="hd"><span>回到上一版</span><button class="btn line" type="button" data-copy="p7b">複製指令</button></div>
-<p id="p7b">我剛才的修改做壞了。請告訴我回到上一次存檔會影響哪些檔案，等我確認再動手。</p>
+<p id="p7b">剛才的改動我不要了，想回到上一個正常的版本。請先告訴我這些改動存檔了沒、你打算用什麼方式回去、會影響哪些檔案，等我確認再動手。</p>
 </div>
 <div class="prompt" style="margin-top:16px">
 <div class="hd"><span>取得同伴的專案</span><button class="btn line" type="button" data-copy="p7c">複製指令</button></div>

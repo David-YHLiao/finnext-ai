@@ -50,12 +50,16 @@
 <dt>數據包</dt><dd>整包下載好的資料，適合一次查大量歷史資料。</dd>
 <dt>MCP</dt><dd>統一規格的插座。資料與工具接上後，AI 可以直接使用。</dd>
 <dt>Skill</dt><dd>寫給 AI 的標準作業流程。存好之後用一個斜線指令就能重跑。</dd>
-<dt>Git 與 GitHub</dt><dd>Git 是時光機，每次存檔留下一個可以回去的版本。GitHub 是放在雲端的保險箱與交換站。從第 0 堂就開始用。</dd>
+<dt>Git 與 GitHub</dt><dd>Git 裝在自己的電腦裡，負責記版本，像時光機。GitHub 是雲端的網站，負責保管這些版本，像保險箱。從第 0 堂就開始用。</dd>
 <dt>儲存庫（Repository）</dt><dd>GitHub 上放專案的地方，簡稱 repo。整門課的作品都放在自己的私有（Private）儲存庫 finnext-lab，只有自己看得到。</dd>
 <dt>存檔與上傳（Commit 與 Push）</dt><dd>存檔（commit）是把目前的檔案留成一個版本，附一句存檔說明（commit message）。上傳（push）是把存檔送到 GitHub，只存檔沒上傳，GitHub 上就看不到。兩件事都請 AI 代做。</dd>
 <dt>版本紀錄（Commits）</dt><dd>一次一次存檔排成的清單，最新的在最上面，點進去看得到那次存了哪些檔案。儲存庫的主線叫 main，存檔都在這條線上。</dd>
 <dt>本機與遠端（Local 與 Remote）</dt><dd>本機是你的電腦，遠端是 GitHub 上的儲存庫。上傳就是把本機的存檔送到遠端。</dd>
 <dt>不上傳清單（.gitignore）</dt><dd>列出哪些檔案永遠不上傳，例如金鑰設定檔與數據包。檔名是 .gitignore，第 0 堂就請 AI 建好。</dd>
+<dt>分支（Branch）</dt><dd>另開一份來試做，不動到主線。像影印一份草稿來改，滿意了再謄回正本。第 8 堂加課會教。</dd>
+<dt>合併提案（PR）</dt><dd>Pull Request 的簡稱，把改動交給別人看過，同意後再合併（merge）進主線。第 8 堂加課會教。</dd>
+<dt>取得與同步（Clone 與 Pull）</dt><dd>第一次把別人的專案整份抓到自己電腦叫 clone，之後拿對方最新的進度叫 pull。第 8 堂加課會教。</dd>
+<dt>衝突（Conflict）</dt><dd>兩個人改到同一個地方，Git 不知道該留哪一邊。AI 可以幫忙合併，要留哪一邊由你決定。</dd>
 <dt>Session</dt><dd>一段從頭到尾的對話。新開一段對話，AI 不會記得上一段的內容。</dd>
 <dt>Harness</dt><dd>圍繞著模型的整套設定，包含主檔、規則、記憶、Skill 與工具。</dd>
 <dt>Hook</dt><dd>在特定時機自動執行的檢查或動作，例如安裝套件前先做安全掃描。</dd>
@@ -85,13 +89,25 @@
 <div data-item id="git" class="hb-block">
 <h3>Git 與 GitHub 的觀念</h3>
 <div class="card">
-<p>檔名加上最終版、真的最終版，久了就分不清哪一份才對。Git 替你記版本：檔名不用改，每存檔一次就留下一筆紀錄，寫著時間和改了什麼。</p>
+<p>Git 裝在你的電腦裡，負責記版本：檔名不用改，每存檔一次就留下一筆紀錄，寫著時間和改了什麼。GitHub 是雲端的網站，負責保管這些版本。AI 一次可能改很多檔案，有紀錄才查得到它動過哪些，改壞了也有得救。</p>
 <ul class="plain">
 <li><strong>檔案經過三個地方。</strong>在工作資料夾修改，存檔（commit）後進到自己電腦裡的版本紀錄，上傳（push）後才送到雲端的 GitHub。只存檔沒上傳，成果只留在那台電腦。</li>
 <li><strong>做完一件事，就存檔一次。</strong>一筆存檔對應一件事，之後才找得到。</li>
 <li><strong>請 AI 大改之前，先存檔一次。</strong>AI 一次可能改很多檔案，先留一版比較踏實。</li>
 <li><strong>說明寫清楚改了什麼。</strong>「整理 30 個研究檔案，寫好說明文件」比「更新」有用。</li>
+<li><strong>上傳前一定看清單。</strong>檔案改壞了還有機會救，金鑰一傳出去就收不回來，只能作廢換一把。</li>
 </ul>
+</div>
+<div class="card tw" style="margin-top:16px">
+<table>
+<thead><tr><th>AI 問你</th><th>白話的意思</th><th>怎麼判斷</th></tr></thead>
+<tbody>
+<tr><th>要不要 commit？</th><td>現在這個狀態，要不要先存檔留底？</td><td>結果核對過了就說好，說明寫清楚改了什麼。</td></tr>
+<tr><th>要不要 push？</th><td>要不要把存檔送上 GitHub？</td><td>先看上傳清單，沒有金鑰與不該傳的檔案再說好。</td></tr>
+<tr><th>要不要開 branch？</th><td>要不要另開一份來試做，先不動主線？</td><td>改動大、怕弄壞時說好。第 8 堂加課會教。</td></tr>
+<tr><th>要不要發 PR？</th><td>要不要把改動交給別人看過，再收進主線？</td><td>和同事一起做的專案才需要。第 8 堂加課會教。</td></tr>
+</tbody>
+</table>
 </div>
 </div>
 
