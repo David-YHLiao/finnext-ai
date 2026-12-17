@@ -97,6 +97,9 @@
       // 只登出這一台裝置。預設會把同一個帳號在其他裝置的登入也一起登出
       signOut: function () { return sb.auth.signOut({ scope: 'local' }); },
       profile: function () { return sb.from('profiles').select('*').eq('id', uid).maybeSingle().then(must); },
+      members: function () {
+        return sb.from('profiles').select('id,nickname,branch,role,disabled,created_at').order('created_at', { ascending: false }).then(must);
+      },
       register: function (nickname, branch, invite) {
         return sb.rpc('register_profile', { p_nickname: nickname, p_branch: branch, p_invite: invite }).then(must);
       },
@@ -318,6 +321,42 @@
         api.addAnnouncement(t, b).then(function () { $('ann-title').value = ''; $('ann-body').value = ''; return loadAnn(); })
           .catch(function (e) { fail('ann-err', e); });
       });
+    }
+    if (me.role === 'admin') {
+      show('member-admin', true);
+      var ROLE = { student: '學員', navigator: '領航員', admin: '管理員' };
+      var stamp = function (iso) {
+        var d = new Date(iso);
+        return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日 ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      };
+      var loadMembers = function () {
+        show('member-err', false); $('member-reload').disabled = true;
+        return Promise.all([api.members(), api.works()]).then(function (r) {
+          var lessons = {}, n = { student: 0, navigator: 0, admin: 0 }, body = $('member-rows');
+          r[1].forEach(function (w) {
+            if (w.hidden || w.lesson < 1 || w.lesson > 6) return;
+            (lessons[w.author] = lessons[w.author] || []).push(w.lesson);
+          });
+          body.textContent = '';
+          r[0].forEach(function (p) {
+            n[p.role] = (n[p.role] || 0) + 1;
+            var tr = el('tr'), ls = lessons[p.id] || [];
+            var uniq = ls.filter(function (x, i) { return ls.indexOf(x) === i; }).sort();
+            tr.appendChild(el('th', null, p.nickname));
+            tr.appendChild(el('td', null, p.branch));
+            tr.appendChild(el('td', null, (ROLE[p.role] || p.role) + (p.disabled ? '（已停用）' : '')));
+            tr.appendChild(el('td', null, stamp(p.created_at)));
+            tr.appendChild(el('td', null, ls.length ? ls.length + ' 件（第 ' + uniq.join('、') + ' 堂）' : '還沒有'));
+            body.appendChild(tr);
+          });
+          $('member-sum').textContent = '已註冊 ' + r[0].length + ' 人：學員 ' + n.student + ' 人、領航員 ' + n.navigator + ' 人、管理員 ' + n.admin + ' 人。最新註冊的在最上面。';
+          show('member-table', r[0].length > 0); $('member-reload').disabled = false;
+        }).catch(function (e) {
+          $('member-reload').disabled = false; $('member-sum').textContent = '名單沒有讀取成功。'; fail('member-err', e);
+        });
+      };
+      $('member-reload').addEventListener('click', loadMembers);
+      loadMembers();
     }
     if (me.role === 'admin') {
       show('pack-admin', true);
