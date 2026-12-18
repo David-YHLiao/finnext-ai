@@ -106,6 +106,12 @@
       openCheckin: function (lesson) { return sb.rpc('open_checkin', { p_lesson: lesson }).then(must); },
       closeCheckin: function () { return sb.rpc('close_checkin').then(must); },
       setCheckin: function (user, lesson, on) { return sb.rpc('set_checkin', { p_user: user, p_lesson: lesson, p_on: on }).then(must); },
+      // 課堂回饋。全班的回饋只能透過函式讀，匿名的不會帶出姓名
+      myFeedback: function () { return sb.from('feedback').select('lesson,score,pace,good,improve,anonymous').eq('user_id', uid).then(must); },
+      sendFeedback: function (f) {
+        return sb.rpc('send_feedback', { p_lesson: f.lesson, p_score: f.score, p_pace: f.pace, p_good: f.good, p_improve: f.improve, p_anonymous: f.anonymous }).then(must);
+      },
+      allFeedback: function () { return sb.rpc('all_feedback').then(must); },
       members: function () {
         return sb.from('profiles').select('id,nickname,branch,role,disabled,created_at').order('created_at', { ascending: false }).then(must);
       },
@@ -363,6 +369,95 @@
         .catch(function (e) { $('checkin-btn').disabled = false; fail('checkin-err', e); });
     });
     loadCheckin();
+
+    /* 課堂回饋：學員端。只列出已經上過的堂次，預設選最近一堂 */
+    var PACE = [['fast', '太快'], ['ok', '剛好'], ['slow', '太慢']];
+    var held = LESSONS.filter(function (l) { return l.date && l.date <= today; });
+    var fbLoad = function () {};
+    var setupFeedback = function () {
+      if (!api.myFeedback || !$('fb-form') || !held.length) return Promise.resolve();
+      var fb = { mine: {}, score: 0, pace: '' }, pick = $('fb-lesson');
+      held.slice().reverse().forEach(function (l) { var o = el('option', null, '第 ' + l.n + ' 堂　' + l.title); o.value = l.n; pick.appendChild(o); });
+      var group = function (id, items, key) {
+        var row = $(id);
+        items.forEach(function (it) {
+          var b = el('button', 'chipb', it[1]); b.type = 'button'; b.setAttribute('data-v', it[0]);
+          b.addEventListener('click', function () { fb[key] = it[0]; show('fb-ok', false); paint(); });
+          row.appendChild(b);
+        });
+      };
+      var paint = function () {
+        [['fb-score', fb.score], ['fb-pace', fb.pace]].forEach(function (g) {
+          Array.prototype.forEach.call($(g[0]).children, function (b) {
+            var on = String(g[1]) === b.getAttribute('data-v');
+            b.className = 'chipb' + (on ? ' on' : ''); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      };
+      var fill = function () {
+        var m = fb.mine[+pick.value] || {};
+        fb.score = m.score || 0; fb.pace = m.pace || '';
+        $('fb-good').value = m.good || ''; $('fb-improve').value = m.improve || ''; $('fb-anon').checked = !!m.anonymous;
+        $('fb-btn').textContent = m.score ? '更新回饋' : '送出回饋';
+        show('fb-err', false); paint();
+      };
+      group('fb-score', [[1, '1 很少'], [2, '2'], [3, '3'], [4, '4'], [5, '5 很多']], 'score');
+      group('fb-pace', PACE, 'pace');
+      pick.addEventListener('change', function () { show('fb-ok', false); fill(); });
+      $('fb-form').addEventListener('submit', function (ev) {
+        ev.preventDefault(); show('fb-err', false); show('fb-ok', false);
+        if (!fb.score || !fb.pace) return fail('fb-err', new Error('請先選「這堂課的收穫」和「上課的速度」。'));
+        var f = { lesson: +pick.value, score: fb.score, pace: fb.pace, good: $('fb-good').value.trim(), improve: $('fb-improve').value.trim(), anonymous: $('fb-anon').checked };
+        $('fb-btn').disabled = true;
+        api.sendFeedback(f).then(function () {
+          $('fb-btn').disabled = false; fb.mine[f.lesson] = f; fill();
+          $('fb-ok').textContent = '已收到第 ' + f.lesson + ' 堂的回饋，謝謝。想補充的話，直接修改再按「更新回饋」。';
+          show('fb-ok', true); fbLoad();
+        }).catch(function (e) { $('fb-btn').disabled = false; fail('fb-err', e); });
+      });
+      return api.myFeedback().then(function (rows) {
+        (rows || []).forEach(function (r) { fb.mine[r.lesson] = r; });
+        fill(); show('feedback', true);
+        if (location.hash === '#feedback') $('feedback').scrollIntoView();
+      }).catch(function () { show('feedback', false); });
+    };
+    setupFeedback();
+
+    /* 課堂回饋：管理員端 */
+    if (me.role === 'admin' && api.allFeedback && $('fb-admin')) {
+      show('fb-admin', true);
+      var fbRows = [], fbPick = $('fb-pick');
+      fbPick.value = String(held.length ? held[held.length - 1].n : 1);
+      var renderFb = function () {
+        var rows = fbRows.filter(function (r) { return r.lesson === +fbPick.value; }), ul = $('fb-list'), sum = 0, n = { fast: 0, ok: 0, slow: 0 };
+        rows.forEach(function (r) { sum += r.score; n[r.pace]++; });
+        $('fb-sum').textContent = rows.length
+          ? '收到 ' + rows.length + ' 份　·　收穫平均 ' + (sum / rows.length).toFixed(1) + ' 分（滿分 5 分）　·　速度：' + PACE.map(function (p) { return p[1] + ' ' + n[p[0]] + ' 人'; }).join('、')
+          : '這一堂還沒有人寫回饋。';
+        ul.textContent = '';
+        rows.forEach(function (r) {
+          var li = el('li'), pace = PACE.filter(function (p) { return p[0] === r.pace; })[0];
+          li.appendChild(el('b', null, r.anonymous ? '不顯示名字' : r.nickname));
+          li.appendChild(el('small', null, '　' + (r.anonymous ? '' : r.branch + ' · ') + '收穫 ' + r.score + ' 分 · 速度' + (pace ? pace[1] : '') + (r.written_at ? ' · ' + when(r.written_at) : '')));
+          if (r.good) li.appendChild(el('p', null, '有收穫：' + r.good));
+          if (r.improve) li.appendChild(el('p', null, '卡住或想調整：' + r.improve));
+          ul.appendChild(li);
+        });
+      };
+      fbLoad = function () {
+        $('fb-reload').disabled = true;
+        return api.allFeedback().then(function (rows) {
+          fbRows = rows || []; $('fb-reload').disabled = false;
+          show('fb-admin-err', false); show('fb-admin-body', true); renderFb();
+        }).catch(function () {
+          $('fb-reload').disabled = false; show('fb-admin-body', false);
+          fail('fb-admin-err', new Error('回饋沒有讀取成功。第一次使用時，後端的資料表要先更新，再重新整理這一頁。'));
+        });
+      };
+      $('fb-reload').addEventListener('click', function () { fbLoad(); });
+      fbPick.addEventListener('change', renderFb);
+      fbLoad();
+    }
 
     /* 課堂報到：管理員端 */
     var ckChanged = function () {};

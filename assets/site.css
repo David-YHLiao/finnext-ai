@@ -298,4 +298,16 @@ h1{font-size:26px}
 .checkin-digits{font-family:var(--mono);font-size:clamp(60px,17vw,250px);font-weight:500;letter-spacing:.08em;line-height:1;color:var(--gold)}
 .checkin-how{margin:0;max-width:22em;font-size:clamp(18px,2.4vw,34px);line-height:1.6;color:var(--ink)}
 .checkin-tally{margin:0;font-family:var(--mono);font-size:clamp(18px,2vw,28px);color:var(--ink2)}
+/* 課堂回饋 */
+#feedback{scroll-margin-top:90px}
+.fb-title{margin:6px 0 8px;font-size:24px}
+#fb-form{margin-top:18px}
+.fb-row{display:flex;flex-wrap:wrap;gap:8px}
+.fb-ok{margin:14px 0 0;color:var(--green);font-weight:700}
+.fb-sum{margin:18px 0 0;color:#fff;font-weight:700}
+.fb-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fb-list li{padding:14px 16px;border:1px solid var(--line2);border-radius:12px;color:var(--ink2)}
+.fb-list li p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-list b{color:#fff}
+.fb-list small{font-size:13px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
