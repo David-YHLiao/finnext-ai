@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
 <title>我的首頁｜FINNEXT AI 學院</title>
-<link rel="stylesheet" href="assets/site.css?v=e26ee604d9">
+<link rel="stylesheet" href="assets/site.css?v=c0a0850835">
 </head>
 <body data-page="me" data-base="">
 <header class="nav" id="nav"></header>
@@ -22,6 +22,16 @@
 
 <section class="two">
 <div class="col">
+<div class="card checkin" id="checkin-card" hidden>
+<div class="step-tag">課堂報到</div>
+<h2 id="checkin-title"></h2>
+<form id="checkin-form" novalidate>
+<div class="field"><label for="checkin-code">輸入投影幕上的六位數報到碼</label><input class="inp mono checkin-inp" id="checkin-code" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000"></div>
+<p class="warn-msg" id="checkin-err" role="alert" hidden></p>
+<button class="btn gold" type="submit" id="checkin-btn">報到</button>
+</form>
+<p class="checkin-ok" id="checkin-done" role="status" hidden></p>
+</div>
 <div class="card now">
 <div class="step-tag" id="now-tag"></div>
 <h2 id="now-title"></h2>
@@ -45,6 +55,11 @@
 <p id="daily-state"></p>
 <a class="btn line" href="challenge.html">到挑戰頁</a>
 </div>
+<div class="card" id="attend-card" hidden>
+<h3>我的出席</h3>
+<p class="big"><span id="my-attend">0</span><small>堂</small></p>
+<p class="small muted" id="my-attend-list" style="margin-top:8px"></p>
+</div>
 <div class="card">
 <h3>我的作品</h3>
 <p class="big"><span id="my-count">0</span><small>件</small></p>
@@ -59,16 +74,39 @@
 <div class="grid g3" id="featured"></div>
 </section>
 
+<section id="checkin-admin" hidden>
+<div class="sec-head"><div><div class="eyebrow">ADMIN</div><h2>課堂報到（管理員）</h2></div><button class="btn line" type="button" id="ck-reload">重新整理</button></div>
+<div class="card">
+<p class="warn-msg" id="ck-err" role="alert" hidden></p>
+<div id="ck-body">
+<div class="checkin-bar">
+<div class="field"><label for="ck-lesson">堂次</label><select class="inp" id="ck-lesson"><option value="1">第 1 堂</option><option value="2">第 2 堂</option><option value="3">第 3 堂</option><option value="4">第 4 堂</option><option value="5">第 5 堂</option><option value="6">第 6 堂</option><option value="7">第 7 堂（加課）</option><option value="8">第 8 堂（加課）</option></select></div>
+<button class="btn gold" type="button" id="ck-open">開放報到</button>
+<button class="btn line" type="button" id="ck-show" hidden>投影報到碼</button>
+<button class="btn line" type="button" id="ck-close" hidden>關閉報到</button>
+</div>
+<p id="ck-state" role="status" style="margin-top:16px"></p>
+<div class="checkin-code" id="ck-code" hidden></div>
+<h3 id="ck-count" style="margin-top:20px"></h3>
+<div class="grid g2">
+<div><div class="step-tag">還沒報到</div><ul class="checkin-people" id="ck-absent"></ul></div>
+<div><div class="step-tag">已報到</div><ul class="checkin-people" id="ck-present"></ul></div>
+</div>
+<p class="small muted" style="margin-top:16px">開放後按「投影報到碼」，把畫面投到螢幕上。學員登入網站，在「我的首頁」輸入報到碼。來不及報到的學員，可以在這裡替他補登。報到開放四小時後會自動關閉。</p>
+</div>
+</div>
+</section>
+
 <section id="member-admin" hidden>
 <div class="sec-head"><div><div class="eyebrow">ADMIN</div><h2>成員名單（管理員）</h2></div><button class="btn line" type="button" id="member-reload">重新整理</button></div>
 <div class="card tw">
 <p id="member-sum" role="status">讀取中…</p>
 <p class="warn-msg" id="member-err" role="alert" hidden></p>
 <table id="member-table" hidden>
-<thead><tr><th>暱稱</th><th>分公司或單位</th><th>身分</th><th>註冊時間</th><th>作品</th></tr></thead>
+<thead><tr><th>暱稱</th><th>分公司或單位</th><th>身分</th><th>註冊時間</th><th>出席</th><th>作品</th></tr></thead>
 <tbody id="member-rows"></tbody>
 </table>
-<p class="small muted" style="margin-top:14px">作品只計第 1 到 6 堂，已下架的不計。有人說登入了卻不在名單上，代表註冊資料還沒填完，多半是缺班級邀請碼。</p>
+<p class="small muted" style="margin-top:14px">出席與作品只計第 1 到 6 堂，已下架的作品不計。有人說登入了卻不在名單上，代表註冊資料還沒填完，多半是缺班級邀請碼。</p>
 </div>
 </section>
 
@@ -90,8 +128,15 @@
 </div>
 <footer>FINNEXT AI 學院 · 內部訓練使用 · 練習時不使用客戶資料與未公開資訊</footer>
 </main>
-<script src="assets/site.js?v=e26ee604d9"></script>
-<script src="assets/config.js?v=e26ee604d9"></script>
-<script src="assets/app.js?v=e26ee604d9"></script>
+<div class="checkin-screen" id="ck-screen" hidden>
+<div class="eyebrow" id="ck-screen-tag"></div>
+<div class="checkin-digits" id="ck-screen-code"></div>
+<p class="checkin-how">登入學院網站，按右上角的頭像進「我的首頁」，輸入這組報到碼</p>
+<p class="checkin-tally" id="ck-screen-count"></p>
+<button class="btn line" type="button" id="ck-screen-close">關閉投影</button>
+</div>
+<script src="assets/site.js?v=c0a0850835"></script>
+<script src="assets/config.js?v=c0a0850835"></script>
+<script src="assets/app.js?v=c0a0850835"></script>
 </body>
 </html>

@@ -280,4 +280,22 @@ h1{font-size:26px}
 .pager .next{text-align:left}
 .embed iframe{height:calc(100vh - 200px);min-height:520px}
 }
+/* 課堂報到 */
+.checkin{border-color:rgba(242,193,78,.55);box-shadow:0 0 40px rgba(242,193,78,.08)}
+.checkin h2{margin:6px 0 14px;font-size:26px}
+.checkin-inp{max-width:260px;font-size:26px;letter-spacing:8px;text-align:center}
+.checkin-ok{margin:0;color:var(--green);font-weight:700}
+.checkin-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.checkin-bar .field{margin:0;min-width:200px}
+.checkin-code{margin:14px 0 0;font-family:var(--mono);font-size:56px;font-weight:500;letter-spacing:10px;line-height:1.2;color:var(--gold)}
+.checkin-people{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checkin-people li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 14px;border:1px solid var(--line2);border-radius:10px;color:var(--ink2)}
+.checkin-people li.none{padding:12px 14px;color:var(--muted)}
+.checkin-people b{color:#fff}
+.checkin-people small{display:block;font-size:13px;color:var(--muted)}
+.checkin-screen{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:var(--bg);text-align:center}
+.checkin-screen .eyebrow{font-size:clamp(14px,1.7vw,26px);letter-spacing:.2em}
+.checkin-digits{font-family:var(--mono);font-size:clamp(60px,17vw,250px);font-weight:500;letter-spacing:.08em;line-height:1;color:var(--gold)}
+.checkin-how{margin:0;max-width:22em;font-size:clamp(18px,2.4vw,34px);line-height:1.6;color:var(--ink)}
+.checkin-tally{margin:0;font-family:var(--mono);font-size:clamp(18px,2vw,28px);color:var(--ink2)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

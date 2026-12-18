@@ -97,6 +97,15 @@
       // 只登出這一台裝置。預設會把同一個帳號在其他裝置的登入也一起登出
       signOut: function () { return sb.auth.signOut({ scope: 'local' }); },
       profile: function () { return sb.from('profiles').select('*').eq('id', uid).maybeSingle().then(must); },
+      // 課堂報到。後端還沒更新時，這些呼叫會失敗，畫面上的報到區塊就不顯示
+      checkinOpen: function () { return sb.rpc('checkin_open').then(must); },
+      checkIn: function (code) { return sb.rpc('check_in', { p_code: code }).then(must); },
+      myCheckins: function () { return sb.from('checkins').select('lesson,created_at').eq('user_id', uid).order('lesson').then(must); },
+      checkinSessions: function () { return sb.from('checkin_sessions').select('lesson,code,is_open,opened_at').then(must); },
+      allCheckins: function () { return sb.from('checkins').select('user_id,lesson,by_admin,created_at').then(must); },
+      openCheckin: function (lesson) { return sb.rpc('open_checkin', { p_lesson: lesson }).then(must); },
+      closeCheckin: function () { return sb.rpc('close_checkin').then(must); },
+      setCheckin: function (user, lesson, on) { return sb.rpc('set_checkin', { p_user: user, p_lesson: lesson, p_on: on }).then(must); },
       members: function () {
         return sb.from('profiles').select('id,nickname,branch,role,disabled,created_at').order('created_at', { ascending: false }).then(must);
       },
@@ -322,6 +331,116 @@
           .catch(function (e) { fail('ann-err', e); });
       });
     }
+    /* 課堂報到：學員端 */
+    var hm = function (iso) { var d = new Date(iso); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
+    var ckTries = 0, ckWait = null;
+    // 頁面開著等講師開放報到：每 15 秒看一次，最多看 20 分鐘；分頁沒在看的時候先不查
+    var ckPoll = function () { ckWait = setTimeout(function () { if (document.hidden) ckPoll(); else loadCheckin(); }, 15000); };
+    var loadCheckin = function () {
+      // 瀏覽器還留著舊版網頁時，畫面上沒有報到區塊，這一段就不做
+      if (!api.checkinOpen || !$('checkin-form')) return Promise.resolve();
+      return Promise.all([api.checkinOpen(), api.myCheckins()]).then(function (r) {
+        var open = r[0], mine = r[1] || [];
+        var nums = mine.map(function (c) { return c.lesson; });
+        $('my-attend').textContent = nums.filter(function (n) { return n >= 1 && n <= 6; }).length;
+        $('my-attend-list').textContent = nums.length ? '已報到：第 ' + nums.join('、') + ' 堂。結業標準是出席至少四堂，加課不列入。' : '還沒有報到紀錄。上課時講師會開放報到。';
+        show('attend-card', true);
+        show('checkin-card', !!open);
+        clearTimeout(ckWait);
+        if (!open) { if (ckTries++ < 80) ckPoll(); return; }
+        var done = mine.filter(function (c) { return c.lesson === open; })[0];
+        $('checkin-title').textContent = '第 ' + open + ' 堂　' + (done ? '已完成報到' : '現在開放報到');
+        show('checkin-form', !done); show('checkin-done', !!done);
+        if (done) $('checkin-done').textContent = '報到時間 ' + hm(done.created_at) + '。';
+      }).catch(function () { show('checkin-card', false); show('attend-card', false); });
+    };
+    if ($('checkin-form')) $('checkin-form').addEventListener('submit', function (ev) {
+      ev.preventDefault(); show('checkin-err', false);
+      var code = $('checkin-code').value.replace(/\s/g, '');
+      if (!/^\d{6}$/.test(code)) return fail('checkin-err', new Error('報到碼是六位數字，請照投影幕上的數字輸入。'));
+      $('checkin-btn').disabled = true;
+      api.checkIn(code).then(function () { $('checkin-btn').disabled = false; $('checkin-code').value = ''; return loadCheckin(); })
+        .catch(function (e) { $('checkin-btn').disabled = false; fail('checkin-err', e); });
+    });
+    loadCheckin();
+
+    /* 課堂報到：管理員端 */
+    var ckChanged = function () {};
+    if (me.role === 'admin' && api.checkinSessions && $('checkin-admin')) {
+      show('checkin-admin', true);
+      var ck = { sessions: [], members: [], checkins: [], timer: null, screen: false };
+      var sel = $('ck-lesson');
+      sel.value = String(cur.n);
+      var openSession = function () {
+        return ck.sessions.filter(function (s) { return s.is_open && Date.now() - new Date(s.opened_at).getTime() < 4 * 3600000; })[0] || null;
+      };
+      var person = function (p, c, lesson) {
+        var li = el('li'), box = el('div'), btn = el('button', 'btn line sm', c ? '取消' : '補登');
+        box.appendChild(el('b', null, p.nickname));
+        box.appendChild(el('small', null, p.branch + (c ? '　' + hm(c.created_at) + (c.by_admin ? ' 補登' : '') : '')));
+        btn.type = 'button';
+        btn.addEventListener('click', function () {
+          btn.disabled = true; show('ck-err', false);
+          api.setCheckin(p.id, lesson, !c).then(loadCk).catch(function (e) { btn.disabled = false; fail('ck-err', e); });
+        });
+        li.appendChild(box); li.appendChild(btn);
+        return li;
+      };
+      var renderCk = function () {
+        var lesson = +sel.value, s = openSession(), on = !!s && s.lesson === lesson;
+        var people = ck.members.filter(function (p) { return !p.disabled && p.role !== 'admin'; });
+        var got = {};
+        ck.checkins.forEach(function (c) { if (c.lesson === lesson) got[c.user_id] = c; });
+        var here = people.filter(function (p) { return got[p.id]; }), away = people.filter(function (p) { return !got[p.id]; });
+        here.sort(function (a, b) { return new Date(got[b.id].created_at) - new Date(got[a.id].created_at); });
+        $('ck-state').textContent = s
+          ? '第 ' + s.lesson + ' 堂報到開放中，' + hm(s.opened_at) + ' 開始。' + (on ? '報到碼：' : '現在選的是第 ' + lesson + ' 堂，按「開放報到」會先關閉第 ' + s.lesson + ' 堂。')
+          : '目前沒有開放報到。';
+        show('ck-code', on); $('ck-code').textContent = on ? s.code : '';
+        show('ck-open', !on); show('ck-show', on); show('ck-close', !!s);
+        var tally = '已報到 ' + here.length + ' / ' + people.length + ' 人';
+        $('ck-count').textContent = '第 ' + lesson + ' 堂　' + tally;
+        var fill = function (id, list, empty) {
+          var ul = $(id); ul.textContent = '';
+          if (!list.length) ul.appendChild(el('li', 'none', empty));
+          list.forEach(function (p) { ul.appendChild(person(p, got[p.id], lesson)); });
+        };
+        fill('ck-absent', away, people.length ? '全員到齊。' : '還沒有學員註冊。');
+        fill('ck-present', here, '還沒有人報到。');
+        if (!on) ck.screen = false;
+        show('ck-screen', ck.screen);
+        if (on) {
+          $('ck-screen-tag').textContent = '第 ' + lesson + ' 堂 · 課堂報到';
+          $('ck-screen-code').textContent = s.code;
+          $('ck-screen-count').textContent = tally;
+        }
+        clearInterval(ck.timer); ck.timer = null;
+        if (s) ck.timer = setInterval(function () { if (!document.hidden) loadCk(); }, 8000);
+      };
+      var loadCk = function () {
+        return Promise.all([api.checkinSessions(), api.members(), api.allCheckins()]).then(function (r) {
+          ck.sessions = r[0] || []; ck.members = r[1] || []; ck.checkins = r[2] || [];
+          show('ck-err', false); show('ck-body', true); renderCk(); ckChanged();
+        }).catch(function () {
+          show('ck-body', false);
+          fail('ck-err', new Error('報到功能還沒有啟用：後端的資料表要先更新。更新後重新整理這一頁。'));
+        });
+      };
+      var act = function (btn, job) {
+        btn.addEventListener('click', function () {
+          btn.disabled = true; show('ck-err', false);
+          job().then(function () { btn.disabled = false; return loadCk(); }).catch(function (e) { btn.disabled = false; fail('ck-err', e); });
+        });
+      };
+      act($('ck-open'), function () { return api.openCheckin(+sel.value); });
+      act($('ck-close'), function () { return api.closeCheckin(); });
+      act($('ck-reload'), function () { return Promise.resolve(); });
+      sel.addEventListener('change', renderCk);
+      $('ck-show').addEventListener('click', function () { ck.screen = true; renderCk(); });
+      $('ck-screen-close').addEventListener('click', function () { ck.screen = false; renderCk(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && ck.screen) { ck.screen = false; renderCk(); } });
+      loadCk();
+    }
     if (me.role === 'admin') {
       show('member-admin', true);
       var ROLE = { student: '學員', navigator: '領航員', admin: '管理員' };
@@ -331,8 +450,9 @@
       };
       var loadMembers = function () {
         show('member-err', false); $('member-reload').disabled = true;
-        return Promise.all([api.members(), api.works()]).then(function (r) {
-          var lessons = {}, n = { student: 0, navigator: 0, admin: 0 }, body = $('member-rows');
+        return Promise.all([api.members(), api.works(), api.allCheckins ? api.allCheckins().catch(function () { return null; }) : null]).then(function (r) {
+          var lessons = {}, seen = {}, n = { student: 0, navigator: 0, admin: 0 }, body = $('member-rows');
+          (r[2] || []).forEach(function (c) { if (c.lesson >= 1 && c.lesson <= 6) (seen[c.user_id] = seen[c.user_id] || []).push(c.lesson); });
           r[1].forEach(function (w) {
             if (w.hidden || w.lesson < 1 || w.lesson > 6) return;
             (lessons[w.author] = lessons[w.author] || []).push(w.lesson);
@@ -346,6 +466,8 @@
             tr.appendChild(el('td', null, p.branch));
             tr.appendChild(el('td', null, (ROLE[p.role] || p.role) + (p.disabled ? '（已停用）' : '')));
             tr.appendChild(el('td', null, stamp(p.created_at)));
+            var at = (seen[p.id] || []).sort();
+            tr.appendChild(el('td', null, !r[2] ? '尚未啟用' : at.length ? at.length + ' 堂（第 ' + at.join('、') + ' 堂）' : '還沒有'));
             tr.appendChild(el('td', null, ls.length ? ls.length + ' 件（第 ' + uniq.join('、') + ' 堂）' : '還沒有'));
             body.appendChild(tr);
           });
@@ -357,6 +479,13 @@
       };
       $('member-reload').addEventListener('click', loadMembers);
       loadMembers();
+      // 報到名單有變動時，成員名單的出席欄位跟著更新
+      var ckSeen = '';
+      ckChanged = function () {
+        var key = ck && ck.checkins ? ck.checkins.length + ':' + ck.checkins.map(function (c) { return c.user_id + c.lesson; }).sort().join(',') : '';
+        if (ckSeen && key !== ckSeen) loadMembers();
+        ckSeen = key;
+      };
     }
     if (me.role === 'admin') {
       show('pack-admin', true);
