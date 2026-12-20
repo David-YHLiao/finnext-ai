@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=175ee3c72a">
+<link rel="stylesheet" href="assets/site.css?v=72a3874a53">
 </head>
 <body data-page="me" data-base="">
 <header class="nav" id="nav"></header>
@@ -44,14 +44,14 @@
 <div class="card" id="feedback" hidden>
 <div class="step-tag">課堂回饋</div>
 <h2 class="fb-title">這堂課上得怎麼樣？</h2>
-<p class="small muted">選兩題就能送出，大約一分鐘。講師會照大家的回饋調整下一堂。</p>
+<p class="small muted">選兩題就能送出，大約一分鐘。講師會看到你的名字，方便課後協助你，也會照大家的回饋調整下一堂。其他同學看不到。</p>
 <form id="fb-form" novalidate>
 <div class="field"><label for="fb-lesson">哪一堂</label><select class="inp" id="fb-lesson"></select></div>
 <div class="field" role="group" aria-labelledby="fb-score-label"><label id="fb-score-label">這堂課的收穫</label><div class="fb-row" id="fb-score"></div></div>
 <div class="field" role="group" aria-labelledby="fb-pace-label"><label id="fb-pace-label">上課的速度</label><div class="fb-row" id="fb-pace"></div></div>
 <div class="field"><label for="fb-good">最有收穫的是什麼（可以不填）</label><textarea class="inp" id="fb-good" maxlength="1000"></textarea></div>
 <div class="field"><label for="fb-improve">哪裡卡住，或希望怎麼調整（可以不填）</label><textarea class="inp" id="fb-improve" maxlength="1000"></textarea><small>請不要寫到客戶資料。</small></div>
-<label class="ck"><input type="checkbox" id="fb-anon"><span>不顯示我的名字。講師在網站上看得到內容，看不到是誰寫的。</span></label>
+<p class="warn-msg" id="fb-was-anon" hidden>這份回饋你當時選了不顯示名字，講師看不到是誰寫的。現在改成記名，按「更新回饋」之後會顯示你的名字。不更新就維持原樣。</p>
 <p class="warn-msg" id="fb-err" role="alert" hidden></p>
 <button class="btn gold" type="submit" id="fb-btn">送出回饋</button>
 <p class="fb-ok" id="fb-ok" role="status" hidden></p>
@@ -124,7 +124,7 @@
 <div class="checkin-bar"><div class="field"><label for="fb-pick">堂次</label><select class="inp" id="fb-pick"><option value="1">第 1 堂</option><option value="2">第 2 堂</option><option value="3">第 3 堂</option><option value="4">第 4 堂</option><option value="5">第 5 堂</option><option value="6">第 6 堂</option><option value="7">第 7 堂（加課）</option><option value="8">第 8 堂（加課）</option></select></div></div>
 <p class="fb-sum" id="fb-sum" role="status"></p>
 <ul class="fb-list" id="fb-list"></ul>
-<p class="small muted" style="margin-top:16px">學員勾選不顯示名字時，這裡只有內容，沒有姓名與時間。</p>
+<p class="small muted" style="margin-top:16px">回饋現在都會顯示名字。標著「不顯示名字」的，是改成記名之前送出的，學員當時選了不具名，所以沒有姓名與時間。</p>
 </div>
 </div>
 </section>
@@ -167,8 +167,8 @@
 <p class="checkin-tally" id="ck-screen-count"></p>
 <button class="btn line" type="button" id="ck-screen-close">關閉投影</button>
 </div>
-<script src="assets/site.js?v=175ee3c72a"></script>
-<script src="assets/config.js?v=175ee3c72a"></script>
-<script src="assets/app.js?v=175ee3c72a"></script>
+<script src="assets/site.js?v=72a3874a53"></script>
+<script src="assets/config.js?v=72a3874a53"></script>
+<script src="assets/app.js?v=72a3874a53"></script>
 </body>
 </html>

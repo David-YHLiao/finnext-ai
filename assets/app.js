@@ -397,7 +397,10 @@
       var fill = function () {
         var m = fb.mine[+pick.value] || {};
         fb.score = m.score || 0; fb.pace = m.pace || '';
-        $('fb-good').value = m.good || ''; $('fb-improve').value = m.improve || ''; $('fb-anon').checked = !!m.anonymous;
+        $('fb-good').value = m.good || ''; $('fb-improve').value = m.improve || '';
+        // 改成記名之前選了不顯示名字的人，更新前先讓他知道這次會顯示名字
+        show('fb-was-anon', !!m.anonymous);
+        if ($('fb-anon')) $('fb-anon').checked = !!m.anonymous;
         $('fb-btn').textContent = m.score ? '更新回饋' : '送出回饋';
         show('fb-err', false); paint();
       };
@@ -407,7 +410,7 @@
       $('fb-form').addEventListener('submit', function (ev) {
         ev.preventDefault(); show('fb-err', false); show('fb-ok', false);
         if (!fb.score || !fb.pace) return fail('fb-err', new Error('請先選「這堂課的收穫」和「上課的速度」。'));
-        var f = { lesson: +pick.value, score: fb.score, pace: fb.pace, good: $('fb-good').value.trim(), improve: $('fb-improve').value.trim(), anonymous: $('fb-anon').checked };
+        var f = { lesson: +pick.value, score: fb.score, pace: fb.pace, good: $('fb-good').value.trim(), improve: $('fb-improve').value.trim(), anonymous: !!($('fb-anon') && $('fb-anon').checked) }; // 現在都記名。畫面上還是舊版表單時，照學員勾選的送
         $('fb-btn').disabled = true;
         api.sendFeedback(f).then(function () {
           $('fb-btn').disabled = false; fb.mine[f.lesson] = f; fill();
