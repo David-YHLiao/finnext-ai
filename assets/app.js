@@ -548,7 +548,18 @@
       };
       var loadMembers = function () {
         show('member-err', false); $('member-reload').disabled = true;
-        return Promise.all([api.members(), api.works(), api.allCheckins ? api.allCheckins().catch(function () { return null; }) : null]).then(function (r) {
+        return Promise.all([api.members(), api.works(), api.allCheckins ? api.allCheckins().catch(function () { return null; }) : null,
+          api.allFeedback ? api.allFeedback().catch(function () { return null; }) : null]).then(function (r) {
+          // 回饋用暱稱加單位對應到人。不具名的只記下那一堂有人這樣填，不去對是誰
+          var wrote = {}, unnamed = {};
+          (r[3] || []).forEach(function (f) { if (f.anonymous) unnamed[f.lesson] = 1; else wrote[f.nickname + '\n' + f.branch + '\n' + f.lesson] = 1; });
+          var fbText = function (p) {
+            if (!r[3]) return '尚未啟用';
+            if (p.role === 'admin') return '不用填';
+            var g = [[], [], []];
+            held.forEach(function (l) { g[wrote[p.nickname + '\n' + p.branch + '\n' + l.n] ? 0 : unnamed[l.n] ? 1 : 2].push(l.n); });
+            return ['已填', '未填或未具名', '未填'].map(function (t, i) { return g[i].length ? t + '：第 ' + g[i].join('、') + ' 堂' : ''; }).filter(Boolean).join('　') || '還沒開課';
+          };
           var lessons = {}, seen = {}, n = { student: 0, navigator: 0, admin: 0 }, body = $('member-rows');
           (r[2] || []).forEach(function (c) { if (c.lesson >= 1 && c.lesson <= 6) (seen[c.user_id] = seen[c.user_id] || []).push(c.lesson); });
           r[1].forEach(function (w) {
@@ -566,6 +577,7 @@
             tr.appendChild(el('td', null, stamp(p.created_at)));
             var at = (seen[p.id] || []).sort();
             tr.appendChild(el('td', null, !r[2] ? '尚未啟用' : at.length ? at.length + ' 堂（第 ' + at.join('、') + ' 堂）' : '還沒有'));
+            tr.appendChild(el('td', null, fbText(p)));
             tr.appendChild(el('td', null, ls.length ? ls.length + ' 件（第 ' + uniq.join('、') + ' 堂）' : '還沒有'));
             body.appendChild(tr);
           });
