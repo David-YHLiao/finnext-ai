@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=69ce7686d1">
+<link rel="stylesheet" href="assets/site.css?v=c27e98914e">
 </head>
 <body data-page="me" data-base="">
 <header class="nav" id="nav"></header>
@@ -145,10 +145,10 @@
 <section id="pack-admin" hidden>
 <div class="sec-head"><div><div class="eyebrow">ADMIN</div><h2>課程檔案（管理員）</h2></div></div>
 <div class="card">
-<p>資料包與簡報都放在這裡，學員登入後才拿得到。檔名要和課程頁上設定的一樣，例如第 1 堂的資料包是 <code>finnext-l1-pack.zip</code>，簡報是 <code>finnext-l1-slides.pdf</code>。上傳同名的檔案會直接取代舊的。</p>
+<p>資料包與簡報都放在這裡，學員登入後才拿得到。檔名要和課程頁上設定的一樣，例如第 1 堂的資料包是 <code>finnext-l1-pack.zip</code>，簡報是 <code>finnext-l1-slides.html</code>（網頁上看）與 <code>finnext-l1-slides.pdf</code>（下載用）。上傳同名的檔案會直接取代舊的。</p>
 <ul class="plain" id="pack-list"></ul>
 <form id="pack-form" novalidate style="margin-top:16px">
-<div class="field"><label for="pack-file">上傳或更新檔案</label><input class="inp" id="pack-file" type="file" accept=".zip,.pdf,application/zip,application/pdf"></div>
+<div class="field"><label for="pack-file">上傳或更新檔案</label><input class="inp" id="pack-file" type="file" accept=".zip,.pdf,.html,application/zip,application/pdf,text/html"></div>
 <p class="warn-msg" id="pack-err" role="alert" hidden></p>
 <p class="small" id="pack-ok" role="status" hidden>上傳完成。</p>
 <button class="btn line" type="submit" id="pack-btn">上傳</button>
@@ -167,8 +167,8 @@
 <p class="checkin-tally" id="ck-screen-count"></p>
 <button class="btn line" type="button" id="ck-screen-close">關閉投影</button>
 </div>
-<script src="assets/site.js?v=69ce7686d1"></script>
-<script src="assets/config.js?v=69ce7686d1"></script>
-<script src="assets/app.js?v=69ce7686d1"></script>
+<script src="assets/site.js?v=c27e98914e"></script>
+<script src="assets/config.js?v=c27e98914e"></script>
+<script src="assets/app.js?v=c27e98914e"></script>
 </body>
 </html>

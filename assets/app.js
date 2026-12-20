@@ -7,8 +7,8 @@
   var page = body.getAttribute('data-page') || '';
   var configured = !!(cfg.url && cfg.key) || !!window.__finnextApi;
   // 需要登入才能看的頁面。公開首頁 index.html 的代號是 home，登入後首頁 home.html 的代號是 me，兩個不能混用
-  var MEMBER_PAGE = { me: 1, works: 1, notices: 1, daily: 1 };
-  var PATHS = { me: 'home.html', works: 'works.html', notices: 'notices.html', daily: 'daily/' };
+  var MEMBER_PAGE = { me: 1, works: 1, notices: 1, daily: 1, slides: 1 };
+  var PATHS = { me: 'home.html', works: 'works.html', notices: 'notices.html', daily: 'daily/', slides: 'slides.html' };
   var KIND = { system: ['公', '系統公告'], course: ['課', '課程提醒'], work: ['作', '作品互動'], community: ['社', '社群'], badge: ['成', '成就'], message: ['信', '站內信'], daily: ['報', '晨報'] };
   var LESSONS = [
     { n: 1, title: '從聊天到交辦，完成第一個任務', date: '2026-12-18', when: '12 月 18 日（五）15:00 到 17:00' },
@@ -166,10 +166,11 @@
       imageUrl: function (path) {
         return sb.storage.from('works').createSignedUrl(path, 3600).then(must).then(function (d) { return d.signedUrl; });
       },
-      // view 為真時在瀏覽器裡打開，連結十分鐘內有效；否則直接下載，連結兩分鐘內有效
-      packUrl: function (name, view) {
-        return sb.storage.from('packs').createSignedUrl(name, view ? 600 : 120, view ? {} : { download: name }).then(must).then(function (d) { return d.signedUrl; });
+      packUrl: function (name) {
+        return sb.storage.from('packs').createSignedUrl(name, 120, { download: name }).then(must).then(function (d) { return d.signedUrl; });
       },
+      // 網頁版簡報，直接讀內容顯示在 slides.html
+      slides: function (n) { return sb.storage.from('packs').download('finnext-l' + n + '-slides.html').then(must).then(function (b) { return b.text(); }); },
       packs: function () { return sb.storage.from('packs').list('', { sortBy: { column: 'name', order: 'asc' } }).then(must); },
       uploadPack: function (file) {
         return sb.storage.from('packs').upload(file.name, file, { upsert: true, contentType: file.type || 'application/zip' }).then(must);
@@ -612,7 +613,7 @@
         ev.preventDefault(); show('pack-err', false); show('pack-ok', false);
         var f = $('pack-file').files[0];
         if (!f) return fail('pack-err', new Error('請先選一個檔案。'));
-        if (!/^[a-z0-9._-]+\.(zip|pdf)$/i.test(f.name)) return fail('pack-err', new Error('檔名只能用英文、數字、點與連字號，並以 .zip 或 .pdf 結尾，例如 finnext-l3-pack.zip。'));
+        if (!/^[a-z0-9._-]+\.(zip|pdf|html)$/i.test(f.name)) return fail('pack-err', new Error('檔名只能用英文、數字、點與連字號，並以 .zip、.pdf 或 .html 結尾，例如 finnext-l3-pack.zip。'));
         $('pack-btn').disabled = true;
         api.uploadPack(f).then(function () { $('pack-btn').disabled = false; $('pack-form').reset(); show('pack-ok', true); return loadPacks(); })
           .catch(function (e) { $('pack-btn').disabled = false; fail('pack-err', e); });
@@ -818,23 +819,56 @@
 
   /* ---------- 資料包下載與日報頁 ---------- */
 
-  // 課程頁上的下載與看簡報按鈕：沒登入先帶去登入，登入後向後端要一個短時間有效的連結。有 data-view 的在新分頁打開
+  // 課程頁上的下載按鈕：沒登入先帶去登入，登入後向後端要一個短時間有效的下載連結
   function bindPacks(api, me) {
     document.querySelectorAll('[data-pack]').forEach(function (b) {
-      var hint = b.parentNode.querySelector('[data-pack-hint]'), view = b.hasAttribute('data-view');
-      if (!me && hint) hint.textContent = (view ? '登入後才能觀看。' : '登入後才能下載。') + hint.textContent;
+      var hint = b.parentNode.querySelector('[data-pack-hint]');
+      if (!me && hint) hint.textContent = '登入後才能下載。' + hint.textContent;
       b.addEventListener('click', function () {
         if (!me) return toLogin(herePath());
         b.disabled = true;
-        // 新分頁要在按下的當下先開好，等拿到連結才開會被瀏覽器擋掉；真的被擋掉時就在原本的分頁打開
-        var win = view ? window.open('', '_blank') : null;
-        if (win) win.opener = null;
-        api.packUrl(b.getAttribute('data-pack'), view).then(function (u) { b.disabled = false; (win || window).location.href = u; })
-          .catch(function () {
-            b.disabled = false; if (win) win.close();
-            if (hint) hint.textContent = (view ? '簡報沒有打開。' : '下載沒有成功。') + '請再試一次，還是不行就告訴講師。';
-          });
+        api.packUrl(b.getAttribute('data-pack')).then(function (u) { b.disabled = false; location.href = u; })
+          .catch(function () { b.disabled = false; if (hint) hint.textContent = '下載沒有成功。請再試一次，還是不行就告訴講師。'; });
       });
+    });
+  }
+
+  // 課程簡報：網址用 slides.html#l1 表示第 1 堂。內容放進不能執行程式的框架裡顯示
+  function pageSlides(api) {
+    var m = /^#l([1-8])$/.exec(location.hash), box = $('sl-box'), frame = $('sl-frame');
+    if (!m) { show('sl-state', false); return fail('sl-err', new Error('找不到這一堂的簡報。請從課程頁進來。')); }
+    var n = +m[1], les = LESSONS[n - 1];
+    document.title = '第 ' + n + ' 堂簡報｜FINNEXT AI 學院';
+    $('sl-title').textContent = '第 ' + n + ' 堂簡報';
+    $('sl-back').textContent = '第 ' + n + ' 堂　' + les.title; $('sl-back').href = base + 'lesson-' + n + '.html';
+    // 寬的畫面照投影片原樣縮放，窄的畫面改成直式排列、字放大
+    var fit = function () {
+      var d = frame.contentDocument, w = box.clientWidth;
+      if (!d || !d.body || !w) return;
+      var phone = w < 700, root = d.documentElement;
+      root.className = phone ? 'phone' : 'wide';
+      root.style.setProperty('--z', phone ? 0.66 : w / 1280);
+      frame.style.height = Math.ceil(d.querySelector('.stage').getBoundingClientRect().height) + 'px';
+    };
+    frame.addEventListener('load', function () {
+      if (!frame.contentDocument || !frame.contentDocument.querySelector('.stage')) return;
+      fit(); setTimeout(fit, 600);
+      if (frame.contentDocument.fonts && frame.contentDocument.fonts.ready) frame.contentDocument.fonts.ready.then(fit);
+    });
+    window.addEventListener('resize', fit);
+    window.addEventListener('hashchange', function () { location.reload(); });
+    $('sl-pdf').addEventListener('click', function () {
+      $('sl-pdf').disabled = true;
+      api.packUrl('finnext-l' + n + '-slides.pdf').then(function (u) { $('sl-pdf').disabled = false; location.href = u; })
+        .catch(function () { $('sl-pdf').disabled = false; $('sl-hint').textContent = '下載沒有成功。請再試一次，或改用電腦下載。'; });
+    });
+    return api.slides(n).then(function (html) {
+      $('sl-state').textContent = '往下滑就能看完。字太小的話，可以用兩指放大。';
+      show('sl-box', true); show('sl-more', true);
+      frame.srcdoc = html;
+    }).catch(function () {
+      show('sl-state', false);
+      fail('sl-err', new Error('這一堂的簡報還沒有放上來，或讀取沒有成功。請重新整理再試一次，還是不行就告訴講師。'));
     });
   }
 
@@ -870,6 +904,7 @@
             if (page === 'works') return pageWorks(api, me);
             if (page === 'notices') return pageNotices(api);
             if (page === 'daily') return pageDaily();
+            if (page === 'slides') return pageSlides(api);
           });
         });
       });
