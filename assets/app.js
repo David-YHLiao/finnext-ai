@@ -166,8 +166,9 @@
       imageUrl: function (path) {
         return sb.storage.from('works').createSignedUrl(path, 3600).then(must).then(function (d) { return d.signedUrl; });
       },
-      packUrl: function (name) {
-        return sb.storage.from('packs').createSignedUrl(name, 120, { download: name }).then(must).then(function (d) { return d.signedUrl; });
+      // view 為真時在瀏覽器裡打開，連結十分鐘內有效；否則直接下載，連結兩分鐘內有效
+      packUrl: function (name, view) {
+        return sb.storage.from('packs').createSignedUrl(name, view ? 600 : 120, view ? {} : { download: name }).then(must).then(function (d) { return d.signedUrl; });
       },
       packs: function () { return sb.storage.from('packs').list('', { sortBy: { column: 'name', order: 'asc' } }).then(must); },
       uploadPack: function (file) {
@@ -603,15 +604,15 @@
         return api.packs().then(function (rows) {
           var ul = $('pack-list'); ul.textContent = '';
           rows = rows.filter(function (r) { return r.name && r.id; });
-          if (!rows.length) ul.appendChild(el('li', null, '還沒有上傳任何資料包。'));
+          if (!rows.length) ul.appendChild(el('li', null, '還沒有上傳任何檔案。'));
           rows.forEach(function (r) { ul.appendChild(el('li', null, r.name + '　' + when(r.updated_at || r.created_at) + '更新')); });
         });
       };
       $('pack-form').addEventListener('submit', function (ev) {
         ev.preventDefault(); show('pack-err', false); show('pack-ok', false);
         var f = $('pack-file').files[0];
-        if (!f) return fail('pack-err', new Error('請先選一個壓縮檔。'));
-        if (!/^[a-z0-9._-]+\.zip$/i.test(f.name)) return fail('pack-err', new Error('檔名只能用英文、數字、點與連字號，並以 .zip 結尾，例如 finnext-l3-pack.zip。'));
+        if (!f) return fail('pack-err', new Error('請先選一個檔案。'));
+        if (!/^[a-z0-9._-]+\.(zip|pdf)$/i.test(f.name)) return fail('pack-err', new Error('檔名只能用英文、數字、點與連字號，並以 .zip 或 .pdf 結尾，例如 finnext-l3-pack.zip。'));
         $('pack-btn').disabled = true;
         api.uploadPack(f).then(function () { $('pack-btn').disabled = false; $('pack-form').reset(); show('pack-ok', true); return loadPacks(); })
           .catch(function (e) { $('pack-btn').disabled = false; fail('pack-err', e); });
@@ -817,16 +818,22 @@
 
   /* ---------- 資料包下載與日報頁 ---------- */
 
-  // 課程頁上的下載按鈕：沒登入先帶去登入，登入後向後端要一個短時間有效的下載連結
+  // 課程頁上的下載與看簡報按鈕：沒登入先帶去登入，登入後向後端要一個短時間有效的連結。有 data-view 的在新分頁打開
   function bindPacks(api, me) {
     document.querySelectorAll('[data-pack]').forEach(function (b) {
-      var hint = b.parentNode.querySelector('[data-pack-hint]');
-      if (!me && hint) hint.textContent = '登入後才能下載。' + hint.textContent;
+      var hint = b.parentNode.querySelector('[data-pack-hint]'), view = b.hasAttribute('data-view');
+      if (!me && hint) hint.textContent = (view ? '登入後才能觀看。' : '登入後才能下載。') + hint.textContent;
       b.addEventListener('click', function () {
         if (!me) return toLogin(herePath());
         b.disabled = true;
-        api.packUrl(b.getAttribute('data-pack')).then(function (u) { b.disabled = false; location.href = u; })
-          .catch(function () { b.disabled = false; if (hint) hint.textContent = '下載沒有成功。請再試一次，還是不行就告訴講師。'; });
+        // 新分頁要在按下的當下先開好，等拿到連結才開會被瀏覽器擋掉；真的被擋掉時就在原本的分頁打開
+        var win = view ? window.open('', '_blank') : null;
+        if (win) win.opener = null;
+        api.packUrl(b.getAttribute('data-pack'), view).then(function (u) { b.disabled = false; (win || window).location.href = u; })
+          .catch(function () {
+            b.disabled = false; if (win) win.close();
+            if (hint) hint.textContent = (view ? '簡報沒有打開。' : '下載沒有成功。') + '請再試一次，還是不行就告訴講師。';
+          });
       });
     });
   }
