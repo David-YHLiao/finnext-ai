@@ -140,7 +140,7 @@ a.lesson:hover{text-decoration:none;border-color:rgba(90,169,255,.55)}
 .tag.ok{background:rgba(61,220,151,.16);color:var(--green)}
 .between{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .pts{font-family:var(--mono);font-size:13px;color:#9CC8FF;white-space:nowrap}
-.gamegrid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.gamegrid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .game{display:flex;flex-direction:column;gap:8px}
 .game h3{margin:4px 0 0}
 .game p{margin:0;font-size:14px}
